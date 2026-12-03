@@ -11,5 +11,5 @@ export const DEPOSIT_METHODS: DepositMethod[] = [
   { id: "cb-bank", label: "CB Bank", short: "CB" },
 ];
 
-export const DEPOSIT_MIN_MMK = 10_000;
+export const DEPOSIT_MIN_MMK = 5_000;
 export const DEPOSIT_MAX_MMK = 5_000_000;

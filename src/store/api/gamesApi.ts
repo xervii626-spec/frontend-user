@@ -185,10 +185,20 @@ export const FALLBACK_GAMES: LobbyGame[] = [
   },
 ];
 
+export type GamesQueryResult = {
+  games: LobbyGame[];
+  fromFallback: boolean;
+  cached?: boolean;
+  offset: number;
+  limit: number;
+  /** False when last page returned fewer than limit (or fallback). */
+  hasMore: boolean;
+};
+
 export const gamesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getGames: build.query<
-      { games: LobbyGame[]; fromFallback: boolean; cached?: boolean },
+      GamesQueryResult,
       { limit?: number; offset?: number; search?: string; category?: string }
     >({
       query: ({ limit = 30, offset = 0, search, category }) => {
@@ -203,18 +213,56 @@ export const gamesApi = baseApi.injectEndpoints({
         }
         return { url: "/games", params };
       },
-      transformResponse: (response: GamesListResponse) => {
+      transformResponse: (
+        response: GamesListResponse,
+        _meta,
+        arg,
+      ): GamesQueryResult => {
+        const limit = Math.min(Math.max(arg?.limit ?? 30, 1), 30);
+        const offset = arg?.offset ?? 0;
         const games = normalizeGamesPayload(response);
-        if (games.length === 0) {
+        if (games.length === 0 && offset === 0) {
           return {
             games: FALLBACK_GAMES,
             fromFallback: true,
             cached: response.cached,
+            offset,
+            limit,
+            hasMore: false,
           };
         }
-        return { games, fromFallback: false, cached: response.cached };
+        return {
+          games,
+          fromFallback: false,
+          cached: response.cached,
+          offset,
+          limit,
+          hasMore: games.length >= limit,
+        };
       },
+      serializeQueryArgs: ({ endpointName, queryArgs }) => {
+        const search = queryArgs?.search?.trim() ?? "";
+        const category = queryArgs?.category ?? "slots";
+        return `${endpointName}|${category}|${search}`;
+      },
+      merge: (current, incoming) => {
+        if (incoming.offset === 0) return incoming;
+        const seen = new Set(current.games.map((g) => g.id));
+        return {
+          ...incoming,
+          games: [
+            ...current.games,
+            ...incoming.games.filter((g) => !seen.has(g.id)),
+          ],
+          fromFallback: current.fromFallback || incoming.fromFallback,
+        };
+      },
+      forceRefetch: ({ currentArg, previousArg }) =>
+        currentArg?.offset !== previousArg?.offset ||
+        currentArg?.search !== previousArg?.search ||
+        currentArg?.category !== previousArg?.category,
       providesTags: ["Games"],
+      keepUnusedDataFor: 180,
     }),
   }),
 });

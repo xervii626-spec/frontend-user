@@ -6,15 +6,30 @@ export type RateResponse = {
   displayCurrency: string;
 };
 
+export type AgentPaymentMethodOption = {
+  id: number;
+  agentId: number;
+  type: "deposit" | "withdraw" | string;
+  name: string;
+  logoUrl?: string | null;
+  phone: string | null;
+  accountName: string | null;
+  isActive: boolean;
+  short: string;
+};
+
 export type PaymentRequestItem = {
   id: number;
   playerId: number;
+  agentId?: number | null;
+  methodId?: number | null;
   type: "deposit" | "withdraw" | string;
   status: "pending" | "approved" | "rejected" | "cancelled" | string;
   amountMmk: string;
   amountUsd: string;
   rateUsed: string;
   method: string | null;
+  methodPhone?: string | null;
   reference: string | null;
   playerNote: string | null;
   createdAt: string;
@@ -30,6 +45,7 @@ export type PaymentListResponse = {
 
 export type CreatePaymentBody = {
   amountMmk: string;
+  methodId: number;
   method?: string;
   reference?: string;
   playerNote?: string;
@@ -39,8 +55,18 @@ export const paymentsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getRate: build.query<RateResponse, void>({
       query: () => "/payments/rate",
-      // No user SSE — refetch when revisiting pages
-      keepUnusedDataFor: 60,
+      keepUnusedDataFor: 300,
+    }),
+    getPaymentMethods: build.query<
+      { agentId: number | null; items: AgentPaymentMethodOption[] },
+      { type?: "deposit" | "withdraw" } | void
+    >({
+      query: (params) => ({
+        url: "/payments/methods",
+        params: { type: params?.type },
+      }),
+      providesTags: ["Wallet"],
+      keepUnusedDataFor: 120,
     }),
     getMyPayments: build.query<
       PaymentListResponse,
@@ -54,7 +80,7 @@ export const paymentsApi = baseApi.injectEndpoints({
         },
       }),
       providesTags: ["Wallet"],
-      keepUnusedDataFor: 30,
+      keepUnusedDataFor: 60,
     }),
     createDeposit: build.mutation<PaymentRequestItem, CreatePaymentBody>({
       query: (body) => ({
@@ -84,6 +110,7 @@ export const paymentsApi = baseApi.injectEndpoints({
 
 export const {
   useGetRateQuery,
+  useGetPaymentMethodsQuery,
   useGetMyPaymentsQuery,
   useCreateDepositMutation,
   useCreateWithdrawMutation,

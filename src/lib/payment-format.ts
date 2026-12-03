@@ -25,15 +25,15 @@ export function formatStatusLabel(status: string): string {
 export function statusPillClass(status: string): string {
   const s = status.toLowerCase();
   if (s === "pending") {
-    return "border-[#d4af37]/55 bg-[#d4af37]/15 text-[#e8c547]";
+    return "border-[#d9b64f] bg-[#fdf3d7] text-[#8a6410]";
   }
   if (s === "approved") {
-    return "border-[#2ecc71]/45 bg-[rgba(22,90,50,0.35)] text-[#7dffa3]";
+    return "border-[#1f9d55]/40 bg-[#eefaf2] text-[#157347]";
   }
   if (s === "rejected" || s === "cancelled") {
-    return "border-[#e74c3c]/45 bg-[rgba(120,30,30,0.35)] text-[#ff8f8f]";
+    return "border-[#e57373]/50 bg-[#fdf0ef] text-[#b42318]";
   }
-  return "border-[#8a8070]/40 bg-[#1a1a1a] text-[#c5bba3]";
+  return "border-[#e7cf8f] bg-[#fffaf0] text-[#6f6046]";
 }
 
 export function isPendingDeposit(p: PaymentRequestItem): boolean {

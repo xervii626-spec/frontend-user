@@ -7,9 +7,7 @@ import {
 } from "@/store/api/bonusApi";
 
 export function DailyLoginClaimBox() {
-  const { data, isFetching, isError } = useGetDailyLoginQuery(undefined, {
-    refetchOnMountOrArgChange: true,
-  });
+  const { data, isFetching, isError } = useGetDailyLoginQuery();
   const [claim, { isLoading }] = useClaimDailyLoginMutation();
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
@@ -23,7 +21,7 @@ export function DailyLoginClaimBox() {
     setFlash(null);
     try {
       const res = await claim().unwrap();
-      setFlash(`Claimed ${res.amountMmk} MMK bonus (play only)`);
+      setFlash(`Claimed ${res.amountMmk} MMK play bonus (bet only)`);
     } catch (err) {
       const msg =
         err && typeof err === "object" && "data" in err
@@ -64,7 +62,7 @@ export function DailyLoginClaimBox() {
             )}
           </p>
           <p className="mt-0.5 text-[0.72rem] text-[#8a8070]">
-            For game play only — not withdrawable
+            Bet only — cannot withdraw
             {isFetching ? " · refreshing…" : ""}
           </p>
         </div>

@@ -9,7 +9,7 @@ import type { RootState } from "../store";
 import { clearCredentials, setTokens } from "../features/auth/authSlice";
 import { clearAuthSession, patchTokens } from "@/lib/auth-storage";
 
-function resolveApiBase(): string {
+export function resolveApiBase(): string {
   const fromEnv = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
   if (fromEnv) return fromEnv;
   if (process.env.NODE_ENV === "production") {
@@ -25,7 +25,6 @@ const rawBaseQuery = fetchBaseQuery({
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
     }
-    headers.set("Content-Type", "application/json");
     return headers;
   },
 });
@@ -104,6 +103,11 @@ const baseQueryWithReauth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
+  // Keep cached pages snappy; mutations still invalidate tags for freshness
+  keepUnusedDataFor: 120,
+  refetchOnFocus: false,
+  refetchOnReconnect: true,
+  refetchOnMountOrArgChange: 30,
   tagTypes: [
     "Me",
     "Games",
@@ -113,8 +117,10 @@ export const baseApi = createApi({
     "BigWins",
     "Leaderboard",
     "Announcements",
+    "Notifications",
     "Faqs",
     "Chat",
+    "Ads",
   ],
   endpoints: () => ({}),
 });

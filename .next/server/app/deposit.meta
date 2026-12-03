@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/deposit/layout,_N_T_/deposit/page,_N_T_/deposit"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a001669bf7ea3bf70f8ea1c325a281c4345579295fa1be4a0ffa2e1fc25727aa/$/deposit",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/deposit/page"
+    },
+    "isFallback": false
+  }
+}

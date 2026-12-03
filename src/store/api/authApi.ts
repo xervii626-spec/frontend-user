@@ -44,7 +44,12 @@ export type MeResponse = {
   };
 };
 
+export type ChangePasswordRequest = {
+  newPassword: string;
+};
+
 export const authApi = baseApi.injectEndpoints({
+  overrideExisting: true,
   endpoints: (build) => ({
     login: build.mutation<LoginResponse, LoginRequest>({
       query: (body) => ({
@@ -57,6 +62,13 @@ export const authApi = baseApi.injectEndpoints({
       query: () => "/auth/me",
       providesTags: ["Me"],
     }),
+    changePassword: build.mutation<{ success: boolean }, ChangePasswordRequest>({
+      query: (body) => ({
+        url: "/auth/change-password",
+        method: "POST",
+        body,
+      }),
+    }),
     logout: build.mutation<{ success: boolean }, void>({
       query: () => ({
         url: "/auth/logout",
@@ -67,5 +79,10 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useLoginMutation, useMeQuery, useLazyMeQuery, useLogoutMutation } =
-  authApi;
+export const {
+  useLoginMutation,
+  useMeQuery,
+  useLazyMeQuery,
+  useChangePasswordMutation,
+  useLogoutMutation,
+} = authApi;

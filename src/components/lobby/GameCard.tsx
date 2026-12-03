@@ -26,42 +26,53 @@ export function GameCard({ game, index, onPlay }: Props) {
     <button
       type="button"
       onClick={() => onPlay?.(game)}
-      className="group flex w-full flex-col overflow-hidden rounded-xl border border-[#d4af37]/50 bg-[#02150f] text-left shadow-[0_0_0_1px_rgba(212,175,55,0.06)] transition hover:border-[#e8c547] hover:shadow-[0_0_18px_rgba(212,175,55,0.18)]"
+      className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white text-left shadow-[0_8px_22px_rgba(138,100,16,0.12)] transition hover:border-[#c49a2a] hover:shadow-[0_14px_34px_rgba(138,100,16,0.24)]"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden">
-        {game.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={game.imageUrl}
-            alt={game.title}
-            className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div
-            className={`absolute inset-0 bg-gradient-to-br ${gradient}`}
-            aria-hidden
-          />
-        )}
+      {game.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={game.imageUrl}
+          alt={game.title}
+          className="absolute inset-0 z-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div
+          className={`absolute inset-0 z-0 bg-gradient-to-br ${gradient}`}
+          aria-hidden
+        />
+      )}
 
-        {game.isNew ? (
-          <span className="absolute left-2 top-2 rounded-[3px] bg-[#1f9d55] px-1.5 py-0.5 text-[0.65rem] font-bold leading-none text-white">
-            NEW
-          </span>
-        ) : null}
-        {game.isLive ? (
-          <span className="absolute right-2 top-2 rounded-[3px] bg-[#e11d48] px-1.5 py-0.5 text-[0.65rem] font-bold leading-none text-white">
-            LIVE
-          </span>
-        ) : null}
-      </div>
+      <div
+        className="absolute inset-x-0 bottom-0 z-[1] h-1/2 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
+        aria-hidden
+      />
 
-      <div className="border-t border-[#d4af37]/28 bg-[#02120d] px-2.5 py-2 sm:px-3 sm:py-2.5">
-        <p className="truncate text-center text-[0.9rem] font-bold leading-tight text-[#e8c547] sm:text-[0.95rem]">
-          {game.title}
-        </p>
-        <p className="mt-1 truncate text-center text-[0.72rem] font-medium leading-tight text-[#c5bba3]">
-          {game.subtitle}
-        </p>
+      {game.isNew ? (
+        <span className="absolute left-2 top-2 z-[2] rounded-full bg-[#1f9d55] px-2 py-0.5 text-[0.65rem] font-bold leading-none text-white shadow">
+          NEW
+        </span>
+      ) : null}
+      {game.isLive ? (
+        <span className="absolute right-2 top-2 z-[2] rounded-full bg-[#e11d48] px-2 py-0.5 text-[0.65rem] font-bold leading-none text-white shadow">
+          LIVE
+        </span>
+      ) : null}
+
+      <div className="absolute inset-x-0 bottom-0 z-[2] flex items-end justify-between gap-2 px-2.5 pb-2.5 pt-6 sm:px-3 sm:pb-3">
+        <div className="min-w-0">
+          <p className="truncate text-[0.9rem] font-extrabold leading-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] sm:text-[0.95rem]">
+            {game.title}
+          </p>
+          <p className="mt-0.5 truncate text-[0.68rem] font-bold uppercase leading-tight tracking-[0.14em] text-[#f3d67c]">
+            {game.subtitle}
+          </p>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-3 py-1.5 text-[0.72rem] font-extrabold tracking-wide text-[#2b1d08] shadow-[0_4px_12px_rgba(196,154,42,0.45)] transition group-hover:brightness-105">
+          <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="currentColor" aria-hidden>
+            <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+          </svg>
+          Play
+        </span>
       </div>
     </button>
   );

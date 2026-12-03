@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Provider } from "react-redux";
 import { makeStore, AppStore } from "./store";
 import { hydrateAuth } from "./features/auth/authSlice";
 import { loadAuthSession } from "@/lib/auth-storage";
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const storeRef = useRef<AppStore | null>(null);
-  if (!storeRef.current) {
-    storeRef.current = makeStore();
-  }
-
-  useEffect(() => {
+function createHydratedStore(): AppStore {
+  const store = makeStore();
+  if (typeof window !== "undefined") {
     const saved = loadAuthSession();
-    storeRef.current?.dispatch(
+    store.dispatch(
       hydrateAuth(
         saved
           ? {
@@ -31,7 +27,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             },
       ),
     );
-  }, []);
+  }
+  return store;
+}
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const storeRef = useRef<AppStore | null>(null);
+  if (!storeRef.current) {
+    storeRef.current = createHydratedStore();
+  }
 
   return <Provider store={storeRef.current}>{children}</Provider>;
 }

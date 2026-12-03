@@ -1,80 +1,138 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { WalletSidebar, type WalletSideTab } from "./WalletSidebar";
-import {
-  DEPOSIT_MAX_MMK,
-  DEPOSIT_METHODS,
-  DEPOSIT_MIN_MMK,
-} from "./deposit-mock";
+import { MethodLogo } from "./MethodLogo";
+import { DEPOSIT_MAX_MMK, DEPOSIT_MIN_MMK } from "./deposit-mock";
 import {
   useCancelPaymentMutation,
   useCreateDepositMutation,
   useCreateWithdrawMutation,
   useGetMyPaymentsQuery,
+  useGetPaymentMethodsQuery,
+  type AgentPaymentMethodOption,
   type PaymentRequestItem,
 } from "@/store/api/paymentsApi";
 import {
   formatPaymentDateTime,
-  formatPaymentRequestId,
   formatStatusLabel,
   isPendingPayment,
   statusPillClass,
 } from "@/lib/payment-format";
 import { formatMmk } from "@/lib/money-format";
+import { RowsSkeleton } from "@/components/ui/Skeleton";
+import { amountMmkColorClass } from "@/lib/amount-color";
+import { useAccumulatedPages } from "@/hooks/useAccumulatedPages";
+import { useInfiniteSentinel } from "@/hooks/useInfiniteSentinel";
 
 export type DepositMainTab = "deposit" | "withdraw" | "history";
 
 type Props = {
   balanceUsd: string;
   mmkPerUsd: string;
+  bonusUsd?: string;
   initialTab?: DepositMainTab;
 };
 
 export function DepositWorkspace({
   balanceUsd,
   mmkPerUsd,
+  bonusUsd = "0",
   initialTab = "deposit",
 }: Props) {
   const [tab, setTab] = useState<DepositMainTab>(initialTab);
-  const [amount, setAmount] = useState("100000");
-  const [methodId, setMethodId] = useState(DEPOSIT_METHODS[0]?.id ?? "");
-  const [reference, setReference] = useState("");
+  const [amount, setAmount] = useState("5000");
+  const [methodId, setMethodId] = useState<number | null>(null);
+  const [transactionNo, setTransactionNo] = useState("");
   const [accountName, setAccountName] = useState("");
   const [phone, setPhone] = useState("");
+  const [historyPage, setHistoryPage] = useState(1);
+  const historyLimit = 20;
   const [methodOpen, setMethodOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
 
-  const { data: paymentsData, isFetching: paymentsLoading } =
-    useGetMyPaymentsQuery({ page: 1, limit: 50 });
+  useEffect(() => {
+    if (!formSuccess) return;
+    const timer = window.setTimeout(() => setFormSuccess(null), 3000);
+    return () => window.clearTimeout(timer);
+  }, [formSuccess]);
+
+  const methodType = tab === "withdraw" ? "withdraw" : "deposit";
+  const { data: methodsData, isFetching: methodsLoading } =
+    useGetPaymentMethodsQuery(
+      { type: methodType },
+      { skip: tab === "history" },
+    );
+  const {
+    data: paymentsData,
+    isLoading: paymentsLoading,
+    isFetching: historyFetching,
+  } = useGetMyPaymentsQuery(
+    { page: historyPage, limit: historyLimit },
+    { skip: tab !== "history" },
+  );
+  const { data: pendingSourceData, isLoading: pendingLoading } =
+    useGetMyPaymentsQuery(
+      { page: 1, limit: 100 },
+      { skip: tab === "history" },
+    );
   const [createDeposit, { isLoading: depositing }] = useCreateDepositMutation();
   const [createWithdraw, { isLoading: withdrawing }] =
     useCreateWithdrawMutation();
   const [cancelPayment, { isLoading: cancelling }] = useCancelPaymentMutation();
   const submitting = depositing || withdrawing;
 
+  const methods = useMemo(
+    () => methodsData?.items ?? [],
+    [methodsData?.items],
+  );
+
+  useEffect(() => {
+    if (tab === "history") return;
+    if (methods.length === 0) {
+      setMethodId(null);
+      return;
+    }
+    setMethodId((prev) =>
+      prev != null && methods.some((m) => m.id === prev)
+        ? prev
+        : methods[0].id,
+    );
+  }, [methods, tab]);
+
   const selectedMethod = useMemo(
-    () => DEPOSIT_METHODS.find((m) => m.id === methodId) ?? DEPOSIT_METHODS[0],
-    [methodId],
+    () => methods.find((m) => m.id === methodId) ?? methods[0] ?? null,
+    [methods, methodId],
   );
 
   const pendingRows = useMemo(() => {
     const type = tab === "withdraw" ? "withdraw" : "deposit";
-    return (paymentsData?.items ?? []).filter((p) =>
+    return (pendingSourceData?.items ?? []).filter((p) =>
       isPendingPayment(p, type),
     );
-  }, [paymentsData, tab]);
+  }, [pendingSourceData, tab]);
 
-  const historyItems = useMemo(
-    () => paymentsData?.items ?? [],
-    [paymentsData],
-  );
+  const historyFilterKey = `history|${historyLimit}`;
+  const {
+    rows: historyItems,
+    total: historyTotal,
+    hasMore: historyHasMore,
+    loadMore: historyLoadMore,
+  } = useAccumulatedPages({
+    pageItems: paymentsData?.items,
+    total: paymentsData?.total,
+    page: historyPage,
+    setPage: setHistoryPage,
+    filterKey: historyFilterKey,
+    isFetching: historyFetching,
+  });
 
   function onSideSelect(side: WalletSideTab) {
     if (side === "transactions") return;
     if (side === "deposit" || side === "withdraw" || side === "history") {
       setTab(side);
+      if (side === "history") setHistoryPage(1);
       setFormError(null);
       setFormSuccess(null);
     }
@@ -84,10 +142,8 @@ export function DepositWorkspace({
     setFormError(null);
     setFormSuccess(null);
     try {
-      const cancelled = await cancelPayment({ id }).unwrap();
-      setFormSuccess(
-        `Cancelled ${formatPaymentRequestId(cancelled.id, cancelled.type)}.`,
-      );
+      await cancelPayment({ id }).unwrap();
+      setFormSuccess("Request cancelled.");
     } catch (err) {
       setFormError(extractApiError(err, tab === "withdraw" ? "withdraw" : "deposit"));
     }
@@ -110,6 +166,13 @@ export function DepositWorkspace({
       return;
     }
 
+    if (!selectedMethod) {
+      setFormError(
+        "No payment methods from your agent yet. Ask your agent to add one.",
+      );
+      return;
+    }
+
     try {
       if (tab === "withdraw") {
         const name = accountName.trim();
@@ -119,34 +182,37 @@ export function DepositWorkspace({
           return;
         }
         if (phoneDigits.length < 6) {
-          setFormError("Enter a valid KBZPay / Wave phone number.");
+          setFormError("Enter a valid phone number for cashout.");
           return;
         }
-        const created = await createWithdraw({
+        await createWithdraw({
           amountMmk: String(n),
-          method: selectedMethod?.label,
-          // phone for cashier payout
+          methodId: selectedMethod.id,
           reference: phoneDigits,
-          // account name for cashier payout
           playerNote: name,
         }).unwrap();
         setFormSuccess(
-          `Cashout request ${formatPaymentRequestId(created.id, "withdraw")} submitted. Waiting for admin approval.`,
+          "Withdraw request submitted. Waiting for agent approval.",
         );
         setAccountName("");
         setPhone("");
       } else {
-        const created = await createDeposit({
+        const txnNo = transactionNo.trim();
+        if (!txnNo) {
+          setFormError("Transaction No is required.");
+          return;
+        }
+        await createDeposit({
           amountMmk: String(n),
-          method: selectedMethod?.label,
-          reference: reference.trim() || undefined,
+          methodId: selectedMethod.id,
+          reference: txnNo,
         }).unwrap();
         setFormSuccess(
-          `Deposit request ${formatPaymentRequestId(created.id, "deposit")} submitted. Waiting for admin approval.`,
+          "Deposit request submitted. Waiting for agent approval.",
         );
-        setReference("");
+        setTransactionNo("");
       }
-      setAmount("100000");
+      setAmount("5000");
     } catch (err) {
       setFormError(extractApiError(err, tab === "withdraw" ? "withdraw" : "deposit"));
     }
@@ -158,21 +224,22 @@ export function DepositWorkspace({
         active={tab === "withdraw" ? "withdraw" : tab === "history" ? "history" : "deposit"}
         balanceUsd={balanceUsd}
         mmkPerUsd={mmkPerUsd}
+        bonusUsd={bonusUsd}
         onSelect={onSideSelect}
       />
 
       <div className="min-w-0 flex-1 space-y-4">
-        <div className="rounded-xl border border-[#d4af37]/40 bg-[#02150f] px-4 py-5 sm:px-5 sm:py-6">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4af37]/20 pb-4">
+        <div className="rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-5 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5 sm:py-6">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#f0e2bc] pb-4">
             <div>
-              <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.14em] text-[#e8c547]">
+              <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
                 {tab === "withdraw"
                   ? "WITHDRAW"
                   : tab === "history"
                     ? "HISTORY"
                     : "DEPOSIT"}
               </h1>
-              <p className="mt-1.5 text-[0.9rem] text-[#9a9280]">
+              <p className="mt-1.5 text-[0.9rem] text-[#9a8a68]">
                 {tab === "withdraw"
                   ? "Request a withdrawal from your wallet."
                   : tab === "history"
@@ -181,17 +248,17 @@ export function DepositWorkspace({
               </p>
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg border border-[#d4af37]/30 bg-[#01100b] p-1">
+            <div className="flex items-center gap-1 rounded-full border border-[#e7cf8f] bg-[#fdf8ec] p-1">
               {(["deposit", "withdraw", "history"] as DepositMainTab[]).map(
                 (t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setTab(t)}
-                    className={`rounded-md px-3.5 py-2 text-[0.82rem] font-semibold capitalize transition ${
+                    className={`rounded-full px-3.5 py-2 text-[0.82rem] font-semibold capitalize transition ${
                       tab === t
-                        ? "bg-[#d4af37] text-[#1a1205]"
-                        : "text-[#c5bba3] hover:text-[#e8c547]"
+                        ? "bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08] shadow-[0_3px_10px_rgba(196,154,42,0.35)]"
+                        : "text-[#7a6a45] hover:text-[#8a6410]"
                     }`}
                   >
                     {t}
@@ -205,23 +272,23 @@ export function DepositWorkspace({
             <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
               <form onSubmit={onSubmit} className="space-y-4">
                 <label className="block">
-                  <span className="mb-1.5 block text-[0.78rem] font-semibold tracking-[0.1em] text-[#d4af37]">
+                  <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
                     AMOUNT (MMK)
                   </span>
-                  <div className="flex items-center overflow-hidden rounded-lg border border-[#d4af37]/45 bg-[#01100b]">
+                  <div className="flex items-center overflow-hidden rounded-xl border border-[#e7cf8f] bg-white shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] focus-within:border-[#c49a2a]">
                     <input
                       value={amount}
                       onChange={(e) =>
                         setAmount(e.target.value.replace(/[^\d]/g, ""))
                       }
                       inputMode="numeric"
-                      className="w-full bg-transparent px-3.5 py-3 text-[1.05rem] font-semibold text-white outline-none"
+                      className="w-full bg-transparent px-3.5 py-3 text-[1.05rem] font-semibold text-[#2b1d08] outline-none"
                     />
-                    <span className="border-l border-[#d4af37]/30 px-3.5 py-3 text-[0.85rem] font-bold text-[#d4af37]">
+                    <span className="border-l border-[#f0e2bc] px-3.5 py-3 text-[0.85rem] font-bold text-[#a67c1a]">
                       MMK
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[0.75rem] text-[#9a9280]">
+                  <p className="mt-1.5 text-[0.75rem] text-[#9a8a68]">
                     Min: {DEPOSIT_MIN_MMK.toLocaleString("en-US")} MMK | Max:{" "}
                     {DEPOSIT_MAX_MMK.toLocaleString("en-US")} MMK
                     {tab === "withdraw"
@@ -231,25 +298,32 @@ export function DepositWorkspace({
                 </label>
 
                 <div className="relative">
-                  <span className="mb-1.5 block text-[0.78rem] font-semibold tracking-[0.1em] text-[#d4af37]">
+                  <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
                     {tab === "withdraw" ? "CASHOUT METHOD" : "DEPOSIT METHOD"}
                   </span>
                   <button
                     type="button"
                     onClick={() => setMethodOpen((v) => !v)}
-                    className="flex w-full items-center justify-between rounded-lg border border-[#d4af37]/45 bg-[#01100b] px-3.5 py-3 text-left"
+                    disabled={methodsLoading || methods.length === 0}
+                    className="flex w-full items-center justify-between rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-left shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] disabled:opacity-60"
                   >
                     <span className="flex items-center gap-2.5">
-                      <MethodBadge short={selectedMethod?.short ?? "?"} />
-                      <span className="text-[0.95rem] font-medium text-white">
-                        {selectedMethod?.label}
+                      <MethodLogo
+                        logoUrl={selectedMethod?.logoUrl}
+                        name={selectedMethod?.name}
+                        size={40}
+                      />
+                      <span className="text-[0.95rem] font-medium text-[#2b1d08]">
+                        {methodsLoading
+                          ? "Loading methods…"
+                          : selectedMethod?.name ?? "No methods from agent"}
                       </span>
                     </span>
                     <ChevronIcon open={methodOpen} />
                   </button>
-                  {methodOpen ? (
-                    <ul className="absolute z-10 mt-1.5 w-full overflow-hidden rounded-lg border border-[#d4af37]/45 bg-[#021a12] shadow-lg">
-                      {DEPOSIT_METHODS.map((m) => (
+                  {methodOpen && methods.length > 0 ? (
+                    <ul className="absolute z-10 mt-1.5 w-full overflow-hidden rounded-xl border border-[#e7cf8f] bg-white shadow-[0_14px_34px_rgba(138,100,16,0.22)]">
+                      {methods.map((m) => (
                         <li key={m.id}>
                           <button
                             type="button"
@@ -257,10 +331,23 @@ export function DepositWorkspace({
                               setMethodId(m.id);
                               setMethodOpen(false);
                             }}
-                            className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[0.92rem] text-white hover:bg-[#d4af37]/15"
+                            className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[0.92rem] text-[#2b1d08] hover:bg-[#fdf3d7]"
                           >
-                            <MethodBadge short={m.short} />
-                            {m.label}
+                            <MethodLogo logoUrl={m.logoUrl} name={m.name} size={40} />
+                            <span>
+                              {m.name}
+                              {/* Withdraw methods show name + logo only */}
+                              {tab === "deposit" && m.phone ? (
+                                <span className="mt-0.5 block text-[0.72rem] tabular-nums text-[#6f6046]">
+                                  {m.phone}
+                                </span>
+                              ) : null}
+                              {tab === "deposit" && m.accountName ? (
+                                <span className="mt-0.5 block text-[0.72rem] text-[#9a8a68]">
+                                  {m.accountName}
+                                </span>
+                              ) : null}
+                            </span>
                           </button>
                         </li>
                       ))}
@@ -268,22 +355,43 @@ export function DepositWorkspace({
                   ) : null}
                 </div>
 
+                {tab === "deposit" && selectedMethod?.phone ? (
+                  <div className="rounded-xl border border-[#e7cf8f] bg-[#fffaf0] px-3.5 py-3">
+                    <p className="text-[0.72rem] font-bold tracking-[0.12em] text-[#a67c1a]">
+                      PHONE NUMBER
+                    </p>
+                    <p className="mt-1 text-[1.05rem] font-semibold tabular-nums text-[#2b1d08]">
+                      {selectedMethod.phone}
+                    </p>
+                    {selectedMethod.accountName ? (
+                      <p className="mt-2 text-[0.72rem] font-bold tracking-[0.12em] text-[#a67c1a]">
+                        ACCOUNT NAME
+                      </p>
+                    ) : null}
+                    {selectedMethod.accountName ? (
+                      <p className="mt-1 text-[0.92rem] text-[#6f6046]">
+                        {selectedMethod.accountName}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 {tab === "withdraw" ? (
                   <>
                     <label className="block">
-                      <span className="mb-1.5 block text-[0.78rem] font-semibold tracking-[0.1em] text-[#d4af37]">
+                      <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
                         ACCOUNT NAME
                       </span>
                       <input
                         value={accountName}
                         onChange={(e) => setAccountName(e.target.value)}
                         placeholder="Name on KBZPay / Wave account"
-                        className="w-full rounded-lg border border-[#d4af37]/45 bg-[#01100b] px-3.5 py-3 text-[0.95rem] text-white placeholder:text-[#6b6560] outline-none focus:border-[#d4af37]"
+                        className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                         disabled={submitting}
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1.5 block text-[0.78rem] font-semibold tracking-[0.1em] text-[#d4af37]">
+                      <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
                         PHONE NUMBER
                       </span>
                       <input
@@ -293,36 +401,33 @@ export function DepositWorkspace({
                         }
                         inputMode="tel"
                         placeholder="09xxxxxxxxx"
-                        className="w-full rounded-lg border border-[#d4af37]/45 bg-[#01100b] px-3.5 py-3 text-[0.95rem] text-white placeholder:text-[#6b6560] outline-none focus:border-[#d4af37]"
+                        className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                         disabled={submitting}
                       />
                     </label>
                   </>
                 ) : (
                   <label className="block">
-                    <span className="mb-1.5 block text-[0.78rem] font-semibold tracking-[0.1em] text-[#d4af37]">
-                      REFERENCE / REMARKS{" "}
-                      <span className="font-normal text-[#9a9280]">
-                        (Optional)
-                      </span>
+                    <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
+                      TRANSACTION NO
                     </span>
                     <input
-                      value={reference}
-                      onChange={(e) => setReference(e.target.value)}
-                      placeholder="Enter slip / txn reference (optional)"
-                      className="w-full rounded-lg border border-[#d4af37]/45 bg-[#01100b] px-3.5 py-3 text-[0.95rem] text-white placeholder:text-[#6b6560] outline-none focus:border-[#d4af37]"
+                      value={transactionNo}
+                      onChange={(e) => setTransactionNo(e.target.value)}
+                      placeholder="Enter transaction number"
+                      className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                       disabled={submitting}
                     />
                   </label>
                 )}
 
                 {formError ? (
-                  <p className="rounded-lg border border-[#e74c3c]/40 bg-[rgba(120,30,30,0.25)] px-3 py-2 text-[0.85rem] text-[#ff8f8f]">
+                  <p className="rounded-xl border border-[#e57373]/60 bg-[#fdf0ef] px-3 py-2 text-[0.85rem] text-[#b42318]">
                     {formError}
                   </p>
                 ) : null}
                 {formSuccess ? (
-                  <p className="rounded-lg border border-[#2ecc71]/35 bg-[rgba(22,90,50,0.25)] px-3 py-2 text-[0.85rem] text-[#7dffa3]">
+                  <p className="rounded-xl border border-[#1f9d55]/40 bg-[#eefaf2] px-3 py-2 text-[0.85rem] text-[#157347]">
                     {formSuccess}
                   </p>
                 ) : null}
@@ -330,7 +435,7 @@ export function DepositWorkspace({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(180deg,#e0c56a_0%,#d4af37_55%,#b8922a_100%)] px-4 py-3.5 text-[0.95rem] font-extrabold tracking-[0.12em] text-[#1a1205] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-4 py-3.5 text-[0.95rem] font-extrabold tracking-[0.12em] text-[#2b1d08] shadow-[0_6px_18px_rgba(196,154,42,0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
                 >
                   <ShieldIcon />
                   {submitting
@@ -341,12 +446,20 @@ export function DepositWorkspace({
                 </button>
               </form>
 
-              {tab === "withdraw" ? <WithdrawInfoCard /> : <DepositInfoCard />}
+              {tab === "withdraw" ? (
+                <WithdrawInfoCard method={selectedMethod} />
+              ) : (
+                <DepositInfoCard method={selectedMethod} />
+              )}
             </div>
           ) : (
             <PaymentsHistoryTable
               items={historyItems}
-              loading={paymentsLoading && !paymentsData}
+              loading={paymentsLoading && historyItems.length === 0}
+              loadingMore={historyFetching && historyPage > 1}
+              total={historyTotal}
+              hasMore={historyHasMore}
+              onLoadMore={historyLoadMore}
             />
           )}
         </div>
@@ -354,7 +467,7 @@ export function DepositWorkspace({
         {tab === "deposit" || tab === "withdraw" ? (
           <PendingRequestsTable
             rows={pendingRows}
-            loading={paymentsLoading && !paymentsData}
+            loading={pendingLoading}
             cancelling={cancelling}
             onCancel={onCancelPending}
             onViewHistory={() => setTab("history")}
@@ -364,7 +477,7 @@ export function DepositWorkspace({
           />
         ) : null}
 
-        <footer className="flex flex-col gap-2 border-t border-[#d4af37]/15 pt-4 text-[0.72rem] text-[#7a7468] sm:flex-row sm:items-center sm:justify-between">
+        <footer className="flex flex-col gap-2 border-t border-[#f0e2bc] pt-4 text-[0.72rem] text-[#9a8a68] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2025 Shwe Dunn Casino. All rights reserved.</p>
           <p className="inline-flex items-center gap-2">
             Licensed &amp; Regulated | 18+ | Play Responsibly
@@ -376,47 +489,63 @@ export function DepositWorkspace({
   );
 }
 
-function DepositInfoCard() {
+function DepositInfoCard({
+  method,
+}: {
+  method: AgentPaymentMethodOption | null;
+}) {
   return (
-    <aside className="h-fit rounded-xl border border-[#d4af37]/40 bg-[#01100b] px-4 py-4">
-      <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#e8c547]">
+    <aside className="h-fit rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+      <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#8a6410]">
         DEPOSIT INFORMATION
       </h2>
       <ul className="mt-4 space-y-3.5">
-        <InfoRow icon="clock" label="Processing Time" value="After admin approve" />
+        <InfoRow icon="clock" label="Processing Time" value="Within an hour" />
         <InfoRow
           icon="bank"
           label="Daily Limit"
           value={`${DEPOSIT_MIN_MMK.toLocaleString("en-US")} – ${DEPOSIT_MAX_MMK.toLocaleString("en-US")} MMK`}
         />
-        <InfoRow icon="wallet" label="Transaction Fee" value="Free" />
+        <InfoRow
+          icon="wallet"
+          label="Agent method"
+          value={method?.name ?? "—"}
+        />
       </ul>
-      <p className="mt-4 text-[0.75rem] leading-relaxed text-[#9a9280]">
-        Transfer MMK first, then submit this request with your reference.
-        Balance updates after admin approval.
+      <p className="mt-4 text-[0.75rem] leading-relaxed text-[#9a8a68]">
+        Transfer MMK to the phone number and submit your transaction number.
+        Balance updates after your agent approves.
       </p>
     </aside>
   );
 }
 
-function WithdrawInfoCard() {
+function WithdrawInfoCard({
+  method,
+}: {
+  method: AgentPaymentMethodOption | null;
+}) {
   return (
-    <aside className="h-fit rounded-xl border border-[#d4af37]/40 bg-[#01100b] px-4 py-4">
-      <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#e8c547]">
+    <aside className="h-fit rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+      <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#8a6410]">
         WITHDRAW INFORMATION
       </h2>
       <ul className="mt-4 space-y-3.5">
-        <InfoRow icon="clock" label="Processing Time" value="After admin approve" />
+        <InfoRow icon="clock" label="Processing Time" value="Within an hour" />
         <InfoRow
           icon="bank"
           label="Amount Range"
           value={`${DEPOSIT_MIN_MMK.toLocaleString("en-US")} – ${DEPOSIT_MAX_MMK.toLocaleString("en-US")} MMK`}
         />
-        <InfoRow icon="wallet" label="Wallet check" value="MMK balance required" />
+        <InfoRow
+          icon="wallet"
+          label="Allowed method"
+          value={method?.name ?? "—"}
+        />
       </ul>
-      <p className="mt-4 text-[0.75rem] leading-relaxed text-[#9a9280]">
-        Cashout = withdraw. Enter the name + phone for your KBZPay / Wave
-        account so cashier can send money. Balance is checked before submit.
+      <p className="mt-4 text-[0.75rem] leading-relaxed text-[#9a8a68]">
+        Only cash balance can be withdrawn. Daily login &amp; quest bonuses are
+        play-only (bet only) and cannot be cashed out.
       </p>
     </aside>
   );
@@ -438,30 +567,85 @@ function PendingRequestsTable({
   title?: string;
 }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-[#d4af37]/40 bg-[#02150f]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/25 px-4 py-3.5">
+    <section className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7cf8f] px-4 py-3.5">
         <div className="flex items-center gap-2">
-          <h2 className="text-[0.95rem] font-bold tracking-[0.08em] text-white">
+          <h2 className="text-[0.95rem] font-bold tracking-[0.08em] text-[#2b1d08]">
             {title}
           </h2>
-          <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[#d4af37] px-1.5 py-0.5 text-[0.7rem] font-bold text-[#1a1205]">
+          <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-1.5 py-0.5 text-[0.7rem] font-bold text-[#2b1d08]">
             {rows.length}
           </span>
         </div>
         <button
           type="button"
           onClick={onViewHistory}
-          className="text-[0.82rem] font-semibold text-[#d4af37] hover:text-[#f0d78c]"
+          className="text-[0.82rem] font-semibold text-[#a67c1a] hover:text-[#8a6410]"
         >
           View All History →
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Mobile cards */}
+      <div className="space-y-2 p-3 md:hidden">
+        {loading ? (
+          <div className="py-4">
+            <RowsSkeleton rows={2} />
+          </div>
+        ) : rows.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[#9a8a68]">
+            No pending requests.
+          </p>
+        ) : (
+          rows.map((row) => (
+            <div
+              key={row.id}
+              className="rounded-lg border border-[#e7cf8f] bg-white px-3.5 py-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[0.78rem] text-[#9a8a68]">
+                    {formatPaymentDateTime(row.createdAt)}
+                  </p>
+                  <p className="mt-1 truncate text-[0.9rem] text-[#2b1d08]">
+                    {row.method ?? "—"}
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-[0.75rem] text-[#6f6046]">
+                    {row.reference ?? "—"}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full border px-2 py-0.5 text-[0.65rem] font-bold ${statusPillClass(row.status)}`}
+                >
+                  {formatStatusLabel(row.status)}
+                </span>
+              </div>
+              <div className="mt-2.5 flex items-center justify-between gap-2">
+                <p
+                  className={`text-[1rem] font-bold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+                >
+                  {Number(row.amountMmk).toLocaleString("en-US")} MMK
+                </p>
+                <button
+                  type="button"
+                  disabled={cancelling}
+                  onClick={() => onCancel?.(row.id)}
+                  className="rounded-full border border-[#e57373]/60 px-2.5 py-1 text-[0.72rem] font-semibold text-[#b42318] disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] text-left text-[0.88rem]">
           <thead>
-            <tr className="border-b border-[#d4af37]/20 text-[0.68rem] tracking-[0.12em] text-[#9a9280]">
-              <th className="px-4 py-3 font-semibold">REQUEST ID</th>
+            <tr className="border-b border-[#f0e2bc] text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
+              <th className="px-4 py-3 font-semibold">TRANSACTION NO</th>
               <th className="px-4 py-3 font-semibold">DATE &amp; TIME</th>
               <th className="px-4 py-3 font-semibold">METHOD</th>
               <th className="px-4 py-3 font-semibold">AMOUNT (MMK)</th>
@@ -472,27 +656,32 @@ function PendingRequestsTable({
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-[#9a9280]">
-                  Loading…
+                <td colSpan={6} className="px-4 py-4">
+                  <RowsSkeleton rows={2} />
                 </td>
               </tr>
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-[#9a9280]">
+                <td colSpan={6} className="px-4 py-8 text-center text-[#9a8a68]">
                   No pending requests.
                 </td>
               </tr>
             ) : (
               rows.map((row) => (
-                <tr key={row.id} className="border-t border-[#d4af37]/15 text-white">
-                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#c5bba3]">
-                    {formatPaymentRequestId(row.id, row.type)}
+                <tr
+                  key={row.id}
+                  className="border-t border-[#f5ead2] text-[#2b1d08]"
+                >
+                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#6f6046]">
+                    {row.reference ?? "—"}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-[#e8e0d0]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-[#4a3f2a]">
                     {formatPaymentDateTime(row.createdAt)}
                   </td>
                   <td className="px-4 py-3.5">{row.method ?? "—"}</td>
-                  <td className="px-4 py-3.5 font-semibold tabular-nums">
+                  <td
+                    className={`px-4 py-3.5 font-semibold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+                  >
                     {Number(row.amountMmk).toLocaleString("en-US")}
                   </td>
                   <td className="px-4 py-3.5">
@@ -507,7 +696,7 @@ function PendingRequestsTable({
                       type="button"
                       disabled={cancelling}
                       onClick={() => onCancel?.(row.id)}
-                      className="rounded-md border border-[#e74c3c]/45 px-2.5 py-1 text-[0.72rem] font-semibold text-[#ff8f8f] transition hover:bg-[rgba(120,30,30,0.3)] disabled:opacity-50"
+                      className="rounded-full border border-[#e57373]/60 px-2.5 py-1 text-[0.72rem] font-semibold text-[#b42318] transition hover:bg-[#fdf0ef] disabled:opacity-50"
                     >
                       Cancel
                     </button>
@@ -525,20 +714,85 @@ function PendingRequestsTable({
 function PaymentsHistoryTable({
   items,
   loading,
+  loadingMore,
+  total,
+  hasMore,
+  onLoadMore,
 }: {
   items: PaymentRequestItem[];
   loading?: boolean;
+  loadingMore?: boolean;
+  total: number;
+  hasMore: boolean;
+  onLoadMore: () => void;
 }) {
+  const sentinelRef = useInfiniteSentinel(
+    useCallback(() => onLoadMore(), [onLoadMore]),
+    hasMore && !loading && !loadingMore,
+  );
+
   return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-[#d4af37]/35 bg-[#01100b]">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] text-left text-[0.88rem]">
+    <div className="mt-5 overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+      <div className="border-b border-[#f0e2bc] px-4 py-3">
+        <p className="text-[0.8rem] text-[#9a8a68]">
+          Showing {items.length} of {total}
+          {hasMore ? " · scroll for more" : ""}
+        </p>
+      </div>
+
+      <div className="space-y-2 p-3 md:hidden">
+        {loading ? (
+          <div className="py-4">
+            <RowsSkeleton rows={3} />
+          </div>
+        ) : items.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[#9a8a68]">
+            No payment history yet.
+          </p>
+        ) : (
+          items.map((row) => (
+            <div
+              key={row.id}
+              className="rounded-lg border border-[#e7cf8f] bg-white/95 px-3.5 py-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[0.75rem] capitalize text-[#6f6046]">
+                    {row.type === "withdraw" ? "cashout" : row.type}
+                    {" · "}
+                    {row.method ?? "—"}
+                  </p>
+                  <p className="mt-1 text-[0.78rem] text-[#9a8a68]">
+                    {formatPaymentDateTime(row.createdAt)}
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-[0.72rem] text-[#9a8a68]">
+                    {row.reference ?? "—"}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full border px-2 py-0.5 text-[0.65rem] font-bold ${statusPillClass(row.status)}`}
+                >
+                  {formatStatusLabel(row.status)}
+                </span>
+              </div>
+              <p
+                className={`mt-2 text-[1rem] font-bold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+              >
+                {Number(row.amountMmk).toLocaleString("en-US")} MMK
+              </p>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[760px] text-left text-[0.88rem]">
           <thead>
-            <tr className="border-b border-[#d4af37]/20 text-[0.68rem] tracking-[0.12em] text-[#9a9280]">
-              <th className="px-4 py-3 font-semibold">REQUEST ID</th>
-              <th className="px-4 py-3 font-semibold">TYPE</th>
+            <tr className="border-b border-[#f0e2bc] text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
               <th className="px-4 py-3 font-semibold">DATE &amp; TIME</th>
+              <th className="px-4 py-3 font-semibold">TYPE</th>
               <th className="px-4 py-3 font-semibold">METHOD</th>
+              <th className="px-4 py-3 font-semibold">TRANSACTION NO</th>
               <th className="px-4 py-3 font-semibold">DETAILS</th>
               <th className="px-4 py-3 font-semibold">AMOUNT (MMK)</th>
               <th className="px-4 py-3 font-semibold">STATUS</th>
@@ -547,39 +801,38 @@ function PaymentsHistoryTable({
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[#9a9280]">
-                  Loading…
+                <td colSpan={7} className="px-4 py-4">
+                  <RowsSkeleton rows={3} />
                 </td>
               </tr>
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[#9a9280]">
+                <td colSpan={7} className="px-4 py-8 text-center text-[#9a8a68]">
                   No payment history yet.
                 </td>
               </tr>
             ) : (
               items.map((row) => (
-                <tr key={row.id} className="border-t border-[#d4af37]/15 text-white">
-                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#c5bba3]">
-                    {formatPaymentRequestId(row.id, row.type)}
+                <tr
+                  key={row.id}
+                  className="border-t border-[#f5ead2] text-[#2b1d08]"
+                >
+                  <td className="whitespace-nowrap px-4 py-3.5 text-[#4a3f2a]">
+                    {formatPaymentDateTime(row.createdAt)}
                   </td>
                   <td className="px-4 py-3.5 capitalize">
                     {row.type === "withdraw" ? "cashout" : row.type}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-[#e8e0d0]">
-                    {formatPaymentDateTime(row.createdAt)}
-                  </td>
                   <td className="px-4 py-3.5">{row.method ?? "—"}</td>
-                  <td className="px-4 py-3.5 text-[0.82rem] text-[#c5bba3]">
-                    {row.type === "withdraw" ? (
-                      <span>
-                        {row.playerNote ?? "—"} · {row.reference ?? "—"}
-                      </span>
-                    ) : (
-                      row.reference ?? "—"
-                    )}
+                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#6f6046]">
+                    {row.reference ?? "—"}
                   </td>
-                  <td className="px-4 py-3.5 font-semibold tabular-nums">
+                  <td className="px-4 py-3.5 text-[0.82rem] text-[#6f6046]">
+                    {row.type === "withdraw" ? (row.playerNote ?? "—") : "—"}
+                  </td>
+                  <td
+                    className={`px-4 py-3.5 font-semibold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+                  >
                     {Number(row.amountMmk).toLocaleString("en-US")}
                   </td>
                   <td className="px-4 py-3.5">
@@ -594,6 +847,10 @@ function PaymentsHistoryTable({
             )}
           </tbody>
         </table>
+      </div>
+
+      <div ref={sentinelRef} className="px-4 py-3 text-center text-[0.75rem] text-[#9a8a68]">
+        {loadingMore ? "Loading more…" : hasMore ? "Scroll for more" : null}
       </div>
     </div>
   );
@@ -614,14 +871,6 @@ function extractApiError(
     : "Could not submit deposit request. Please try again.";
 }
 
-function MethodBadge({ short }: { short: string }) {
-  return (
-    <span className="inline-flex size-8 items-center justify-center rounded-md border border-[#d4af37]/45 bg-[#0a2a1c] text-[0.58rem] font-extrabold text-[#e8c547]">
-      {short}
-    </span>
-  );
-}
-
 function InfoRow({
   icon,
   label,
@@ -633,16 +882,16 @@ function InfoRow({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[#d4af37]/35 bg-[#02150f] text-[#d4af37]">
+      <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#e7cf8f] bg-[#fffaf0] text-[#a67c1a]">
         {icon === "clock" ? <ClockIcon /> : null}
         {icon === "bank" ? <BankIcon /> : null}
         {icon === "wallet" ? <WalletGlyph /> : null}
       </span>
       <div>
-        <p className="text-[0.72rem] font-semibold tracking-wide text-[#9a9280]">
+        <p className="text-[0.72rem] font-semibold tracking-wide text-[#9a8a68]">
           {label}
         </p>
-        <p className="mt-0.5 text-[0.9rem] font-semibold text-white">{value}</p>
+        <p className="mt-0.5 text-[0.9rem] font-semibold text-[#2b1d08]">{value}</p>
       </div>
     </li>
   );
@@ -655,7 +904,7 @@ function ChevronIcon({ open }: { open: boolean }) {
       height="16"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#d4af37"
+      stroke="#a67c1a"
       strokeWidth="1.8"
       className={`transition ${open ? "rotate-180" : ""}`}
       aria-hidden

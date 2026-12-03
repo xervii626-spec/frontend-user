@@ -9,6 +9,8 @@ type Props = {
   active: WalletSideTab;
   balanceUsd: string;
   mmkPerUsd: string;
+  /** Play-only bonus (daily login / quests) — not withdrawable */
+  bonusUsd?: string;
   onSelect?: (tab: WalletSideTab) => void;
 };
 
@@ -23,22 +25,35 @@ export function WalletSidebar({
   active,
   balanceUsd,
   mmkPerUsd,
+  bonusUsd = "0",
   onSelect,
 }: Props) {
   const mmk = formatMmk(balanceUsd, mmkPerUsd);
+  const bonusMmk = formatMmk(bonusUsd, mmkPerUsd);
 
   return (
-    <aside className="flex w-full flex-col rounded-xl border border-[#d4af37]/40 bg-[#02150f] lg:w-[260px] lg:shrink-0">
-      <div className="border-b border-[#d4af37]/25 px-4 py-4">
-        <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-[#d4af37]">
+    <aside className="flex w-full flex-col rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)] lg:w-[260px] lg:shrink-0">
+      <div className="border-b border-[#f0e2bc] px-4 py-4">
+        <p className="text-[0.7rem] font-bold tracking-[0.16em] text-[#a67c1a]">
           USER WALLET
         </p>
-        <div className="mt-3 rounded-lg border border-[#d4af37]/35 bg-[#01100b] px-3.5 py-3.5">
-          <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a9280]">
-            TOTAL BALANCE
+        <div className="mt-3 rounded-xl border border-[#e7cf8f] bg-[#fffaf0] px-3.5 py-3.5">
+          <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
+            CASH (WITHDRAWABLE)
           </p>
-          <p className="mt-1.5 text-[1.45rem] font-bold leading-none text-[#e8c547]">
+          <p className="mt-1.5 text-[1.45rem] font-bold leading-none text-[#a67c1a]">
             {mmk} MMK
+          </p>
+        </div>
+        <div className="mt-2 rounded-xl border border-[#f0e2bc] bg-white px-3.5 py-3">
+          <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
+            PLAY BONUS
+          </p>
+          <p className="mt-1 text-[1.1rem] font-bold leading-none text-[#2b1d08]">
+            {bonusMmk} MMK
+          </p>
+          <p className="mt-1.5 text-[0.68rem] leading-snug text-[#9a8a68]">
+            Bet only · daily login &amp; quests · not withdrawable
           </p>
         </div>
       </div>
@@ -46,10 +61,10 @@ export function WalletSidebar({
       <nav className="flex flex-col gap-1.5 p-3">
         {ITEMS.map((item) => {
           const isActive = item.key === active;
-          const className = `inline-flex items-center gap-3 rounded-lg border px-3.5 py-3 text-[0.95rem] font-semibold transition ${
+          const className = `inline-flex items-center gap-3 rounded-xl border px-3.5 py-3 text-[0.95rem] font-semibold transition ${
             isActive
-              ? "border-[#d4af37] bg-[#d4af37]/15 text-[#e8c547]"
-              : "border-transparent text-white hover:border-[#d4af37]/35 hover:text-[#e8c547]"
+              ? "border-[#c49a2a] bg-[#f7ead0] text-[#2b1d08] shadow-[0_3px_10px_rgba(196,154,42,0.20)]"
+              : "border-transparent text-[#4a3f2a] hover:border-[#e7cf8f] hover:bg-[#fffaf0] hover:text-[#8a6410]"
           }`;
 
           if (item.href) {
@@ -75,8 +90,8 @@ export function WalletSidebar({
         })}
       </nav>
 
-      <div className="mt-auto border-t border-[#d4af37]/20 px-4 py-4">
-        <p className="flex items-start gap-2 text-[0.72rem] leading-relaxed text-[#9a9280]">
+      <div className="mt-auto border-t border-[#f0e2bc] px-4 py-4">
+        <p className="flex items-start gap-2 text-[0.72rem] leading-relaxed text-[#9a8a68]">
           <LockIcon />
           Your funds are safe and secure with Shwe Dunn Casino.
         </p>
@@ -92,7 +107,7 @@ function SideIcon({
   name: WalletSideTab;
   active: boolean;
 }) {
-  const stroke = active ? "#e8c547" : "#d4af37";
+  const stroke = active ? "#8a6410" : "#c49a2a";
   const common = {
     width: 18,
     height: 18,
@@ -141,7 +156,7 @@ function LockIcon() {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#d4af37"
+      stroke="#c49a2a"
       strokeWidth="1.7"
       className="mt-0.5 shrink-0"
       aria-hidden

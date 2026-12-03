@@ -1,5 +1,3 @@
-import { SdLogo } from "../brand/SdLogo";
-
 const TRUST = [
   { title: "100% SECURE", desc: "Your security is our priority", icon: "shield" },
   { title: "FAST PAYOUTS", desc: "Quick & reliable withdrawals", icon: "trophy" },
@@ -10,36 +8,31 @@ const TRUST = [
 export function LoginHero() {
   return (
     <div className="sd-animate-in flex w-full max-w-[640px] flex-col items-start">
-      <SdLogo
-        size={158}
-        className="mb-4 drop-shadow-[0_10px_36px_rgba(212,175,55,0.4)]"
-      />
-
-      <h1 className="font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#e8c547] md:text-[3.35rem] lg:text-[3.6rem]">
+      <h1 className="font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#2b1d08] md:text-[3.35rem] lg:text-[3.6rem]">
         SHWE DUNN
       </h1>
-      <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[0.95rem] font-medium tracking-[0.42em] text-[#d4af37] md:text-[1.05rem]">
+      <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[0.95rem] font-medium tracking-[0.42em] text-[#a67c1a] md:text-[1.05rem]">
         ONLINE CASINO
       </p>
 
       {/* Separator between ONLINE CASINO and Play at Shwe Dunn */}
-      <div className="my-5 flex w-full max-w-[420px] items-center gap-3 text-[#e8c547]">
+      <div className="my-5 flex w-full max-w-[420px] items-center gap-3 text-[#c49a2a]">
         <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/15 via-[#d4af37]/90 to-[#d4af37]/55" />
         <span
-          className="inline-block size-2.5 rotate-45 bg-[#e8c547] shadow-[0_0_10px_rgba(232,197,71,0.55)]"
+          className="inline-block size-2.5 rotate-45 bg-[#c49a2a] shadow-[0_0_10px_rgba(196,154,42,0.45)]"
           aria-hidden
         />
         <span className="h-px flex-1 bg-gradient-to-l from-[#d4af37]/15 via-[#d4af37]/90 to-[#d4af37]/55" />
       </div>
 
       <p className="font-[family-name:var(--font-cinzel)] text-[1.85rem] font-semibold leading-tight md:text-[2.25rem]">
-        <span className="text-[#f7f2e6]">Play at </span>
-        <span className="bg-[linear-gradient(180deg,#ffe9a0_0%,#e0b93a_48%,#b8860b_100%)] bg-clip-text text-transparent">
+        <span className="text-[#2b1d08]">Play at </span>
+        <span className="bg-[linear-gradient(180deg,#d9a92c_0%,#b8860b_55%,#8a6410_100%)] bg-clip-text text-transparent">
           Shwe Dunn
         </span>
       </p>
 
-      <p className="mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#ddd2b8]">
+      <p className="mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#6f6046]">
         Trusted casino experience. Big wins.
         <br className="hidden sm:block" />
         Real rewards.
@@ -51,17 +44,17 @@ export function LoginHero() {
           <div
             key={item.title}
             className={`flex min-w-[46%] flex-1 items-center gap-3 sm:min-w-0 sm:gap-3.5 sm:px-3.5 ${
-              i > 0 ? "sm:border-l sm:border-[#d4af37]/40" : "sm:pl-0"
+              i > 0 ? "sm:border-l sm:border-[#d9b64f]/50" : "sm:pl-0"
             }`}
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#e8c547] sm:h-14 sm:w-14">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#a67c1a] sm:h-14 sm:w-14">
               <TrustIcon name={item.icon} />
             </div>
             <div className="flex min-w-0 flex-col justify-center gap-1.5">
-              <p className="text-[0.78rem] font-bold leading-none tracking-[0.02em] text-[#f0d78c]">
+              <p className="text-[0.78rem] font-bold leading-none tracking-[0.02em] text-[#2b1d08]">
                 {item.title}
               </p>
-              <p className="text-[0.72rem] leading-snug text-[#d8d0bc]">
+              <p className="text-[0.72rem] leading-snug text-[#6f6046]">
                 {item.desc}
               </p>
             </div>

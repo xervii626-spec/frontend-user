@@ -8,7 +8,7 @@ import {
   DepositWorkspace,
   type DepositMainTab,
 } from "@/components/deposit/DepositWorkspace";
-import { useLobbyLogout } from "@/hooks/useLobbyLogout";
+import { BrandedChecking } from "@/components/ui/Skeleton";
 import { useMeQuery } from "@/store/api/authApi";
 import { useGetRateQuery } from "@/store/api/paymentsApi";
 
@@ -23,7 +23,6 @@ export default function DepositPage() {
 }
 
 function DepositView() {
-  const onLogout = useLobbyLogout();
   const search = useSearchParams();
   const { data: me } = useMeQuery();
   const { data: rateData } = useGetRateQuery();
@@ -33,29 +32,37 @@ function DepositView() {
     tabParam === "withdraw" || tabParam === "history" ? tabParam : "deposit";
 
   return (
-    <div className="min-h-screen w-full bg-[#01100b] text-[#f5efe0]">
+    <div className="relative min-h-screen w-full text-[#2b1d08]">
+      {/* Pearl silk + gold background (same as home) */}
+      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/login-bg-white-gold.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      <div className="relative z-10">
       <LobbyHeader
         active="deposit"
         balanceUsd={me?.balance?.realBalance ?? "0"}
         mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
-        onLogout={onLogout}
       />
 
       <main className="w-full px-3 pb-6 pt-4 sm:px-4 lg:px-5">
         <DepositWorkspace
           balanceUsd={me?.balance?.realBalance ?? "0"}
+          bonusUsd={me?.balance?.bonusMoney ?? "0"}
           mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
           initialTab={initialTab}
         />
       </main>
+      </div>
     </div>
   );
 }
 
 function DepositLoading() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-[#01100b] text-[#d4af37]">
-      Loading…
-    </div>
-  );
+  return <BrandedChecking message="Loading…" />;
 }

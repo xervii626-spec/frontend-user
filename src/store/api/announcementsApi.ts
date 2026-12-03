@@ -29,10 +29,18 @@ export const announcementsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Announcements"],
     }),
+    markAllAnnouncementsRead: build.mutation<{ ok: boolean }, void>({
+      query: () => ({
+        url: "/announcements/read-all",
+        method: "POST",
+      }),
+      invalidatesTags: ["Announcements"],
+    }),
   }),
 });
 
 export const {
   useGetAnnouncementInboxQuery,
   useMarkAnnouncementReadMutation,
+  useMarkAllAnnouncementsReadMutation,
 } = announcementsApi;

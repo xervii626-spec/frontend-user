@@ -8,6 +8,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { setCredentials } from "@/store/features/auth/authSlice";
 import { saveAuthSession } from "@/lib/auth-storage";
 import { saveDailyLoginPrompt } from "@/lib/daily-login-prompt";
+import { SdLogo } from "@/components/brand/SdLogo";
 
 function parseApiError(err: unknown): string {
   if (!err || typeof err !== "object") return "Login failed. Please try again.";
@@ -37,13 +38,11 @@ export function LoginForm() {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const registerUrl = publicSettings?.telegramRegisterUrl?.trim() || "";
+
   function onRegisterClick() {
-    const url = publicSettings?.telegramRegisterUrl?.trim();
-    if (!url) {
-      setError("Registration via Telegram is not configured yet.");
-      return;
-    }
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (!registerUrl) return;
+    window.open(registerUrl, "_blank", "noopener,noreferrer");
   }
 
   const canSubmit = useMemo(
@@ -98,15 +97,13 @@ export function LoginForm() {
   }
 
   return (
-    <div className="sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[16px] border border-[#d4af37]/7 bg-[linear-gradient(180deg,rgba(12,55,42,0.84)_0%,rgba(5,24,18,0.92)_100%)] px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7">
+    <div className="sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[20px] border border-[#e7cf8f] bg-white/90 px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7">
       <div className="mb-5 text-center">
-        <div className="mx-auto mb-2 text-[#e8c547] drop-shadow-[0_0_12px_rgba(232,197,71,0.45)]">
-          <CrownIcon />
-        </div>
-        <h2 className="font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#e8c547] md:text-[1.6rem]">
+        <SdLogo size={96} className="mx-auto mb-3 justify-center" />
+        <h2 className="font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#2b1d08] md:text-[1.6rem]">
           WELCOME BACK
         </h2>
-        <p className="mt-1.5 text-[0.85rem] text-[#b7cfc3]">
+        <p className="mt-1.5 text-[0.85rem] text-[#6f6046]">
           Sign in to continue your winning journey.
         </p>
       </div>
@@ -114,7 +111,7 @@ export function LoginForm() {
       {error ? (
         <div
           role="alert"
-          className="mb-4 rounded-md border border-red-500/50 bg-red-950/50 px-3 py-2.5 text-center text-sm text-red-200"
+          className="mb-4 rounded-xl border border-[#e5a3a3] bg-[#fdf0ef] px-3 py-2.5 text-center text-sm text-[#b42318]"
         >
           {error}
         </div>
@@ -122,11 +119,11 @@ export function LoginForm() {
 
       <form className="space-y-3.5" onSubmit={onSubmit}>
         <label className="block">
-          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#d4af37]">
+          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
             USERNAME
           </span>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#d4af37]">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a67c1a]">
               <UserIcon />
             </span>
             <input
@@ -137,17 +134,17 @@ export function LoginForm() {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter your username"
               disabled={isLoading}
-              className="sd-input w-full rounded-md border border-[#d4af37]/55 bg-[#061910]/75 py-[0.7rem] pl-10 pr-3 text-sm text-[#f5efe0] placeholder:text-[#9aaf9f]/70 disabled:opacity-60"
+              className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-3 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
             />
           </div>
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#d4af37]">
+          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
             PASSWORD
           </span>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#d4af37]">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a67c1a]">
               <LockIcon />
             </span>
             <input
@@ -158,13 +155,13 @@ export function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               disabled={isLoading}
-              className="sd-input w-full rounded-md border border-[#d4af37]/55 bg-[#061910]/75 py-[0.7rem] pl-10 pr-10 text-sm text-[#f5efe0] placeholder:text-[#9aaf9f]/70 disabled:opacity-60"
+              className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-10 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
             />
             <button
               type="button"
               aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#d4af37]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a67c1a]"
             >
               <EyeIcon open={showPassword} />
             </button>
@@ -172,24 +169,24 @@ export function LoginForm() {
         </label>
 
         <div className="flex items-center justify-between gap-3 pt-0.5 text-[0.8rem]">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-[#c5d5cc]">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-[#6f6046]">
             <input
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="size-3.5 rounded-sm accent-[#d4af37]"
+              className="size-3.5 rounded-sm accent-[#c49a2a]"
             />
             Remember me
           </label>
-          <button type="button" className="font-medium text-[#e8c547] hover:underline">
-            Forgot Password?
-          </button>
+          <span className="text-[0.75rem] text-[#9a8a68]">
+            Contact support to reset password
+          </span>
         </div>
 
         <button
           type="submit"
           disabled={!canSubmit}
-          className="sd-gold-btn mt-0.5 flex w-full items-center justify-center gap-2 rounded-md py-3 text-[0.82rem] font-extrabold tracking-[0.18em] text-[#1c1406] disabled:cursor-not-allowed disabled:opacity-55"
+          className="sd-gold-btn mt-0.5 flex w-full items-center justify-center gap-2 rounded-full py-3 text-[0.82rem] font-extrabold tracking-[0.18em] text-[#2b1d08] disabled:cursor-not-allowed disabled:opacity-55"
         >
           {isLoading ? "SIGNING IN…" : "SIGN IN"}
           {!isLoading ? (
@@ -200,57 +197,23 @@ export function LoginForm() {
         </button>
       </form>
 
-      <div className="sd-divider-ornament my-5 text-[0.6rem] tracking-[0.2em] text-[#d4af37]/90">
-        OR CONTINUE WITH
-      </div>
-
-      <div className="grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          className="flex items-center justify-center gap-2 rounded-md border border-[#d4af37]/35 bg-[#071a12]/65 px-2 py-2.5 text-[0.78rem] font-semibold text-[#f5efe0] transition hover:border-[#d4af37]/75"
-        >
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-[#00a651] text-[0.55rem] font-black leading-none text-white">
-            KBZ
-          </span>
-          KBZPay
-        </button>
-        <button
-          type="button"
-          className="flex items-center justify-center gap-2 rounded-md border border-[#d4af37]/35 bg-[#071a12]/65 px-2 py-2.5 text-[0.78rem] font-semibold text-[#f5efe0] transition hover:border-[#d4af37]/75"
-        >
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[0.65rem] font-black text-[#1e88e5]">
-            W
-          </span>
-          Wave Money
-        </button>
-      </div>
-
-      <p className="mt-5 text-center text-[0.85rem] text-[#c5d5cc]">
-        New to Shwe Dunn?{" "}
-        <button
-          type="button"
-          onClick={onRegisterClick}
-          className="font-semibold text-[#e8c547] hover:underline"
-        >
-          Register Now →
-        </button>
-      </p>
+      {registerUrl ? (
+        <p className="mt-5 text-center text-[0.85rem] text-[#6f6046]">
+          New to Shwe Dunn?{" "}
+          <button
+            type="button"
+            onClick={onRegisterClick}
+            className="inline-flex min-h-11 items-center font-semibold text-[#a67c1a] underline-offset-2 hover:underline"
+          >
+            Register via Telegram →
+          </button>
+        </p>
+      ) : (
+        <p className="mt-5 text-center text-[0.8rem] text-[#9a8a68]">
+          Ask your agent for a register link.
+        </p>
+      )}
     </div>
-  );
-}
-
-function CrownIcon() {
-  return (
-    <svg
-      width="38"
-      height="32"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden
-      className="mx-auto"
-    >
-      <path d="M3 18.2h18V20H3v-1.8Zm1-3.4 2.7-7.2L9.8 12l2.2-7 2.2 7 3.1-4.4 2.7 7.2H4Z" />
-    </svg>
   );
 }
 

@@ -44,3 +44,24 @@ export function clearDailyLoginPrompt() {
   if (typeof window === "undefined") return;
   sessionStorage.removeItem(KEY);
 }
+
+const DISMISS_KEY = "sd_daily_login_dismissed";
+
+/** claimDate dismissed with LATER this session — don't nag again that day. */
+export function readDismissedClaimDate(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return sessionStorage.getItem(DISMISS_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function dismissClaimDate(claimDate: string | null | undefined) {
+  if (typeof window === "undefined" || !claimDate) return;
+  try {
+    sessionStorage.setItem(DISMISS_KEY, claimDate);
+  } catch {
+    // ignore storage errors
+  }
+}

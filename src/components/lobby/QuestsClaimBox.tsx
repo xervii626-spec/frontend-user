@@ -7,9 +7,7 @@ import {
 } from "@/store/api/questsApi";
 
 export function QuestsClaimBox() {
-  const { data, isFetching } = useGetQuestsQuery(undefined, {
-    refetchOnMountOrArgChange: true,
-  });
+  const { data, isFetching } = useGetQuestsQuery();
   const [claim, { isLoading }] = useClaimQuestMutation();
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
@@ -22,7 +20,7 @@ export function QuestsClaimBox() {
     setFlash(null);
     try {
       const res = await claim(id).unwrap();
-      setFlash(`Claimed ${res.rewardMmk} MMK bonus (play only)`);
+      setFlash(`Claimed ${res.rewardMmk} MMK play bonus (bet only)`);
     } catch (err) {
       const msg =
         err && typeof err === "object" && "data" in err
@@ -45,7 +43,7 @@ export function QuestsClaimBox() {
           QUESTS
         </p>
         <p className="text-[0.7rem] text-[#8a8070]">
-          Play-only rewards
+          Bet only · not withdrawable
           {isFetching ? " · …" : ""}
         </p>
       </div>
@@ -61,12 +59,14 @@ export function QuestsClaimBox() {
                 <p className="text-sm font-semibold text-[#f5efe0]">{q.title}</p>
                 <p className="mt-0.5 text-[0.72rem] text-[#8a8070]">
                   {q.goalLabel}: {q.progressValue} / {q.targetValue}
+                  {q.goalType === "login" ? " days" : ""}
                   {" · "}
                   Reward{" "}
                   {Number(q.rewardMmk).toLocaleString("en-US", {
                     maximumFractionDigits: 0,
                   })}{" "}
                   MMK
+                  {q.status === "claimed" ? " · done today" : ""}
                 </p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#1a241c]">
                   <div

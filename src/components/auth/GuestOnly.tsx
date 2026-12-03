@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
+import { BrandedChecking } from "@/components/ui/Skeleton";
 
 /** If already logged in, skip login → /games */
 export function GuestOnly({ children }: { children: React.ReactNode }) {
@@ -17,19 +18,11 @@ export function GuestOnly({ children }: { children: React.ReactNode }) {
   }, [hydrated, accessToken, router]);
 
   if (!hydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#04140f] text-[#d4af37]">
-        Loading…
-      </div>
-    );
+    return <BrandedChecking message="Loading…" />;
   }
 
   if (accessToken) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#04140f] text-[#d4af37]">
-        Redirecting…
-      </div>
-    );
+    return <BrandedChecking message="Redirecting…" />;
   }
 
   return <>{children}</>;

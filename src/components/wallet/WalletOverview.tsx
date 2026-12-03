@@ -1,15 +1,24 @@
 "use client";
 
-import type { ReactNode } from "react";
-import Link from "next/link";
+import { useCallback, type ReactNode } from "react";
 import type { PaymentRequestItem } from "@/store/api/paymentsApi";
 import { formatMmk } from "@/lib/money-format";
+import { amountMmkColorClass } from "@/lib/amount-color";
+import { useInfiniteSentinel } from "@/hooks/useInfiniteSentinel";
+import { RowsSkeleton } from "@/components/ui/Skeleton";
 
 type Props = {
   balanceUsd: string;
   mmkPerUsd: string;
   payments: PaymentRequestItem[];
   loading?: boolean;
+  refreshing?: boolean;
+  loadingMore?: boolean;
+  total: number;
+  hasMore: boolean;
+  onLoadMore: () => void;
+  pendingDeposits?: number;
+  pendingWithdrawals?: number;
 };
 
 function statusLabel(status: string): { text: string; className: string } {
@@ -18,12 +27,15 @@ function statusLabel(status: string): { text: string; className: string } {
     return { text: "Success", className: "bg-[#1f9d55] text-white" };
   }
   if (s === "pending") {
-    return { text: "Pending", className: "bg-[#8a6a1f] text-white" };
+    return { text: "Pending", className: "bg-[#e9c766] text-[#2b1d08]" };
   }
   if (s === "rejected" || s === "cancelled") {
-    return { text: status.charAt(0).toUpperCase() + status.slice(1), className: "bg-[#7f1d1d] text-white" };
+    return {
+      text: status.charAt(0).toUpperCase() + status.slice(1),
+      className: "bg-[#b42318] text-white",
+    };
   }
-  return { text: status, className: "bg-[#334155] text-white" };
+  return { text: status, className: "bg-[#e8e2d2] text-[#6f6046]" };
 }
 
 function typeLabel(type: string): string {
@@ -46,55 +58,117 @@ export function WalletOverview({
   mmkPerUsd,
   payments,
   loading,
+  refreshing,
+  loadingMore,
+  total,
+  hasMore,
+  onLoadMore,
+  pendingDeposits = 0,
+  pendingWithdrawals = 0,
 }: Props) {
   const mmk = formatMmk(balanceUsd, mmkPerUsd);
-
-  const pendingDeposits = payments.filter(
-    (p) => p.type === "deposit" && p.status === "pending",
-  ).length;
-  const pendingWithdrawals = payments.filter(
-    (p) => p.type === "withdraw" && p.status === "pending",
-  ).length;
-
-  const rows = payments.slice(0, 8);
+  const sentinelRef = useInfiniteSentinel(
+    useCallback(() => onLoadMore(), [onLoadMore]),
+    hasMore && !loading && !loadingMore,
+  );
 
   return (
     <div className="w-full">
-      <h1 className="text-[1.45rem] font-bold text-white sm:text-[1.6rem]">
-        Wallet Overview
-      </h1>
-      <div className="mt-2 h-px w-40 bg-[#d4af37]/70" />
+      <div className="flex flex-col items-center text-center">
+        <h1 className="font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
+          WALLET
+        </h1>
+        <span
+          aria-hidden
+          className="mt-2 h-[2px] w-16 rounded-full bg-[linear-gradient(90deg,transparent,#c49a2a,transparent)]"
+        />
+      </div>
 
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <SummaryCard title="Available Balance">
-          <p className="text-[1.55rem] font-bold leading-tight text-[#e8c547] sm:text-[1.75rem]">
+          <p className="text-[1.55rem] font-bold leading-tight text-[#a67c1a] sm:text-[1.75rem]">
             {mmk} MMK
           </p>
         </SummaryCard>
         <SummaryCard title="Pending Deposits">
-          <p className="text-[1.55rem] font-bold leading-tight text-white sm:text-[1.75rem]">
+          <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
             {pendingDeposits}
           </p>
         </SummaryCard>
         <SummaryCard title="Pending Withdrawals">
-          <p className="text-[1.55rem] font-bold leading-tight text-white sm:text-[1.75rem]">
+          <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
             {pendingWithdrawals}
           </p>
         </SummaryCard>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_300px]">
-        <section className="overflow-hidden rounded-xl border border-[#d4af37]/45 bg-[#02150f]">
-          <div className="border-b border-[#d4af37]/25 px-4 py-3">
-            <h2 className="text-[1.05rem] font-semibold text-white">
+      <div className="mt-5">
+        <section className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0e2bc] px-4 py-3">
+            <h2 className="text-[1.05rem] font-semibold text-[#2b1d08]">
               Recent Transactions
+              {refreshing ? (
+                <span className="ml-2 text-[0.72rem] font-medium text-[#a67c1a]">
+                  Updating…
+                </span>
+              ) : null}
             </h2>
+            <p className="text-[0.78rem] text-[#9a8a68]">
+              Showing {payments.length} of {total}
+              {hasMore ? " · scroll for more" : ""}
+            </p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="space-y-2 p-3 md:hidden">
+            {loading ? (
+              <div className="py-4">
+                <RowsSkeleton rows={4} />
+              </div>
+            ) : payments.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[#9a8a68]">
+                No transactions yet.
+              </p>
+            ) : (
+              payments.map((row) => {
+                const st = statusLabel(row.status);
+                return (
+                  <div
+                    key={row.id}
+                    className="rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 shadow-[0_2px_8px_rgba(138,100,16,0.06)]"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-[0.85rem] font-bold text-[#2b1d08]">
+                          {typeLabel(row.type)}
+                        </p>
+                        <p className="mt-0.5 text-[0.75rem] text-[#9a8a68]">
+                          {formatDate(row.createdAt)}
+                        </p>
+                      </div>
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[0.72rem] font-semibold ${st.className}`}
+                      >
+                        {st.text}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-2 text-[1rem] font-bold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+                    >
+                      {Number(row.amountMmk).toLocaleString("en-US", {
+                        maximumFractionDigits: 0,
+                      })}{" "}
+                      MMK
+                    </p>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[560px] text-left text-[0.9rem]">
               <thead>
-                <tr className="bg-[#d4af37] text-[#1a1205]">
+                <tr className="bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08]">
                   <th className="px-3 py-2.5 font-bold">Date</th>
                   <th className="px-3 py-2.5 font-bold">Type</th>
                   <th className="px-3 py-2.5 font-bold">Amount</th>
@@ -104,29 +178,34 @@ export function WalletOverview({
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={4} className="px-3 py-8 text-center text-[#9a9280]">
-                      Loading…
+                    <td colSpan={4} className="px-3 py-4">
+                      <RowsSkeleton rows={4} />
                     </td>
                   </tr>
-                ) : rows.length === 0 ? (
+                ) : payments.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-3 py-8 text-center text-[#9a9280]">
+                    <td
+                      colSpan={4}
+                      className="px-3 py-8 text-center text-[#9a8a68]"
+                    >
                       No transactions yet.
                     </td>
                   </tr>
                 ) : (
-                  rows.map((row) => {
+                  payments.map((row) => {
                     const st = statusLabel(row.status);
                     return (
                       <tr
                         key={row.id}
-                        className="border-t border-[#d4af37]/20 text-white"
+                        className="border-t border-[#f5ead2] text-[#2b1d08] transition hover:bg-[#fffaf0]"
                       >
-                        <td className="px-3 py-3 whitespace-nowrap">
+                        <td className="whitespace-nowrap px-3 py-3">
                           {formatDate(row.createdAt)}
                         </td>
                         <td className="px-3 py-3">{typeLabel(row.type)}</td>
-                        <td className="px-3 py-3 whitespace-nowrap">
+                        <td
+                          className={`whitespace-nowrap px-3 py-3 font-semibold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
+                        >
                           {Number(row.amountMmk).toLocaleString("en-US", {
                             maximumFractionDigits: 0,
                           })}{" "}
@@ -146,31 +225,14 @@ export function WalletOverview({
               </tbody>
             </table>
           </div>
-        </section>
 
-        <aside className="flex flex-col rounded-xl border border-[#d4af37]/45 bg-[#02150f] px-4 py-4">
-          <h2 className="text-[1.05rem] font-semibold text-white">Quick actions</h2>
-          <div className="mt-4 flex flex-col gap-3">
-            <Link
-              href="/deposit"
-              className="inline-flex items-center justify-center rounded-lg bg-[#d4af37] px-4 py-3 text-[1rem] font-bold text-[#1a1205] transition hover:bg-[#e8c547]"
-            >
-              Deposit
-            </Link>
-            <Link
-              href="/deposit?tab=withdraw"
-              className="inline-flex items-center justify-center rounded-lg border border-[#d4af37] px-4 py-3 text-[1rem] font-bold text-[#e8c547] transition hover:bg-[#d4af37]/10"
-            >
-              Withdraw
-            </Link>
-            <Link
-              href="/wallet"
-              className="text-center text-[0.95rem] font-semibold text-[#d4af37] hover:text-[#f0d78c]"
-            >
-              View History
-            </Link>
+          <div
+            ref={sentinelRef}
+            className="border-t border-[#f0e2bc] px-4 py-3 text-center text-[0.75rem] text-[#9a8a68]"
+          >
+            {loadingMore ? "Loading more…" : hasMore ? "Scroll for more" : null}
           </div>
-        </aside>
+        </section>
       </div>
     </div>
   );
@@ -184,8 +246,8 @@ function SummaryCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[#d4af37]/45 bg-[#02150f] px-4 py-4 sm:px-5 sm:py-5">
-      <p className="text-[0.85rem] font-semibold tracking-wide text-[#c5bba3]">
+    <div className="rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+      <p className="text-[0.78rem] font-bold tracking-[0.08em] text-[#a67c1a]">
         {title}
       </p>
       <div className="mt-2">{children}</div>

@@ -51,8 +51,27 @@ export const chatApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Chat"],
     }),
+    clearChat: build.mutation<
+      {
+        threadId: number;
+        mode: string;
+        inputEnabled: boolean;
+        items: ChatMessage[];
+      },
+      void
+    >({
+      query: () => ({
+        url: "/chat/clear",
+        method: "POST",
+      }),
+      invalidatesTags: ["Chat"],
+    }),
   }),
 });
 
-export const { useGetFaqsQuery, useGetChatThreadQuery, useAskFaqMutation } =
-  chatApi;
+export const {
+  useGetFaqsQuery,
+  useGetChatThreadQuery,
+  useAskFaqMutation,
+  useClearChatMutation,
+} = chatApi;

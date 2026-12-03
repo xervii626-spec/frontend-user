@@ -6,16 +6,21 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { clearCredentials } from "@/store/features/auth/authSlice";
 import { clearAuthSession } from "@/lib/auth-storage";
 import { useMeQuery } from "@/store/api/authApi";
+import { usePlayerRealtime } from "@/hooks/usePlayerRealtime";
+import { BrandedChecking } from "@/components/ui/Skeleton";
+import { AnnouncementToast } from "@/components/lobby/AnnouncementToast";
 
-/** Protect player routes — token + /me (blocked check) */
+/** Protect player routes — token + background /me (blocked check) */
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { accessToken, hydrated } = useAppSelector((s) => s.auth);
+  const { accessToken, hydrated, player } = useAppSelector((s) => s.auth);
+  usePlayerRealtime();
 
-  const { isError, isFetching, data } = useMeQuery(undefined, {
+  const { isError, isLoading, data, isUninitialized } = useMeQuery(undefined, {
     skip: !hydrated || !accessToken,
-    refetchOnMountOrArgChange: true,
+    // Revalidate at most once per minute on remount — don't block UI
+    refetchOnMountOrArgChange: 60,
   });
 
   useEffect(() => {
@@ -26,37 +31,49 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   }, [hydrated, accessToken, router]);
 
   useEffect(() => {
-    if (!hydrated || !accessToken || isFetching) return;
-    if (isError || data?.player?.isBlocked) {
+    if (!hydrated || !accessToken) return;
+    // Only decide after the first /me attempt finishes
+    if (isUninitialized || isLoading) return;
+    if (data?.player?.isBlocked) {
+      dispatch(clearCredentials());
+      clearAuthSession();
+      router.replace("/login");
+      return;
+    }
+    // Don't kick on transient refetch errors if we still have cached /me
+    if (isError && !data) {
       dispatch(clearCredentials());
       clearAuthSession();
       router.replace("/login");
     }
-  }, [hydrated, accessToken, isFetching, isError, data, dispatch, router]);
+  }, [
+    hydrated,
+    accessToken,
+    isUninitialized,
+    isLoading,
+    isError,
+    data,
+    dispatch,
+    router,
+  ]);
 
   if (!hydrated) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#04140f] text-[#d4af37]">
-        Loading…
-      </div>
-    );
+    return <BrandedChecking message="Loading…" />;
   }
 
   if (!accessToken) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#04140f] text-[#d4af37]">
-        Redirecting to login…
-      </div>
-    );
+    return <BrandedChecking message="Redirecting to login…" />;
   }
 
-  if (isFetching && !data) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#04140f] text-[#d4af37]">
-        Checking session…
-      </div>
-    );
+  // Only block cold start when we have no session hint yet
+  if (!player && !data && (isLoading || isUninitialized)) {
+    return <BrandedChecking message="Checking session…" />;
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <AnnouncementToast />
+    </>
+  );
 }

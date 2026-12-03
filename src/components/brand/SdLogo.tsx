@@ -30,22 +30,22 @@ export function SdLogo({
   return (
     <div className={`flex items-center gap-3.5 ${className}`}>
       <Image
-        src="/brand/sd-logo-circle.jpg"
+        src="/brand/sd-logo-gold.png"
         alt="Shwe Dunn"
         width={size}
         height={size}
-        className="rounded-full object-cover shadow-[0_0_24px_rgba(212,175,55,0.4)]"
+        className="object-contain drop-shadow-[0_4px_14px_rgba(196,154,42,0.35)]"
         priority
       />
       {showWordmark ? (
         <div className="leading-[1.15]">
           <p
-            className={`font-[family-name:var(--font-cinzel)] font-semibold text-[#e8c547] ${titleClass}`}
+            className={`font-[family-name:var(--font-cinzel)] font-semibold text-[#2b1d08] ${titleClass}`}
           >
             SHWE DUNN
           </p>
           <p
-            className={`font-[family-name:var(--font-cinzel)] text-[#d4af37]/90 ${subClass}`}
+            className={`font-[family-name:var(--font-cinzel)] text-[#a67c1a] ${subClass}`}
           >
             ONLINE CASINO
           </p>

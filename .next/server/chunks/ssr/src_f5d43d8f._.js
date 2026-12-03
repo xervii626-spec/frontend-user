@@ -1,0 +1,3 @@
+module.exports=[63483,a=>{"use strict";a.s(["useInfiniteSentinel",()=>c]);var b=a.i(72131);function c(a,c){let d=(0,b.useRef)(null);return(0,b.useEffect)(()=>{let b=d.current;if(!b||!c)return;let e=new IntersectionObserver(b=>{b.some(a=>a.isIntersecting)&&a()},{root:null,rootMargin:"160px",threshold:0});return e.observe(b),()=>e.disconnect()},[c,a]),d}},77090,a=>{"use strict";function b(a){}function c(){return null}function d(){}function e(){return null}function f(a){}a.s(["clearDailyLoginPrompt",()=>d,"dismissClaimDate",()=>f,"readDailyLoginPrompt",()=>c,"readDismissedClaimDate",()=>e,"saveDailyLoginPrompt",()=>b])}];
+
+//# sourceMappingURL=src_f5d43d8f._.js.map
