@@ -77,7 +77,8 @@ function LobbyPage() {
 
   function onPlay(game: LobbyGame) {
     if (gamesData?.fromFallback) return;
-    const mode = game.funMode ? "fun" : "real";
+    // Real-money play only — fun/demo mode removed.
+    const mode = "real";
     const params = new URLSearchParams({
       gameId: game.id,
       title: game.title,

@@ -22,9 +22,8 @@ function PlayView() {
 
   const gameId = search.get("gameId") ?? "";
   const title = search.get("title") ?? "Casino Game";
-  const mode = (search.get("mode") === "real" ? "real" : "fun") as
-    | "real"
-    | "fun";
+  // Real-money play only — fun/demo mode removed (ignore any stale mode param).
+  const mode = "real" as const;
 
   const [launchUrl, setLaunchUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useGetPublicAdsQuery } from "@/store/api/adsApi";
+import { resolveMediaUrl } from "@/lib/media-url";
 
 type Props = {
   intervalMs?: number;
@@ -83,7 +84,7 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={slide.id}
-              src={slide.imageUrl}
+              src={resolveMediaUrl(slide.imageUrl) ?? slide.imageUrl}
               alt="Promotion banner"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
                 i === index ? "opacity-100" : "pointer-events-none opacity-0"
