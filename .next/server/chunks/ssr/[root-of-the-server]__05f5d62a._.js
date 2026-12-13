@@ -1,0 +1,2486 @@
+module.exports = [
+"[externals]/next/dist/server/app-render/action-async-storage.external.js [external] (next/dist/server/app-render/action-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/action-async-storage.external.js", () => require("next/dist/server/app-render/action-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/server/app-render/work-unit-async-storage.external.js [external] (next/dist/server/app-render/work-unit-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/work-unit-async-storage.external.js", () => require("next/dist/server/app-render/work-unit-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/server/app-render/work-async-storage.external.js [external] (next/dist/server/app-render/work-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/work-async-storage.external.js", () => require("next/dist/server/app-render/work-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[project]/src/store/hooks.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "useAppDispatch",
+    ()=>useAppDispatch,
+    "useAppSelector",
+    ()=>useAppSelector,
+    "useAppStore",
+    ()=>useAppStore
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-redux/dist/react-redux.mjs [app-ssr] (ecmascript)");
+;
+const useAppDispatch = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useDispatch"].withTypes();
+const useAppSelector = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSelector"].withTypes();
+const useAppStore = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$redux$2f$dist$2f$react$2d$redux$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useStore"].withTypes();
+}),
+"[project]/src/store/api/authApi.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "authApi",
+    ()=>authApi,
+    "useChangePasswordMutation",
+    ()=>useChangePasswordMutation,
+    "useLazyMeQuery",
+    ()=>useLazyMeQuery,
+    "useLoginMutation",
+    ()=>useLoginMutation,
+    "useLogoutMutation",
+    ()=>useLogoutMutation,
+    "useMeQuery",
+    ()=>useMeQuery
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+;
+const authApi = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].injectEndpoints({
+    overrideExisting: true,
+    endpoints: (build)=>({
+            login: build.mutation({
+                query: (body)=>({
+                        url: "/auth/login",
+                        method: "POST",
+                        body
+                    })
+            }),
+            me: build.query({
+                query: ()=>"/auth/me",
+                providesTags: [
+                    "Me"
+                ]
+            }),
+            changePassword: build.mutation({
+                query: (body)=>({
+                        url: "/auth/change-password",
+                        method: "POST",
+                        body
+                    })
+            }),
+            logout: build.mutation({
+                query: ()=>({
+                        url: "/auth/logout",
+                        method: "POST"
+                    }),
+                invalidatesTags: [
+                    "Me",
+                    "Wallet"
+                ]
+            })
+        })
+});
+const { useLoginMutation, useMeQuery, useLazyMeQuery, useChangePasswordMutation, useLogoutMutation } = authApi;
+}),
+"[project]/src/hooks/usePlayerRealtime.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "usePlayerRealtime",
+    ()=>usePlayerRealtime
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/hooks.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+function usePlayerRealtime() {
+    const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppDispatch"])();
+    const token = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.auth.accessToken);
+    const hydrated = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.auth.hydrated);
+    const esRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [bigWinToast, setBigWinToast] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const dismissBigWin = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(()=>setBigWinToast(null), []);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!hydrated || !token) {
+            esRef.current?.close();
+            esRef.current = null;
+            return;
+        }
+        let cancelled = false;
+        let es = null;
+        let renewTimer = null;
+        async function connect() {
+            try {
+                const base = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["resolveApiBase"])();
+                const res = await fetch(`${base}/payments/events/ticket`, {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                });
+                if (!res.ok) return;
+                const body = await res.json();
+                if (!body.ticket || cancelled) return;
+                es = new EventSource(`${base}/payments/events?ticket=${encodeURIComponent(body.ticket)}`);
+                esRef.current = es;
+                es.onmessage = (msg)=>{
+                    let payload = {};
+                    try {
+                        payload = JSON.parse(msg.data);
+                    } catch  {
+                        return;
+                    }
+                    if (payload.type === "payment_status") {
+                        dispatch(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].util.invalidateTags([
+                            "Wallet",
+                            "Me"
+                        ]));
+                        return;
+                    }
+                    if (payload.type === "big_win" && payload.payload?.id != null) {
+                        const p = payload.payload;
+                        dispatch(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].util.invalidateTags([
+                            "MyBigWins",
+                            "BigWins"
+                        ]));
+                        setBigWinToast({
+                            id: p.id,
+                            amountMmk: p.amountMmk ?? "0",
+                            thresholdMmk: p.thresholdMmk ?? "0",
+                            gameId: p.gameId ?? null,
+                            gameName: p.gameName ?? null
+                        });
+                    }
+                };
+                renewTimer = setTimeout(()=>{
+                    es?.close();
+                    if (!cancelled) void connect();
+                }, 50_000);
+            } catch  {
+            // ignore; reconnect on next effect/token change
+            }
+        }
+        void connect();
+        return ()=>{
+            cancelled = true;
+            if (renewTimer) clearTimeout(renewTimer);
+            es?.close();
+            if (esRef.current === es) esRef.current = null;
+        };
+    }, [
+        hydrated,
+        token,
+        dispatch
+    ]);
+    return {
+        bigWinToast,
+        dismissBigWin
+    };
+}
+}),
+"[project]/src/components/ui/Skeleton.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "BrandedChecking",
+    ()=>BrandedChecking,
+    "QuestCardSkeleton",
+    ()=>QuestCardSkeleton,
+    "RowsSkeleton",
+    ()=>RowsSkeleton,
+    "SkeletonBar",
+    ()=>SkeletonBar
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+;
+;
+function SkeletonBar({ className = "" }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "aria-hidden": true,
+        className: `animate-pulse rounded-md bg-[#f2e6c8] ${className}`
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/Skeleton.tsx",
+        lineNumber: 6,
+        columnNumber: 5
+    }, this);
+}
+function BrandedChecking({ message }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "relative flex min-h-screen items-center justify-center overflow-hidden bg-[#fdf8ec]",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                src: "/brand/login-bg-white-gold.jpg",
+                alt: "",
+                "aria-hidden": true,
+                className: "absolute inset-0 h-full w-full object-cover"
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 18,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "relative z-10 flex flex-col items-center px-6 text-center",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        src: "/brand/sd-logo-gold.png",
+                        alt: "Shwe Dunn",
+                        width: 92,
+                        height: 92,
+                        className: "h-[92px] w-[92px] animate-pulse object-contain drop-shadow-[0_6px_18px_rgba(138,100,16,0.30)]",
+                        priority: true
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 25,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "mt-3 font-[family-name:var(--font-cinzel)] text-[1.05rem] font-semibold tracking-[0.22em] text-[#2b1d08]",
+                        children: "SHWE DUNN"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 33,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-5 h-8 w-8 animate-spin rounded-full border-[3px] border-[#e7cf8f] border-t-[#c49a2a]"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 36,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "mt-4 text-[0.85rem] font-medium tracking-wide text-[#6f6046]",
+                        children: message
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 37,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-6 w-52 space-y-2.5",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-3 w-full"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 41,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "mx-auto h-3 w-3/4"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 42,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "mx-auto h-3 w-1/2"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 43,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 40,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 24,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/Skeleton.tsx",
+        lineNumber: 16,
+        columnNumber: 5
+    }, this);
+}
+function QuestCardSkeleton() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "w-full rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                className: "h-5 w-2/5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 54,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                className: "mt-2 h-3.5 w-3/5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 55,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "mt-4 flex flex-wrap items-end gap-x-8 gap-y-4",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-2.5 w-12"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 58,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "mt-1.5 h-4 w-20"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 59,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 57,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-2.5 w-12"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 62,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "mt-1.5 h-4 w-20"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 63,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 61,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "min-w-[160px] flex-1",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                            className: "h-2.5 w-full rounded-full"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/Skeleton.tsx",
+                            lineNumber: 66,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 65,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                        className: "h-10 w-28 rounded-full"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 68,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 56,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/Skeleton.tsx",
+        lineNumber: 53,
+        columnNumber: 5
+    }, this);
+}
+function RowsSkeleton({ rows = 3 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "space-y-2.5",
+        "aria-hidden": true,
+        children: Array.from({
+            length: rows
+        }).map((_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex items-center justify-between gap-3 px-1 py-1.5",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "min-w-0 flex-1 space-y-2",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-3.5 w-2/5"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 84,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-3 w-3/5"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 85,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 83,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                        className: "h-4 w-24 shrink-0"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 87,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                        className: "h-6 w-16 shrink-0 rounded-full"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 88,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, i, true, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 79,
+                columnNumber: 9
+            }, this))
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/Skeleton.tsx",
+        lineNumber: 77,
+        columnNumber: 5
+    }, this);
+}
+}),
+"[project]/src/store/api/announcementsApi.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "announcementsApi",
+    ()=>announcementsApi,
+    "useGetAnnouncementInboxQuery",
+    ()=>useGetAnnouncementInboxQuery,
+    "useMarkAllAnnouncementsReadMutation",
+    ()=>useMarkAllAnnouncementsReadMutation,
+    "useMarkAnnouncementReadMutation",
+    ()=>useMarkAnnouncementReadMutation
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+;
+const announcementsApi = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].injectEndpoints({
+    endpoints: (build)=>({
+            getAnnouncementInbox: build.query({
+                query: (params)=>({
+                        url: "/announcements/inbox",
+                        params: {
+                            limit: params?.limit ?? 10
+                        }
+                    }),
+                providesTags: [
+                    "Announcements"
+                ]
+            }),
+            markAnnouncementRead: build.mutation({
+                query: (announcementId)=>({
+                        url: `/announcements/${announcementId}/read`,
+                        method: "POST"
+                    }),
+                invalidatesTags: [
+                    "Announcements"
+                ]
+            }),
+            markAllAnnouncementsRead: build.mutation({
+                query: ()=>({
+                        url: "/announcements/read-all",
+                        method: "POST"
+                    }),
+                invalidatesTags: [
+                    "Announcements"
+                ]
+            })
+        })
+});
+const { useGetAnnouncementInboxQuery, useMarkAnnouncementReadMutation, useMarkAllAnnouncementsReadMutation } = announcementsApi;
+}),
+"[project]/src/components/lobby/AnnouncementToast.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "AnnouncementToast",
+    ()=>AnnouncementToast
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/hooks.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$announcementsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/announcementsApi.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+function AnnouncementToast() {
+    const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppDispatch"])();
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
+    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["usePathname"])();
+    const accessToken = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.auth.accessToken);
+    const playerId = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.auth.player?.id ?? null);
+    const { data } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$announcementsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useGetAnnouncementInboxQuery"])({
+        limit: 10
+    }, {
+        skip: !accessToken
+    });
+    const [markRead] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$announcementsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMarkAnnouncementReadMutation"])();
+    const seenRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(new Set());
+    const baselinePlayerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const timersRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])([]);
+    const [toast, setToast] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [show, setShow] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    // In-app refetch trigger: returning to the tab/window refreshes inbox
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!accessToken) return;
+        const refresh = ()=>{
+            if (document.visibilityState === "visible") {
+                dispatch(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].util.invalidateTags([
+                    "Announcements"
+                ]));
+            }
+        };
+        window.addEventListener("focus", refresh);
+        document.addEventListener("visibilitychange", refresh);
+        return ()=>{
+            window.removeEventListener("focus", refresh);
+            document.removeEventListener("visibilitychange", refresh);
+        };
+    }, [
+        accessToken,
+        dispatch
+    ]);
+    // Detect announcements that arrive after the baseline
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!data || !playerId) return;
+        if (baselinePlayerRef.current !== playerId) {
+            // First load for this player — baseline only, never toast old items
+            baselinePlayerRef.current = playerId;
+            seenRef.current = new Set(data.items.map((i)=>i.id));
+            return;
+        }
+        const fresh = data.items.filter((i)=>!seenRef.current.has(i.id));
+        if (fresh.length === 0) return;
+        fresh.forEach((i)=>seenRef.current.add(i.id));
+        // Already reading announcements — no toast needed
+        if (pathname === "/announcements") return;
+        setToast(fresh[0]);
+    }, [
+        data,
+        playerId,
+        pathname
+    ]);
+    // Drop in slowly, hold 3s, rise out slowly
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!toast) return;
+        timersRef.current.forEach((t)=>window.clearTimeout(t));
+        timersRef.current = [];
+        const raf = window.requestAnimationFrame(()=>setShow(true));
+        timersRef.current.push(window.setTimeout(()=>setShow(false), 700 + 3000), window.setTimeout(()=>setToast(null), 700 + 3000 + 700));
+        return ()=>{
+            window.cancelAnimationFrame(raf);
+            timersRef.current.forEach((t)=>window.clearTimeout(t));
+            timersRef.current = [];
+        };
+    }, [
+        toast
+    ]);
+    function dismiss() {
+        timersRef.current.forEach((t)=>window.clearTimeout(t));
+        timersRef.current = [];
+        setShow(false);
+        window.setTimeout(()=>setToast(null), 700);
+    }
+    function onOpen() {
+        if (toast) void markRead(toast.announcementId);
+        dismiss();
+        router.push("/announcements");
+    }
+    if (!toast) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "pointer-events-none fixed inset-x-0 top-3 z-[90] flex justify-center px-3 sm:top-4",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            role: "button",
+            tabIndex: 0,
+            onClick: onOpen,
+            onKeyDown: (e)=>{
+                if (e.key === "Enter") onOpen();
+            },
+            className: `pointer-events-auto w-full max-w-[430px] cursor-pointer overflow-hidden rounded-2xl border border-[#d9b64f] bg-white text-left shadow-[0_20px_50px_rgba(43,29,8,0.35)] transition-all duration-700 ease-out ${show ? "translate-y-0 opacity-100" : "-translate-y-[130%] opacity-0"}`,
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "h-1 bg-[linear-gradient(90deg,#c49a2a_0%,#f6e19a_50%,#c49a2a_100%)]",
+                    "aria-hidden": true
+                }, void 0, false, {
+                    fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                    lineNumber: 126,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-start gap-3 px-4 py-3",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                            src: "/brand/sd-logo-gold.png",
+                            alt: "",
+                            width: 40,
+                            height: 40,
+                            className: "mt-0.5 h-10 w-10 shrink-0 object-contain"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                            lineNumber: 131,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "min-w-0 flex-1",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-[0.62rem] font-extrabold tracking-[0.2em] text-[#a67c1a]",
+                                    children: "NEW ANNOUNCEMENT"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                                    lineNumber: 139,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-0.5 truncate text-[0.92rem] font-extrabold text-[#2b1d08]",
+                                    children: toast.name
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                                    lineNumber: 142,
+                                    columnNumber: 13
+                                }, this),
+                                toast.description ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-0.5 line-clamp-2 text-[0.8rem] leading-snug text-[#6f6046]",
+                                    children: toast.description
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                                    lineNumber: 146,
+                                    columnNumber: 15
+                                }, this) : null
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                            lineNumber: 138,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            "aria-label": "Dismiss announcement",
+                            onClick: (e)=>{
+                                e.stopPropagation();
+                                dismiss();
+                            },
+                            className: "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e7cf8f] bg-white text-[0.8rem] font-bold text-[#8a6410] transition hover:bg-[#fdf3d7]",
+                            children: "✕"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                            lineNumber: 151,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+                    lineNumber: 130,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+            lineNumber: 113,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/lobby/AnnouncementToast.tsx",
+        lineNumber: 112,
+        columnNumber: 5
+    }, this);
+}
+}),
+"[project]/src/components/lobby/BigWinToast.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "BigWinToast",
+    ()=>BigWinToast
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+function BigWinToast({ toast, onDismiss }) {
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
+    const [show, setShow] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!toast) {
+            setShow(false);
+            return;
+        }
+        const raf = requestAnimationFrame(()=>setShow(true));
+        const hide = window.setTimeout(()=>{
+            setShow(false);
+            window.setTimeout(onDismiss, 400);
+        }, 5500);
+        return ()=>{
+            cancelAnimationFrame(raf);
+            window.clearTimeout(hide);
+        };
+    }, [
+        toast,
+        onDismiss
+    ]);
+    if (!toast) return null;
+    const gameLabel = toast.gameName || (toast.gameId != null ? `Game #${toast.gameId}` : null);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "pointer-events-none fixed inset-x-0 top-3 z-[100] flex justify-center px-3 sm:top-4",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            role: "status",
+            className: `pointer-events-auto w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#d9b64f] bg-[#0f120c] text-left shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out ${show ? "translate-y-0 opacity-100" : "-translate-y-[120%] opacity-0"}`,
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "h-1 bg-[linear-gradient(90deg,#c49a2a_0%,#f6e19a_50%,#c49a2a_100%)]",
+                    "aria-hidden": true
+                }, void 0, false, {
+                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                    lineNumber: 57,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-start gap-3 px-4 py-3.5",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "min-w-0 flex-1",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "text-[0.62rem] font-extrabold tracking-[0.2em] text-[#d4af37]",
+                                    children: "BIG WIN"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                                    lineNumber: 63,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-1 text-xl font-extrabold tabular-nums text-[#f5efe0]",
+                                    children: [
+                                        fmt(toast.amountMmk),
+                                        " ",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "text-sm font-bold text-[#d4af37]",
+                                            children: "MMK"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                                            lineNumber: 68,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                                    lineNumber: 66,
+                                    columnNumber: 13
+                                }, this),
+                                gameLabel ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-0.5 truncate text-[0.8rem] text-[#9a9280]",
+                                    children: gameLabel
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                                    lineNumber: 71,
+                                    columnNumber: 15
+                                }, this) : null,
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>{
+                                        onDismiss();
+                                        router.push("/big-wins");
+                                    },
+                                    className: "mt-2 text-[0.72rem] font-bold tracking-wide text-[#d4af37] underline-offset-2 hover:underline",
+                                    children: "View my big wins"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                                    lineNumber: 75,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                            lineNumber: 62,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            "aria-label": "Dismiss",
+                            onClick: onDismiss,
+                            className: "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#3a3428] text-[0.8rem] font-bold text-[#9a9280] transition hover:border-[#d4af37] hover:text-[#d4af37]",
+                            children: "✕"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                            lineNumber: 86,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+                    lineNumber: 61,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+            lineNumber: 51,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/lobby/BigWinToast.tsx",
+        lineNumber: 50,
+        columnNumber: 5
+    }, this);
+}
+function fmt(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return n;
+    return v.toLocaleString("en-US", {
+        maximumFractionDigits: 0
+    });
+}
+}),
+"[project]/src/components/auth/AuthGuard.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "AuthGuard",
+    ()=>AuthGuard
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/hooks.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$features$2f$auth$2f$authSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/features/auth/authSlice.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2d$storage$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/auth-storage.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$authApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/authApi.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$usePlayerRealtime$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/hooks/usePlayerRealtime.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/Skeleton.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$AnnouncementToast$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/lobby/AnnouncementToast.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$BigWinToast$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/lobby/BigWinToast.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function AuthGuard({ children }) {
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
+    const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppDispatch"])();
+    const { accessToken, hydrated, player } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.auth);
+    const { bigWinToast, dismissBigWin } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$usePlayerRealtime$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["usePlayerRealtime"])();
+    const { isError, isLoading, data, isUninitialized } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$authApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMeQuery"])(undefined, {
+        skip: !hydrated || !accessToken,
+        // Revalidate at most once per minute on remount — don't block UI
+        refetchOnMountOrArgChange: 60
+    });
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!hydrated) return;
+        if (!accessToken) {
+            router.replace("/login");
+        }
+    }, [
+        hydrated,
+        accessToken,
+        router
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!hydrated || !accessToken) return;
+        // Only decide after the first /me attempt finishes
+        if (isUninitialized || isLoading) return;
+        if (data?.player?.isBlocked) {
+            dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$features$2f$auth$2f$authSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["clearCredentials"])());
+            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2d$storage$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["clearAuthSession"])();
+            router.replace("/login");
+            return;
+        }
+        // Don't kick on transient refetch errors if we still have cached /me
+        if (isError && !data) {
+            dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$features$2f$auth$2f$authSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["clearCredentials"])());
+            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2d$storage$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["clearAuthSession"])();
+            router.replace("/login");
+        }
+    }, [
+        hydrated,
+        accessToken,
+        isUninitialized,
+        isLoading,
+        isError,
+        data,
+        dispatch,
+        router
+    ]);
+    if (!hydrated) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BrandedChecking"], {
+            message: "Loading…"
+        }, void 0, false, {
+            fileName: "[project]/src/components/auth/AuthGuard.tsx",
+            lineNumber: 62,
+            columnNumber: 12
+        }, this);
+    }
+    if (!accessToken) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BrandedChecking"], {
+            message: "Redirecting to login…"
+        }, void 0, false, {
+            fileName: "[project]/src/components/auth/AuthGuard.tsx",
+            lineNumber: 66,
+            columnNumber: 12
+        }, this);
+    }
+    // Only block cold start when we have no session hint yet
+    if (!player && !data && (isLoading || isUninitialized)) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BrandedChecking"], {
+            message: "Checking session…"
+        }, void 0, false, {
+            fileName: "[project]/src/components/auth/AuthGuard.tsx",
+            lineNumber: 71,
+            columnNumber: 12
+        }, this);
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+        children: [
+            children,
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$AnnouncementToast$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnnouncementToast"], {}, void 0, false, {
+                fileName: "[project]/src/components/auth/AuthGuard.tsx",
+                lineNumber: 77,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$BigWinToast$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BigWinToast"], {
+                toast: bigWinToast,
+                onDismiss: dismissBigWin
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/AuthGuard.tsx",
+                lineNumber: 78,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true);
+}
+}),
+"[project]/src/lib/money-format.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "formatMmk",
+    ()=>formatMmk,
+    "formatUsd",
+    ()=>formatUsd
+]);
+function formatUsd(value) {
+    const n = Number(value ?? 0);
+    if (Number.isNaN(n)) return "0.00";
+    return n.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+function formatMmk(usd, rate) {
+    const u = Number(usd ?? 0);
+    const r = Number(rate ?? 0);
+    if (Number.isNaN(u) || Number.isNaN(r)) return "0";
+    return (u * r).toLocaleString("en-US", {
+        maximumFractionDigits: 0
+    });
+}
+}),
+"[project]/src/i18n/messages.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "translate",
+    ()=>translate,
+    "translateVars",
+    ()=>translateVars
+]);
+const en = {
+    "nav.home": "HOME",
+    "nav.casino": "CASINO",
+    "nav.liveCasino": "LIVE CASINO",
+    "nav.slots": "SLOTS",
+    "nav.promotions": "PROMOTIONS",
+    "nav.vip": "VIP",
+    "nav.about": "ABOUT US",
+    "lobby.nav.games": "GAMES",
+    "lobby.nav.quests": "QUESTS",
+    "lobby.nav.bigWins": "BIG WINS",
+    "lobby.nav.announce": "ANNOUNCE",
+    "lobby.nav.wallet": "WALLET",
+    "lobby.nav.deposit": "DEPOSIT",
+    "lobby.nav.profile": "Profile",
+    "lobby.nav.gamesShort": "Games",
+    "lobby.nav.questsShort": "Quests",
+    "lobby.nav.bigWinsShort": "Wins",
+    "lobby.nav.announceShort": "News",
+    "lobby.nav.walletShort": "Wallet",
+    "lobby.nav.depositShort": "Deposit",
+    "lobby.showBalance": "Show balance",
+    "lobby.hideBalance": "Hide balance",
+    "cat.slots": "Slots",
+    "cat.live": "Live Casino",
+    "cat.jackpot": "Jackpot",
+    "cat.popular": "Popular",
+    "cat.search": "Search games...",
+    "login.brandSub": "ONLINE CASINO",
+    "login.playAt": "Play at",
+    "login.tagline": "Trusted casino experience. Big wins.",
+    "login.tagline2": "Real rewards.",
+    "login.trust.secure": "100% SECURE",
+    "login.trust.secureDesc": "Your security is our priority",
+    "login.trust.payouts": "FAST PAYOUTS",
+    "login.trust.payoutsDesc": "Quick & reliable withdrawals",
+    "login.trust.licensed": "TRUSTED & LICENSED",
+    "login.trust.licensedDesc": "Fair play, every time",
+    "login.trust.support": "24/7 SUPPORT",
+    "login.trust.supportDesc": "We're here to help",
+    "login.welcome": "WELCOME BACK",
+    "login.welcomeSub": "Sign in to continue your winning journey.",
+    "login.username": "USERNAME",
+    "login.usernamePh": "Enter your username",
+    "login.password": "PASSWORD",
+    "login.passwordPh": "Enter your password",
+    "login.showPassword": "Show password",
+    "login.hidePassword": "Hide password",
+    "login.remember": "Remember me",
+    "login.resetHint": "Contact support to reset password",
+    "login.signIn": "SIGN IN",
+    "login.signingIn": "SIGNING IN…",
+    "login.newUser": "New to Shwe Dunn?",
+    "login.registerTg": "Register via Telegram →",
+    "login.askAgent": "Ask your agent for a register link.",
+    "login.footer": "Play Responsibly. 18+ Only. | Shwe Dunn Online Casino is for entertainment purposes only.",
+    "login.err.generic": "Login failed. Please try again.",
+    "login.err.unreachable": "Cannot reach API. Is the backend running?",
+    "login.err.invalid": "Invalid username or password",
+    "login.err.noRefresh": "Login response missing refresh token. Update the API.",
+    "profile.account": "Account",
+    "profile.edit": "Edit",
+    "profile.username": "Username",
+    "profile.balance": "Balance",
+    "profile.bonus": "Bonus",
+    "profile.total": "Total",
+    "profile.password": "Password",
+    "profile.newPasswordPh": "New password",
+    "profile.cancel": "Cancel",
+    "profile.save": "Save",
+    "profile.saving": "Saving…",
+    "profile.openWallet": "Open Wallet",
+    "profile.signOut": "Sign out",
+    "profile.pwMin": "Password must be at least 6 characters.",
+    "profile.pwOk": "Password changed successfully.",
+    "profile.pwFail": "Could not update password.",
+    "bigWins.title": "MY BIG WINS",
+    "bigWins.sub": "Your big-win history · date, game, amount",
+    "bigWins.total": "· {total} total",
+    "bigWins.refreshing": "· refreshing…",
+    "bigWins.refresh": "REFRESH",
+    "bigWins.empty": "No big wins yet. Keep playing!",
+    "bigWins.retry": "Retry",
+    "bigWins.loadFail": "Could not load your big wins.",
+    "bigWins.col.date": "DATE / TIME",
+    "bigWins.col.game": "GAME",
+    "bigWins.col.winMmk": "WIN MMK",
+    "bigWins.col.winUsd": "WIN USD",
+    "bigWins.col.detail": "DETAIL",
+    "quests.title": "QUESTS",
+    "quests.empty": "No quests available right now.",
+    "quests.claimFail": "Could not claim",
+    "quests.claimed": "Claimed {amount} MMK play bonus (bet only)",
+    "announce.title": "ANNOUNCEMENTS",
+    "announce.loading": "Loading announcements…",
+    "announce.caughtUp": "You are all caught up",
+    "announce.new": "{count} new",
+    "announce.andNotifs": "· announcements & notifications",
+    "announce.empty": "NO ANNOUNCEMENTS YET",
+    "announce.loadFail": "COULDN'T LOAD",
+    "announce.readAll": "Mark all read",
+    "wallet.title": "WALLET",
+    "wallet.available": "Available Balance",
+    "wallet.pendingDep": "Pending Deposits",
+    "wallet.pendingWd": "Pending Withdrawals",
+    "wallet.history": "History",
+    "wallet.deposit": "Deposit",
+    "wallet.withdraw": "Withdraw",
+    "wallet.empty": "No transactions yet.",
+    "wallet.success": "Success",
+    "wallet.pending": "Pending",
+    "wallet.recent": "Recent Transactions",
+    "wallet.updating": "Updating…",
+    "wallet.showing": "Showing {shown} of {total}",
+    "wallet.scrollMore": "· scroll for more",
+    "wallet.col.date": "Date",
+    "wallet.col.type": "Type",
+    "wallet.col.amount": "Amount",
+    "wallet.col.status": "Status",
+    "deposit.tab": "DEPOSIT",
+    "deposit.withdrawTab": "WITHDRAW",
+    "deposit.historyTab": "HISTORY",
+    "deposit.method": "DEPOSIT METHOD",
+    "deposit.cashoutMethod": "CASHOUT METHOD",
+    "deposit.title": "DEPOSIT",
+    "deposit.withdrawTitle": "WITHDRAW",
+    "deposit.historyTitle": "HISTORY",
+    "deposit.sub": "Add funds to your wallet quickly and securely.",
+    "deposit.withdrawSub": "Request a withdrawal from your wallet.",
+    "deposit.historySub": "Review your recent deposit and withdraw requests.",
+    "deposit.amount": "AMOUNT (MMK)",
+    "deposit.minMax": "Min: {min} MMK | Max: {max} MMK",
+    "deposit.walletApprox": " · Wallet ≈ {balance} MMK",
+    "deposit.loadingMethods": "Loading methods…",
+    "deposit.noMethods": "No methods from agent",
+    "deposit.phone": "PHONE NUMBER",
+    "deposit.accountName": "ACCOUNT NAME",
+    "deposit.accountNamePh": "Name on KBZPay / Wave account",
+    "deposit.txnNo": "TRANSACTION NO",
+    "deposit.txnNoPh": "Enter transaction number",
+    "deposit.submit": "SUBMIT REQUEST",
+    "deposit.submitCashout": "SUBMIT CASHOUT",
+    "deposit.submitting": "SUBMITTING…",
+    "deposit.infoTitle": "DEPOSIT INFORMATION",
+    "deposit.withdrawInfoTitle": "WITHDRAW INFORMATION",
+    "deposit.processing": "Processing Time",
+    "deposit.withinHour": "Within an hour",
+    "deposit.dailyLimit": "Daily Limit",
+    "deposit.amountRange": "Amount Range",
+    "deposit.agentMethod": "Agent method",
+    "deposit.allowedMethod": "Allowed method",
+    "deposit.infoHint": "Transfer MMK to the phone number and submit your transaction number. Balance updates after your agent approves.",
+    "deposit.withdrawHint": "Only cash balance can be withdrawn. Daily login & quest bonuses are play-only (bet only) and cannot be cashed out.",
+    "deposit.pending": "PENDING REQUESTS",
+    "deposit.pendingWithdraws": "PENDING WITHDRAWS",
+    "deposit.viewHistory": "View All History →",
+    "deposit.noPending": "No pending requests.",
+    "deposit.noHistory": "No payment history yet.",
+    "deposit.showing": "Showing {shown} of {total}",
+    "deposit.scrollMore": " · scroll for more",
+    "deposit.loadingMore": "Loading more…",
+    "deposit.scrollHint": "Scroll for more",
+    "deposit.col.txn": "TRANSACTION NO",
+    "deposit.col.date": "DATE & TIME",
+    "deposit.col.method": "METHOD",
+    "deposit.col.amount": "AMOUNT (MMK)",
+    "deposit.col.status": "STATUS",
+    "deposit.col.action": "ACTION",
+    "deposit.col.type": "TYPE",
+    "deposit.col.details": "DETAILS",
+    "deposit.type.cashout": "cashout",
+    "deposit.type.deposit": "deposit",
+    "deposit.cancel": "Cancel",
+    "deposit.status.pending": "PENDING",
+    "deposit.status.approved": "APPROVED",
+    "deposit.status.rejected": "REJECTED",
+    "deposit.status.cancelled": "CANCELLED",
+    "deposit.err.amount": "Please enter a valid amount.",
+    "deposit.err.range": "Amount must be between {min} and {max} MMK.",
+    "deposit.err.noMethod": "No payment methods from your agent yet. Ask your agent to add one.",
+    "deposit.err.accountName": "Enter the account holder name for cashout.",
+    "deposit.err.phone": "Enter a valid phone number for cashout.",
+    "deposit.err.txnNo": "Transaction No is required.",
+    "deposit.err.submitDeposit": "Could not submit deposit request. Please try again.",
+    "deposit.err.submitWithdraw": "Could not submit withdraw request. Please try again.",
+    "deposit.ok.deposit": "Deposit request submitted. Waiting for agent approval.",
+    "deposit.ok.withdraw": "Withdraw request submitted. Waiting for agent approval.",
+    "deposit.ok.cancelled": "Request cancelled.",
+    "deposit.side.userWallet": "USER WALLET",
+    "deposit.side.cash": "CASH (WITHDRAWABLE)",
+    "deposit.side.bonus": "PLAY BONUS",
+    "deposit.side.bonusHint": "Bet only · daily login & quests · not withdrawable",
+    "deposit.side.deposit": "Deposit",
+    "deposit.side.withdraw": "Withdraw",
+    "deposit.side.history": "History",
+    "deposit.side.transactions": "Transactions",
+    "deposit.side.safe": "Your funds are safe and secure with Shwe Dunn Casino.",
+    "deposit.footer.copy": "© 2025 Shwe Dunn Casino. All rights reserved.",
+    "deposit.footer.legal": "Licensed & Regulated | 18+ | Play Responsibly",
+    "lang.label": "Language",
+    "common.refresh": "REFRESH",
+    "common.retry": "Retry"
+};
+const mm = {
+    "nav.home": "ပင်မ",
+    "nav.casino": "ကာစီနို",
+    "nav.liveCasino": "တိုက်ရိုက် ကာစီနို",
+    "nav.slots": "စလော့",
+    "nav.promotions": "ပရိုမိုးရှင်း",
+    "nav.vip": "VIP",
+    "nav.about": "အကြောင်း",
+    "lobby.nav.games": "ဂိမ်းများ",
+    "lobby.nav.quests": "အပိူဘောနပ်စ်",
+    "lobby.nav.bigWins": "အနိူင်များ",
+    "lobby.nav.announce": "အသိပေးချက်များ",
+    "lobby.nav.wallet": "မှတ်တမ်း",
+    "lobby.nav.deposit": "ငွေသွင်း/ငွေထုတ်",
+    "lobby.nav.profile": "ပရိုဖိုင်",
+    "lobby.nav.gamesShort": "ဂိမ်းများ",
+    "lobby.nav.questsShort": "အပိူဘောနပ်စ်",
+    "lobby.nav.bigWinsShort": "အနိူင်များ",
+    "lobby.nav.announceShort": "အသိပေးချက်များ",
+    "lobby.nav.walletShort": "မှတ်တမ်း",
+    "lobby.nav.depositShort": "ငွေသွင်း/ငွေထုတ်",
+    "lobby.showBalance": "လက်ကျန်ပြရန်",
+    "lobby.hideBalance": "လက်ကျန်ဖျောက်ရန်",
+    "cat.slots": "စလော့",
+    "cat.live": "တိုက်ရိုက် ကာစီနို",
+    "cat.jackpot": "ဂျက်ပေါ့",
+    "cat.popular": "လူကြိုက်များသော",
+    "cat.search": "ဂိမ်းရှာရန်...",
+    "login.brandSub": "အွန်လိုင်း ကာစီနို",
+    "login.playAt": "ကစားရန်",
+    "login.tagline": "ယုံကြည်ရသော ကာစီနို အတွေ့အကြုံ။ ကြီးမားသော အနိုင်များ။",
+    "login.tagline2": "အစစ်အမှန် ဆုလက်ဆောင်များ။",
+    "login.trust.secure": "၁၀၀% လုံခြုံ",
+    "login.trust.secureDesc": "လုံခြုံရေးကို ဦးစားပေးသည်",
+    "login.trust.payouts": "ငွေထုတ် မြန်",
+    "login.trust.payoutsDesc": "ယုံကြည်ရသော ငွေထုတ်ခြင်း",
+    "login.trust.licensed": "လိုင်စင်ရ",
+    "login.trust.licensedDesc": "တရားမျှတစွာ ကစားပါ",
+    "login.trust.support": "၂၄/၇ အကူအညီ",
+    "login.trust.supportDesc": "ကူညီရန် အသင့်ရှိသည်",
+    "login.welcome": "ပြန်လည် ကြိုဆိုပါသည်",
+    "login.welcomeSub": "အနိုင်ဆက်ယူရန် ဝင်ရောက်ပါ။",
+    "login.username": "အသုံးပြုသူအမည်",
+    "login.usernamePh": "အသုံးပြုသူအမည် ရိုက်ထည့်ပါ",
+    "login.password": "စကားဝှက်",
+    "login.passwordPh": "စကားဝှက် ရိုက်ထည့်ပါ",
+    "login.showPassword": "စကားဝှက် ပြပါ",
+    "login.hidePassword": "စကားဝှက် ဖုံးပါ",
+    "login.remember": "မှတ်ထားရန်",
+    "login.resetHint": "စကားဝှက် ပြန်သတ်မှတ်ရန် အကူအညီကို ဆက်သွယ်ပါ",
+    "login.signIn": "ဝင်ရောက်ရန်",
+    "login.signingIn": "ဝင်နေသည်…",
+    "login.newUser": "Shwe Dunn အသစ်လား?",
+    "login.registerTg": "Telegram ဖြင့် မှတ်ပုံတင်ရန် →",
+    "login.askAgent": "မှတ်ပုံတင် လင့်ခ်အတွက် သင့်အေးဂျင့်ကို မေးပါ။",
+    "login.footer": "တာဝန်ရှိရှိ ကစားပါ။ ၁၈ နှစ်အထက်သာ။ | Shwe Dunn Online Casino သည် ဖျော်ဖြေရေးအတွက်သာ ဖြစ်သည်။",
+    "login.err.generic": "ဝင်ရောက်မှု မအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ။",
+    "login.err.unreachable": "API ချိတ်ဆက်မရပါ။ Backend ဖွင့်ထားပါသလား?",
+    "login.err.invalid": "အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်",
+    "login.err.noRefresh": "Login တုံ့ပြန်မှုတွင် refresh token မပါပါ။ API ကို အပ်ဒိတ်လုပ်ပါ။",
+    "profile.account": "အကောင့်",
+    "profile.edit": "ပြင်ရန်",
+    "profile.username": "အသုံးပြုသူအမည်",
+    "profile.balance": "လက်ကျန်",
+    "profile.bonus": "ဘောနပ်စ်",
+    "profile.total": "စုစုပေါင်း",
+    "profile.password": "စကားဝှက်",
+    "profile.newPasswordPh": "စကားဝှက်အသစ်",
+    "profile.cancel": "ပယ်ဖျက်",
+    "profile.save": "သိမ်းရန်",
+    "profile.saving": "သိမ်းနေသည်…",
+    "profile.openWallet": "ပိုက်ဆံအိတ် ဖွင့်ရန်",
+    "profile.signOut": "ထွက်ရန်",
+    "profile.pwMin": "စကားဝှက် အနည်းဆုံး ၆ လုံး ရှိရမည်။",
+    "profile.pwOk": "စကားဝှက် ပြောင်းပြီးပါပြီ။",
+    "profile.pwFail": "စကားဝှက် ပြင်၍မရပါ။",
+    "bigWins.title": "သင်၏ jack pot အနိုင်မှတ်တမ်းများ",
+    "bigWins.sub": "အနိုင်မှတ်တမ်း · ရက်စွဲ၊ ဂိမ်း၊ ပမာဏ",
+    "bigWins.total": "· စုစုပေါင်း {total}",
+    "bigWins.refreshing": "· ပြန်လည်တင်နေသည်…",
+    "bigWins.refresh": "ပြန်တင်ရန်",
+    "bigWins.empty": "jack pot အနိုင် မရှိသေးပါ။ ဆက်ကစားပါ!",
+    "bigWins.retry": "ထပ်ကြိုးစားရန်",
+    "bigWins.loadFail": "အနိုင်မှတ်တမ်း မတင်နိုင်ပါ။",
+    "bigWins.col.date": "ရက်စွဲ / အချိန်",
+    "bigWins.col.game": "ဂိမ်း",
+    "bigWins.col.winMmk": "အနိုင် ကျပ်",
+    "bigWins.col.winUsd": "အနိုင် USD",
+    "bigWins.col.detail": "အသေးစိတ်",
+    "quests.title": "အပိူဘောနပ်စ်များ",
+    "quests.empty": "ယခု အပိူဘောနပ်စ် မရှိသေးပါ။",
+    "quests.claimFail": "ရယူ၍မရပါ",
+    "quests.claimed": "{amount} ကျပ် ကစားဘောနပ်စ် ရယူပြီး",
+    "announce.title": "အသိပေးချက်များ",
+    "announce.loading": "ကြေညာချက်များ တင်နေသည်…",
+    "announce.caughtUp": "အားလုံး ဖတ်ပြီးပါပြီ",
+    "announce.new": "အသစ် {count} ခု",
+    "announce.andNotifs": "· ကြေညာချက်နှင့် အသိပေးချက်များ",
+    "announce.empty": "ကြေညာချက် မရှိသေးပါ",
+    "announce.loadFail": "တင်၍မရပါ",
+    "announce.readAll": "အားလုံး ဖတ်ပြီးဟု မှတ်မည်",
+    "wallet.title": "မှတ်တမ်း",
+    "wallet.available": "ရနိုင်သော လက်ကျန်",
+    "wallet.pendingDep": "စောင့်ဆိုင်း ငွေသွင်းမှုများ",
+    "wallet.pendingWd": "စောင့်ဆိုင်း ငွေထုတ်မှုများ",
+    "wallet.history": "မှတ်တမ်း",
+    "wallet.deposit": "ငွေသွင်းမှုများ",
+    "wallet.withdraw": "ငွေထုတ်မှုများ",
+    "wallet.empty": "ငွေသွင်း/ငွေထုတ်မှုများ မရှိသေးပါ။",
+    "wallet.success": "အောင်မြင်",
+    "wallet.pending": "စောင့်ဆိုင်း",
+    "wallet.recent": "လတ်တလော ငွေလွှဲများ",
+    "wallet.updating": "အပ်ဒိတ်လုပ်နေသည်…",
+    "wallet.showing": "{shown} / {total} ပြသနေသည်",
+    "wallet.scrollMore": "· နောက်ထပ်အတွက် scroll",
+    "wallet.col.date": "ရက်စွဲ",
+    "wallet.col.type": "အမျိုးအစား",
+    "wallet.col.amount": "ပမာဏ",
+    "wallet.col.status": "အခြေအနေ",
+    "deposit.tab": "ငွေသွင်း",
+    "deposit.withdrawTab": "ငွေထုတ်",
+    "deposit.historyTab": "မှတ်တမ်း",
+    "deposit.method": "ငွေသွင်းနည်းလမ်း",
+    "deposit.cashoutMethod": "ငွေထုတ်နည်းလမ်း",
+    "deposit.title": "ငွေသွင်း",
+    "deposit.withdrawTitle": "ငွေထုတ်",
+    "deposit.historyTitle": "မှတ်တမ်း",
+    "deposit.sub": "သင့်အကောင့်ထဲသိူ့ လျင်မြန်လုံခြုံစွာ ငွေသွင်းပါ။",
+    "deposit.withdrawSub": "ပိုက်ဆံအိတ်မှ ငွေထုတ်ရန် တောင်းဆိုပါ။",
+    "deposit.historySub": "ငွေသွင်း/ငွေထုတ် တောင်းဆိုမှုများကို ကြည့်ရှုပါ။",
+    "deposit.amount": "ပမာဏ (ကျပ်)",
+    "deposit.minMax": "အနည်းဆုံး: {min} ကျပ် | အများဆုံး: {max} ကျပ်",
+    "deposit.walletApprox": " · ပိုက်ဆံအိတ် ≈ {balance} ကျပ်",
+    "deposit.loadingMethods": "နည်းလမ်းများ တင်နေသည်…",
+    "deposit.noMethods": "အေးဂျင့်ထံမှ နည်းလမ်း မရှိသေး",
+    "deposit.phone": "ဖုန်းနံပါတ်",
+    "deposit.accountName": "အကောင့်အမည်",
+    "deposit.accountNamePh": "KBZPay / Wave အကောင့်အမည်",
+    "deposit.txnNo": "ငွေလွှဲပြေစာနံပါတ်",
+    "deposit.txnNoPh": "ငွေလွှဲနံပါတ် ထည့်ပါ",
+    "deposit.submit": "တောင်းဆိုမှု တင်မည်",
+    "deposit.submitCashout": "ငွေထုတ် တင်မည်",
+    "deposit.submitting": "တင်နေသည်…",
+    "deposit.infoTitle": "ငွေသွင်း အချက်အလက်",
+    "deposit.withdrawInfoTitle": "ငွေထုတ် အချက်အလက်",
+    "deposit.processing": "လုပ်ဆောင်ချိန်",
+    "deposit.withinHour": "တစ်နာရီအတွင်း",
+    "deposit.dailyLimit": "နေ့စဉ် ကန့်သတ်ချက်",
+    "deposit.amountRange": "ပမာဏ အပိုင်းအခြား",
+    "deposit.agentMethod": "အေးဂျင့် နည်းလမ်း",
+    "deposit.allowedMethod": "ခွင့်ပြု နည်းလမ်း",
+    "deposit.infoHint": "ဖုန်းနံပါတ်သို့ ကျပ် လွှဲပြီး ငွေလွှဲနံပါတ် တင်ပါ။ အေးဂျင့် များစစ်ဆေးအတည်ပြုပေးပါမည်",
+    "deposit.withdrawHint": "ငွေသားလက်ကျန်သာ ထုတ်နိုင်သည်။ နေ့စဉ်ဝင်/တာစ့် ဘောနပ်စ်များသည် ကစားရန်သာဖြစ်ပြီး ငွေထုတ်မရပါ။",
+    "deposit.pending": "စောင့်ဆိုင်း တောင်းဆိုမှုများ",
+    "deposit.pendingWithdraws": "စောင့်ဆိုင်း ငွေထုတ်များ",
+    "deposit.viewHistory": "မှတ်တမ်းအားလုံး →",
+    "deposit.noPending": "စောင့်ဆိုင်း တောင်းဆိုမှု မရှိပါ။",
+    "deposit.noHistory": "ငွေလွှဲမှတ်တမ်း မရှိသေးပါ။",
+    "deposit.showing": "{shown} / {total} ပြသနေသည်",
+    "deposit.scrollMore": " · နောက်ထပ်အတွက် scroll",
+    "deposit.loadingMore": "နောက်ထပ် တင်နေသည်…",
+    "deposit.scrollHint": "နောက်ထပ်အတွက် scroll",
+    "deposit.col.txn": "ငွေလွှဲနံပါတ်",
+    "deposit.col.date": "ရက်စွဲနှင့် အချိန်",
+    "deposit.col.method": "နည်းလမ်း",
+    "deposit.col.amount": "ပမာဏ (ကျပ်)",
+    "deposit.col.status": "အခြေအနေ",
+    "deposit.col.action": "လုပ်ဆောင်မှု",
+    "deposit.col.type": "အမျိုးအစား",
+    "deposit.col.details": "အသေးစိတ်",
+    "deposit.type.cashout": "ငွေထုတ်",
+    "deposit.type.deposit": "ငွေသွင်း",
+    "deposit.cancel": "ပယ်ဖျက်",
+    "deposit.status.pending": "စောင့်ဆိုင်း",
+    "deposit.status.approved": "အတည်ပြု",
+    "deposit.status.rejected": "ငြင်းပယ်",
+    "deposit.status.cancelled": "ပယ်ဖျက်",
+    "deposit.err.amount": "မှန်ကန်သော ပမာဏ ထည့်ပါ။",
+    "deposit.err.range": "ပမာဏသည် {min} နှင့် {max} ကျပ် အကြား ရှိရပါမည်။",
+    "deposit.err.noMethod": "အေးဂျင့်ထံမှ ငွေလွှဲနည်းလမ်း မရှိသေးပါ။ ထည့်ပေးရန် တောင်းဆိုပါ။",
+    "deposit.err.accountName": "ငွေထုတ်အတွက် အကောင့်ပိုင်ရှင်အမည် ထည့်ပါ။",
+    "deposit.err.phone": "ငွေထုတ်အတွက် မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။",
+    "deposit.err.txnNo": "ငွေလွှဲနံပါတ် လိုအပ်ပါသည်။",
+    "deposit.err.submitDeposit": "ငွေသွင်း တောင်းဆိုမှု မတင်နိုင်ပါ။ ထပ်ကြိုးစားပါ။",
+    "deposit.err.submitWithdraw": "ငွေထုတ် တောင်းဆိုမှု မတင်နိုင်ပါ။ ထပ်ကြိုးစားပါ။",
+    "deposit.ok.deposit": "ငွေသွင်း တောင်းဆိုမှု တင်ပြီးပါပြီ။ အေးဂျင့် အတည်ပြုရန် စောင့်ပါ။",
+    "deposit.ok.withdraw": "ငွေထုတ် တောင်းဆိုမှု တင်ပြီးပါပြီ။ အေးဂျင့် အတည်ပြုရန် စောင့်ပါ။",
+    "deposit.ok.cancelled": "တောင်းဆိုမှု ပယ်ဖျက်ပြီးပါပြီ။",
+    "deposit.side.userWallet": "သင့်လက်ကျန်",
+    "deposit.side.cash": "ငွေသား (ထုတ်ယူနိူင်သောပမာဏ)",
+    "deposit.side.bonus": "ကစားရန်ဘောနပ်စ်",
+    "deposit.side.bonusHint": "ဘောနပ်စ်နှင့်အပိူဘောနပ်စ်စုစုပေါင်း (ကစားရန်သာရမည်)",
+    "deposit.side.deposit": "ငွေသွင်း",
+    "deposit.side.withdraw": "ငွေထုတ်",
+    "deposit.side.history": "မှတ်တမ်း",
+    "deposit.side.transactions": "ငွေလွှဲများ",
+    "deposit.side.safe": "သင့်ငွေများကို Shwe Dunn Casino တွင် လုံခြုံစွာ ထိန်းသိမ်းထားပါသည်။",
+    "deposit.footer.copy": "© 2025 Shwe Dunn Casino. မူပိုင်ခွင့်အားလုံး ရှိသည်။",
+    "deposit.footer.legal": "လိုင်စင်ရ | ၁၈+ | တာဝန်ရှိရှိ ကစားပါ",
+    "lang.label": "ဘာသာစကား",
+    "common.refresh": "ပြန်တင်ရန်",
+    "common.retry": "ထပ်ကြိုးစားရန်"
+};
+const catalogs = {
+    en,
+    mm
+};
+function translate(locale, key) {
+    return catalogs[locale]?.[key] ?? catalogs.en[key] ?? key;
+}
+function translateVars(locale, key, vars) {
+    return translate(locale, key).replace(/\{(\w+)\}/g, (_, k)=>vars[k] !== undefined ? String(vars[k]) : `{${k}}`);
+}
+}),
+"[project]/src/hooks/useT.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "useT",
+    ()=>useT
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$i18n$2f$messages$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/i18n/messages.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/hooks.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+function useT() {
+    const locale = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.locale.locale);
+    return (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])((key, vars)=>vars ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$i18n$2f$messages$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["translateVars"])(locale, key, vars) : (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$i18n$2f$messages$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["translate"])(locale, key), [
+        locale
+    ]);
+}
+}),
+"[project]/src/components/locale/LanguageSwitcher.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "LanguageSwitcher",
+    ()=>LanguageSwitcher
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$locale$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/locale.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/hooks/useT.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/hooks.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$features$2f$locale$2f$localeSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/features/locale/localeSlice.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+function LanguageSwitcher({ tone = "light", className = "" }) {
+    const t = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useT"])();
+    const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppDispatch"])();
+    const locale = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((s)=>s.locale.locale);
+    const [open, setOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const rootRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const listId = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useId"])();
+    const current = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$locale$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["localeMeta"])(locale);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!open) return;
+        function onDoc(e) {
+            if (!rootRef.current?.contains(e.target)) setOpen(false);
+        }
+        function onKey(e) {
+            if (e.key === "Escape") setOpen(false);
+        }
+        document.addEventListener("mousedown", onDoc);
+        document.addEventListener("keydown", onKey);
+        return ()=>{
+            document.removeEventListener("mousedown", onDoc);
+            document.removeEventListener("keydown", onKey);
+        };
+    }, [
+        open
+    ]);
+    function pick(next) {
+        dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$features$2f$locale$2f$localeSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["setLocale"])(next));
+        setOpen(false);
+    }
+    const btn = tone === "dark" ? "border-[#d4af37]/45 bg-black/35 text-[#e8c547] hover:border-[#d4af37] hover:bg-black/50" : "border-[#d4af37]/55 bg-white/85 text-[#2b1d08] hover:border-[#c49a2a] hover:bg-white";
+    const menu = tone === "dark" ? "border-[#d4af37]/35 bg-[#0a1612] text-[#f5efe0]" : "border-[#e7cf8f] bg-white text-[#2b1d08]";
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ref: rootRef,
+        className: `relative ${className}`,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                type: "button",
+                "aria-haspopup": "listbox",
+                "aria-expanded": open,
+                "aria-controls": listId,
+                onClick: ()=>setOpen((v)=>!v),
+                className: `inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-[0.72rem] font-semibold tracking-[0.06em] shadow-sm transition sm:px-3 sm:py-2 sm:text-[0.78rem] ${btn}`,
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        src: current.flagSrc,
+                        alt: "",
+                        width: 22,
+                        height: 14,
+                        className: "h-3.5 w-[22px] rounded-[2px] object-cover"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                        lineNumber: 66,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        children: current.short
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                        lineNumber: 73,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                        viewBox: "0 0 12 12",
+                        className: `h-3 w-3 opacity-70 transition ${open ? "rotate-180" : ""}`,
+                        "aria-hidden": true,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M2.5 4.5 6 8l3.5-3.5",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "1.6",
+                            strokeLinecap: "round",
+                            strokeLinejoin: "round"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                            lineNumber: 79,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                        lineNumber: 74,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                lineNumber: 58,
+                columnNumber: 7
+            }, this),
+            open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                id: listId,
+                role: "listbox",
+                "aria-label": t("lang.label"),
+                className: `absolute right-0 z-50 mt-1.5 min-w-[10.5rem] overflow-hidden rounded-xl border py-1 shadow-lg ${menu}`,
+                children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$locale$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LOCALES"].map((item)=>{
+                    const active = item.id === locale;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                        role: "option",
+                        "aria-selected": active,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: ()=>pick(item.id),
+                            className: `flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition ${active ? tone === "dark" ? "bg-[#d4af37]/18 text-[#e8c547]" : "bg-[#fdf3d7] text-[#8a6410]" : tone === "dark" ? "hover:bg-white/5" : "hover:bg-[#faf6ea]"}`,
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    src: item.flagSrc,
+                                    alt: "",
+                                    width: 24,
+                                    height: 16,
+                                    className: "h-4 w-6 rounded-[2px] object-cover"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                                    lineNumber: 114,
+                                    columnNumber: 19
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "font-medium",
+                                    children: item.label
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                                    lineNumber: 121,
+                                    columnNumber: 19
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                            lineNumber: 101,
+                            columnNumber: 17
+                        }, this)
+                    }, item.id, false, {
+                        fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                        lineNumber: 100,
+                        columnNumber: 15
+                    }, this);
+                })
+            }, void 0, false, {
+                fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+                lineNumber: 91,
+                columnNumber: 9
+            }, this) : null
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/locale/LanguageSwitcher.tsx",
+        lineNumber: 57,
+        columnNumber: 5
+    }, this);
+}
+}),
+"[project]/src/components/lobby/LobbyHeader.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "LobbyHeader",
+    ()=>LobbyHeader
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2d$format$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money-format.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$locale$2f$LanguageSwitcher$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/locale/LanguageSwitcher.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/hooks/useT.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+const NAV = [
+    {
+        key: "games",
+        labelKey: "lobby.nav.games",
+        shortKey: "lobby.nav.gamesShort",
+        href: "/games"
+    },
+    {
+        key: "quests",
+        labelKey: "lobby.nav.quests",
+        shortKey: "lobby.nav.questsShort",
+        href: "/quests"
+    },
+    {
+        key: "big-wins",
+        labelKey: "lobby.nav.bigWins",
+        shortKey: "lobby.nav.bigWinsShort",
+        href: "/big-wins"
+    },
+    {
+        key: "announcements",
+        labelKey: "lobby.nav.announce",
+        shortKey: "lobby.nav.announceShort",
+        href: "/announcements"
+    },
+    {
+        key: "wallet",
+        labelKey: "lobby.nav.wallet",
+        shortKey: "lobby.nav.walletShort",
+        href: "/wallet"
+    },
+    {
+        key: "deposit",
+        labelKey: "lobby.nav.deposit",
+        shortKey: "lobby.nav.depositShort",
+        href: "/deposit"
+    }
+];
+function LobbyHeader({ active = "games", balanceUsd = "0", mmkPerUsd = "4500" }) {
+    const t = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useT"])();
+    const [hidden, setHidden] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const mmk = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2d$format$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMmk"])(balanceUsd, mmkPerUsd);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+        className: "w-full border-b border-[#e7cf8f] bg-white/90 shadow-[0_2px_18px_rgba(138,100,16,0.07)] backdrop-blur",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "mx-auto flex h-[84px] w-full max-w-[1440px] items-center gap-1.5 px-2 sm:h-[96px] sm:gap-2 sm:px-3 lg:gap-3 lg:px-5",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        href: "/games",
+                        className: "flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                src: "/brand/sd-logo-gold.png",
+                                alt: "Shwe Dunn",
+                                width: 72,
+                                height: 72,
+                                className: "h-[48px] w-[48px] object-contain sm:h-[60px] sm:w-[60px]",
+                                priority: true
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                lineNumber: 86,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "hidden font-[family-name:var(--font-cinzel)] text-[1.2rem] font-semibold tracking-[0.1em] text-[#2b1d08] 2xl:block 2xl:text-[1.55rem]",
+                                children: "SHWE DUNN"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                lineNumber: 94,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                        lineNumber: 82,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                        "aria-label": "Main",
+                        className: "hidden min-w-0 flex-1 items-center justify-center md:flex",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex max-w-full flex-nowrap items-center justify-center gap-0.5 overflow-x-auto rounded-full border border-[#f0e2bc] bg-[#fffaf0]/80 p-1 [scrollbar-width:none] lg:gap-1 lg:p-1.5 [&::-webkit-scrollbar]:hidden",
+                            children: NAV.map((item)=>{
+                                const isActive = item.key === active;
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: item.href,
+                                    className: `shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[0.78rem] font-semibold leading-tight tracking-normal transition lg:px-2.5 lg:py-1.5 lg:text-[0.88rem] xl:px-3 xl:text-[0.92rem] ${isActive ? "bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08] shadow-[0_3px_12px_rgba(196,154,42,0.35)]" : "text-[#6f6046] hover:bg-[#f7ead0] hover:text-[#8a6410]"}`,
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "xl:hidden",
+                                            children: t(item.shortKey)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                            lineNumber: 116,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "hidden xl:inline",
+                                            children: t(item.labelKey)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                            lineNumber: 117,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, item.key, true, {
+                                    fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                    lineNumber: 107,
+                                    columnNumber: 17
+                                }, this);
+                            })
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                            lineNumber: 103,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                        lineNumber: 99,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$locale$2f$LanguageSwitcher$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LanguageSwitcher"], {
+                                tone: "light"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                lineNumber: 125,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center gap-1 rounded-full border border-[#b8922a]/40 bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-2 py-1.5 shadow-[0_4px_14px_rgba(196,154,42,0.28)] sm:gap-1.5 sm:px-3 sm:py-2",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "text-[0.78rem] font-extrabold tabular-nums tracking-wide text-[#1a1205] sm:text-[0.88rem]",
+                                        children: hidden ? "••••" : `${mmk} MMK`
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                        lineNumber: 127,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        "aria-label": hidden ? t("lobby.showBalance") : t("lobby.hideBalance"),
+                                        onClick: ()=>setHidden((v)=>!v),
+                                        className: "text-[#1a1205]/80 hover:text-[#1a1205]",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(EyeIcon, {
+                                            open: !hidden
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                            lineNumber: 138,
+                                            columnNumber: 15
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                        lineNumber: 130,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                lineNumber: 126,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                href: "/profile",
+                                "aria-current": active === "profile" ? "page" : undefined,
+                                className: `inline-flex items-center gap-1 rounded-full border px-2 py-1.5 text-[0.7rem] font-semibold tracking-normal transition sm:px-2.5 sm:py-2 sm:text-[0.75rem] ${active === "profile" ? "border-[#c49a2a] bg-[#f7ead0] text-[#2b1d08]" : "border-[#d9b64f] bg-white text-[#8a6410] hover:border-[#c49a2a] hover:bg-[#fdf3d7]"}`,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ProfileIcon, {}, void 0, false, {
+                                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                        lineNumber: 151,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "hidden lg:inline",
+                                        children: t("lobby.nav.profile")
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                        lineNumber: 152,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                                lineNumber: 142,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                        lineNumber: 124,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 81,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                "aria-label": "Mobile",
+                className: "flex gap-1.5 overflow-x-auto border-t border-[#f0e2bc] px-3 py-2 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden",
+                children: NAV.map((item)=>{
+                    const isActive = item.key === active;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        href: item.href,
+                        className: `shrink-0 rounded-full px-3 py-1.5 font-[family-name:var(--font-cinzel)] text-[0.86rem] font-semibold tracking-[0.04em] transition ${isActive ? "bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08] shadow-[0_3px_10px_rgba(196,154,42,0.35)]" : "border border-[#f0e2bc] bg-white/70 text-[#6f6046]"}`,
+                        children: t(item.shortKey)
+                    }, item.key, false, {
+                        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                        lineNumber: 164,
+                        columnNumber: 13
+                    }, this);
+                })
+            }, void 0, false, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 157,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+        lineNumber: 80,
+        columnNumber: 5
+    }, this);
+}
+function ProfileIcon() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+        width: "16",
+        height: "16",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.8",
+        "aria-hidden": true,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                cx: "12",
+                cy: "8",
+                r: "3.5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 193,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                d: "M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8"
+            }, void 0, false, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 194,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+        lineNumber: 184,
+        columnNumber: 5
+    }, this);
+}
+function EyeIcon({ open }) {
+    if (open) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+            width: "18",
+            height: "18",
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            strokeWidth: "1.8",
+            "aria-hidden": true,
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                    lineNumber: 211,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                    cx: "12",
+                    cy: "12",
+                    r: "2.5"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                    lineNumber: 212,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+            lineNumber: 202,
+            columnNumber: 7
+        }, this);
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+        width: "18",
+        height: "18",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.8",
+        "aria-hidden": true,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                d: "M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"
+            }, void 0, false, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 226,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                d: "m4 4 16 16"
+            }, void 0, false, {
+                fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+                lineNumber: 227,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/lobby/LobbyHeader.tsx",
+        lineNumber: 217,
+        columnNumber: 5
+    }, this);
+}
+}),
+"[project]/src/store/api/paymentsApi.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "paymentsApi",
+    ()=>paymentsApi,
+    "useCancelPaymentMutation",
+    ()=>useCancelPaymentMutation,
+    "useCreateDepositMutation",
+    ()=>useCreateDepositMutation,
+    "useCreateWithdrawMutation",
+    ()=>useCreateWithdrawMutation,
+    "useGetMyPaymentsQuery",
+    ()=>useGetMyPaymentsQuery,
+    "useGetPaymentMethodsQuery",
+    ()=>useGetPaymentMethodsQuery,
+    "useGetRateQuery",
+    ()=>useGetRateQuery
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+;
+const paymentsApi = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].injectEndpoints({
+    endpoints: (build)=>({
+            getRate: build.query({
+                query: ()=>"/payments/rate",
+                keepUnusedDataFor: 300
+            }),
+            getPaymentMethods: build.query({
+                query: (params)=>({
+                        url: "/payments/methods",
+                        params: {
+                            type: params?.type
+                        }
+                    }),
+                providesTags: [
+                    "Wallet"
+                ],
+                keepUnusedDataFor: 120
+            }),
+            getMyPayments: build.query({
+                query: (params)=>({
+                        url: "/payments/me",
+                        params: {
+                            page: params?.page ?? 1,
+                            limit: params?.limit ?? 20
+                        }
+                    }),
+                providesTags: [
+                    "Wallet"
+                ],
+                keepUnusedDataFor: 60
+            }),
+            createDeposit: build.mutation({
+                query: (body)=>({
+                        url: "/payments/deposit",
+                        method: "POST",
+                        body
+                    }),
+                invalidatesTags: [
+                    "Wallet",
+                    "Me"
+                ]
+            }),
+            createWithdraw: build.mutation({
+                query: (body)=>({
+                        url: "/payments/withdraw",
+                        method: "POST",
+                        body
+                    }),
+                invalidatesTags: [
+                    "Wallet",
+                    "Me"
+                ]
+            }),
+            cancelPayment: build.mutation({
+                query: ({ id })=>({
+                        url: `/payments/me/${id}/cancel`,
+                        method: "POST"
+                    }),
+                invalidatesTags: [
+                    "Wallet",
+                    "Me"
+                ]
+            })
+        })
+});
+const { useGetRateQuery, useGetPaymentMethodsQuery, useGetMyPaymentsQuery, useCreateDepositMutation, useCreateWithdrawMutation, useCancelPaymentMutation } = paymentsApi;
+}),
+"[project]/src/store/api/questsApi.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "questsApi",
+    ()=>questsApi,
+    "useClaimQuestMutation",
+    ()=>useClaimQuestMutation,
+    "useGetQuestsQuery",
+    ()=>useGetQuestsQuery
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/baseApi.ts [app-ssr] (ecmascript)");
+;
+const questsApi = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$baseApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["baseApi"].injectEndpoints({
+    endpoints: (build)=>({
+            getQuests: build.query({
+                query: ()=>"/quests",
+                providesTags: [
+                    "Quests"
+                ]
+            }),
+            claimQuest: build.mutation({
+                query: (id)=>({
+                        url: `/quests/${id}/claim`,
+                        method: "POST"
+                    }),
+                invalidatesTags: [
+                    "Quests",
+                    "Me",
+                    "Bonus"
+                ]
+            })
+        })
+});
+const { useGetQuestsQuery, useClaimQuestMutation } = questsApi;
+}),
+"[project]/src/app/quests/page.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>QuestsPage
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/image.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$auth$2f$AuthGuard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/auth/AuthGuard.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$LobbyHeader$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/lobby/LobbyHeader.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/Skeleton.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$authApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/authApi.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$paymentsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/paymentsApi.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$questsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/store/api/questsApi.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/hooks/useT.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function QuestsPage() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$auth$2f$AuthGuard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AuthGuard"], {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(QuestsView, {}, void 0, false, {
+            fileName: "[project]/src/app/quests/page.tsx",
+            lineNumber: 20,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/app/quests/page.tsx",
+        lineNumber: 19,
+        columnNumber: 5
+    }, this);
+}
+function QuestsView() {
+    const t = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useT"])();
+    const { data: me } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$authApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMeQuery"])();
+    const { data: rateData } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$paymentsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useGetRateQuery"])();
+    const { data, isFetching, isLoading: questsLoading } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$questsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useGetQuestsQuery"])();
+    const [claim, { isLoading }] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$store$2f$api$2f$questsApi$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useClaimQuestMutation"])();
+    const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [flash, setFlash] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const items = data?.items ?? [];
+    async function onClaim(id) {
+        setError(null);
+        setFlash(null);
+        try {
+            const res = await claim(id).unwrap();
+            setFlash(t("quests.claimed", {
+                amount: res.rewardMmk
+            }));
+        } catch (err) {
+            const msg = err && typeof err === "object" && "data" in err ? err.data?.message : null;
+            setError(Array.isArray(msg) ? msg.join(", ") : typeof msg === "string" ? msg : t("quests.claimFail"));
+        }
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "relative min-h-screen w-full text-[#2b1d08]",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": true,
+                className: "fixed inset-0 z-0 bg-[#fdf8ec]",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                    src: "/brand/login-bg-white-gold.jpg",
+                    alt: "",
+                    className: "h-full w-full object-cover"
+                }, void 0, false, {
+                    fileName: "[project]/src/app/quests/page.tsx",
+                    lineNumber: 62,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/app/quests/page.tsx",
+                lineNumber: 60,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "relative z-10",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$lobby$2f$LobbyHeader$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LobbyHeader"], {
+                        active: "quests",
+                        balanceUsd: me?.balance?.realBalance ?? "0",
+                        mmkPerUsd: rateData?.mmkPerUsd ?? "4500"
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 70,
+                        columnNumber: 7
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+                        className: "mx-auto w-full max-w-[900px] px-3 pb-6 pt-4 sm:px-4",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "mb-5 flex flex-col items-center text-center",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                        src: "/brand/sd-logo-gold.png",
+                                        alt: "Shwe Dunn",
+                                        width: 64,
+                                        height: 64,
+                                        className: "h-16 w-16 object-contain"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 78,
+                                        columnNumber: 11
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                                        className: "mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]",
+                                        children: t("quests.title")
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 85,
+                                        columnNumber: 11
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        "aria-hidden": true,
+                                        className: "mt-2 h-[2px] w-16 rounded-full bg-[linear-gradient(90deg,transparent,#c49a2a,transparent)]"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 88,
+                                        columnNumber: 11
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 77,
+                                columnNumber: 9
+                            }, this),
+                            items.length ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex w-full flex-col gap-3",
+                                children: items.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(QuestRow, {
+                                        item: item,
+                                        busy: isLoading,
+                                        onClaim: onClaim
+                                    }, item.id, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 97,
+                                        columnNumber: 15
+                                    }, this))
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 95,
+                                columnNumber: 11
+                            }, this) : questsLoading || isFetching ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex w-full flex-col gap-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuestCardSkeleton"], {}, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 107,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuestCardSkeleton"], {}, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 108,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Skeleton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuestCardSkeleton"], {}, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 109,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 106,
+                                columnNumber: 11
+                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-center text-sm text-[#9a8a68]",
+                                children: t("quests.empty")
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 112,
+                                columnNumber: 11
+                            }, this),
+                            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "mt-3 text-center text-sm text-[#b42318]",
+                                children: error
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 118,
+                                columnNumber: 11
+                            }, this) : null,
+                            flash ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "mt-3 text-center text-sm font-semibold text-[#1f9d55]",
+                                children: flash
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 121,
+                                columnNumber: 11
+                            }, this) : null
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 76,
+                        columnNumber: 7
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/app/quests/page.tsx",
+                lineNumber: 69,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/app/quests/page.tsx",
+        lineNumber: 58,
+        columnNumber: 5
+    }, this);
+}
+function QuestRow({ item, busy, onClaim }) {
+    // API returns comma-formatted strings ("1,000") — strip commas before math
+    const reward = Number(String(item.rewardMmk).replace(/,/g, "")).toLocaleString("en-US", {
+        maximumFractionDigits: 0
+    });
+    const progress = `${item.progressValue} / ${item.targetValue}${item.goalType === "login" ? " days" : ""}`;
+    const progressNum = Number(String(item.progressValue).replace(/,/g, "")) || 0;
+    const targetNum = Number(String(item.targetValue).replace(/,/g, "")) || 0;
+    const pct = targetNum > 0 ? Math.min(100, Math.round(progressNum / targetNum * 100)) : 0;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "w-full rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "text-[1.05rem] font-extrabold text-[#2b1d08]",
+                children: item.title
+            }, void 0, false, {
+                fileName: "[project]/src/app/quests/page.tsx",
+                lineNumber: 155,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "mt-1 text-[0.82rem] text-[#6f6046]",
+                children: [
+                    item.description || item.goalLabel,
+                    item.status === "claimed" ? " · done today" : ""
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/app/quests/page.tsx",
+                lineNumber: 156,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "mt-4 flex flex-wrap items-end gap-x-8 gap-y-4",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-[0.65rem] font-bold tracking-[0.16em] text-[#a67c1a]",
+                                children: "TARGET"
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 163,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#2b1d08]",
+                                children: progress
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 166,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 162,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-[0.65rem] font-bold tracking-[0.16em] text-[#a67c1a]",
+                                children: "REWARD"
+                            }, void 0, false, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 171,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#2b1d08]",
+                                children: [
+                                    reward,
+                                    " MMK"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/app/quests/page.tsx",
+                                lineNumber: 174,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 170,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "min-w-[160px] flex-1",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-2",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "h-2.5 flex-1 overflow-hidden rounded-full bg-[#f2e6c8]",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "h-full rounded-full bg-[linear-gradient(90deg,#c49a2a_0%,#f0d78c_100%)] shadow-[0_1px_4px_rgba(196,154,42,0.5)] transition-[width] duration-500",
+                                        style: {
+                                            width: `${pct}%`
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/app/quests/page.tsx",
+                                        lineNumber: 182,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/app/quests/page.tsx",
+                                    lineNumber: 181,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "text-[0.75rem] font-bold tabular-nums text-[#8a6410]",
+                                    children: [
+                                        pct,
+                                        "%"
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/app/quests/page.tsx",
+                                    lineNumber: 187,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/app/quests/page.tsx",
+                            lineNumber: 180,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 179,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        disabled: !item.canClaim || busy || item.status === "claimed",
+                        onClick: ()=>onClaim(item.id),
+                        className: "rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-7 py-2.5 text-[0.8rem] font-extrabold tracking-[0.12em] text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none",
+                        children: "CLAIM"
+                    }, void 0, false, {
+                        fileName: "[project]/src/app/quests/page.tsx",
+                        lineNumber: 193,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/app/quests/page.tsx",
+                lineNumber: 161,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/app/quests/page.tsx",
+        lineNumber: 154,
+        columnNumber: 5
+    }, this);
+}
+}),
+];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__05f5d62a._.js.map

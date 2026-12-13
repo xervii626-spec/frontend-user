@@ -6,6 +6,7 @@ import { formatMmk } from "@/lib/money-format";
 import { amountMmkColorClass } from "@/lib/amount-color";
 import { useInfiniteSentinel } from "@/hooks/useInfiniteSentinel";
 import { RowsSkeleton } from "@/components/ui/Skeleton";
+import { useT } from "@/hooks/useT";
 
 type Props = {
   balanceUsd: string;
@@ -21,13 +22,17 @@ type Props = {
   pendingWithdrawals?: number;
 };
 
-function statusLabel(status: string): { text: string; className: string } {
+function statusMeta(
+  status: string,
+  success: string,
+  pending: string,
+): { text: string; className: string } {
   const s = status.toLowerCase();
   if (s === "approved") {
-    return { text: "Success", className: "bg-[#1f9d55] text-white" };
+    return { text: success, className: "bg-[#1f9d55] text-white" };
   }
   if (s === "pending") {
-    return { text: "Pending", className: "bg-[#e9c766] text-[#2b1d08]" };
+    return { text: pending, className: "bg-[#e9c766] text-[#2b1d08]" };
   }
   if (s === "rejected" || s === "cancelled") {
     return {
@@ -38,9 +43,9 @@ function statusLabel(status: string): { text: string; className: string } {
   return { text: status, className: "bg-[#e8e2d2] text-[#6f6046]" };
 }
 
-function typeLabel(type: string): string {
-  if (type === "deposit") return "Deposit";
-  if (type === "withdraw") return "Withdraw";
+function typeMeta(type: string, deposit: string, withdraw: string): string {
+  if (type === "deposit") return deposit;
+  if (type === "withdraw") return withdraw;
   return type;
 }
 
@@ -66,6 +71,7 @@ export function WalletOverview({
   pendingDeposits = 0,
   pendingWithdrawals = 0,
 }: Props) {
+  const t = useT();
   const mmk = formatMmk(balanceUsd, mmkPerUsd);
   const sentinelRef = useInfiniteSentinel(
     useCallback(() => onLoadMore(), [onLoadMore]),
@@ -76,7 +82,7 @@ export function WalletOverview({
     <div className="w-full">
       <div className="flex flex-col items-center text-center">
         <h1 className="font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
-          WALLET
+          {t("wallet.title")}
         </h1>
         <span
           aria-hidden
@@ -85,17 +91,17 @@ export function WalletOverview({
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-        <SummaryCard title="Available Balance">
+        <SummaryCard title={t("wallet.available")}>
           <p className="text-[1.55rem] font-bold leading-tight text-[#a67c1a] sm:text-[1.75rem]">
             {mmk} MMK
           </p>
         </SummaryCard>
-        <SummaryCard title="Pending Deposits">
+        <SummaryCard title={t("wallet.pendingDep")}>
           <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
             {pendingDeposits}
           </p>
         </SummaryCard>
-        <SummaryCard title="Pending Withdrawals">
+        <SummaryCard title={t("wallet.pendingWd")}>
           <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
             {pendingWithdrawals}
           </p>
@@ -106,16 +112,19 @@ export function WalletOverview({
         <section className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0e2bc] px-4 py-3">
             <h2 className="text-[1.05rem] font-semibold text-[#2b1d08]">
-              Recent Transactions
+              {t("wallet.recent")}
               {refreshing ? (
                 <span className="ml-2 text-[0.72rem] font-medium text-[#a67c1a]">
-                  Updating…
+                  {t("wallet.updating")}
                 </span>
               ) : null}
             </h2>
             <p className="text-[0.78rem] text-[#9a8a68]">
-              Showing {payments.length} of {total}
-              {hasMore ? " · scroll for more" : ""}
+              {t("wallet.showing", {
+                shown: payments.length,
+                total,
+              })}
+              {hasMore ? ` ${t("wallet.scrollMore")}` : ""}
             </p>
           </div>
 
@@ -126,11 +135,15 @@ export function WalletOverview({
               </div>
             ) : payments.length === 0 ? (
               <p className="py-8 text-center text-sm text-[#9a8a68]">
-                No transactions yet.
+                {t("wallet.empty")}
               </p>
             ) : (
               payments.map((row) => {
-                const st = statusLabel(row.status);
+                const st = statusMeta(
+                  row.status,
+                  t("wallet.success"),
+                  t("wallet.pending"),
+                );
                 return (
                   <div
                     key={row.id}
@@ -139,7 +152,11 @@ export function WalletOverview({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-[0.85rem] font-bold text-[#2b1d08]">
-                          {typeLabel(row.type)}
+                          {typeMeta(
+                            row.type,
+                            t("wallet.deposit"),
+                            t("wallet.withdraw"),
+                          )}
                         </p>
                         <p className="mt-0.5 text-[0.75rem] text-[#9a8a68]">
                           {formatDate(row.createdAt)}
@@ -169,10 +186,14 @@ export function WalletOverview({
             <table className="w-full min-w-[560px] text-left text-[0.9rem]">
               <thead>
                 <tr className="bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08]">
-                  <th className="px-3 py-2.5 font-bold">Date</th>
-                  <th className="px-3 py-2.5 font-bold">Type</th>
-                  <th className="px-3 py-2.5 font-bold">Amount</th>
-                  <th className="px-3 py-2.5 font-bold">Status</th>
+                  <th className="px-3 py-2.5 font-bold">{t("wallet.col.date")}</th>
+                  <th className="px-3 py-2.5 font-bold">{t("wallet.col.type")}</th>
+                  <th className="px-3 py-2.5 font-bold">
+                    {t("wallet.col.amount")}
+                  </th>
+                  <th className="px-3 py-2.5 font-bold">
+                    {t("wallet.col.status")}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -188,12 +209,16 @@ export function WalletOverview({
                       colSpan={4}
                       className="px-3 py-8 text-center text-[#9a8a68]"
                     >
-                      No transactions yet.
+                      {t("wallet.empty")}
                     </td>
                   </tr>
                 ) : (
                   payments.map((row) => {
-                    const st = statusLabel(row.status);
+                    const st = statusMeta(
+                      row.status,
+                      t("wallet.success"),
+                      t("wallet.pending"),
+                    );
                     return (
                       <tr
                         key={row.id}
@@ -202,7 +227,13 @@ export function WalletOverview({
                         <td className="whitespace-nowrap px-3 py-3">
                           {formatDate(row.createdAt)}
                         </td>
-                        <td className="px-3 py-3">{typeLabel(row.type)}</td>
+                        <td className="px-3 py-3">
+                          {typeMeta(
+                            row.type,
+                            t("wallet.deposit"),
+                            t("wallet.withdraw"),
+                          )}
+                        </td>
                         <td
                           className={`whitespace-nowrap px-3 py-3 font-semibold tabular-nums ${amountMmkColorClass(row.amountMmk)}`}
                         >

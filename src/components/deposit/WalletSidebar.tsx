@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { formatMmk } from "@/lib/money-format";
+import { useT } from "@/hooks/useT";
+import type { MessageKey } from "@/i18n/messages";
 
 export type WalletSideTab = "deposit" | "withdraw" | "history" | "transactions";
 
@@ -14,11 +16,15 @@ type Props = {
   onSelect?: (tab: WalletSideTab) => void;
 };
 
-const ITEMS: { key: WalletSideTab; label: string; href?: string }[] = [
-  { key: "deposit", label: "Deposit" },
-  { key: "withdraw", label: "Withdraw" },
-  { key: "history", label: "History" },
-  { key: "transactions", label: "Transactions", href: "/wallet" },
+const ITEMS: { key: WalletSideTab; labelKey: MessageKey; href?: string }[] = [
+  { key: "deposit", labelKey: "deposit.side.deposit" },
+  { key: "withdraw", labelKey: "deposit.side.withdraw" },
+  { key: "history", labelKey: "deposit.side.history" },
+  {
+    key: "transactions",
+    labelKey: "deposit.side.transactions",
+    href: "/wallet",
+  },
 ];
 
 export function WalletSidebar({
@@ -28,6 +34,7 @@ export function WalletSidebar({
   bonusUsd = "0",
   onSelect,
 }: Props) {
+  const t = useT();
   const mmk = formatMmk(balanceUsd, mmkPerUsd);
   const bonusMmk = formatMmk(bonusUsd, mmkPerUsd);
 
@@ -35,11 +42,11 @@ export function WalletSidebar({
     <aside className="flex w-full flex-col rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)] lg:w-[260px] lg:shrink-0">
       <div className="border-b border-[#f0e2bc] px-4 py-4">
         <p className="text-[0.7rem] font-bold tracking-[0.16em] text-[#a67c1a]">
-          USER WALLET
+          {t("deposit.side.userWallet")}
         </p>
         <div className="mt-3 rounded-xl border border-[#e7cf8f] bg-[#fffaf0] px-3.5 py-3.5">
           <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
-            CASH (WITHDRAWABLE)
+            {t("deposit.side.cash")}
           </p>
           <p className="mt-1.5 text-[1.45rem] font-bold leading-none text-[#a67c1a]">
             {mmk} MMK
@@ -47,13 +54,13 @@ export function WalletSidebar({
         </div>
         <div className="mt-2 rounded-xl border border-[#f0e2bc] bg-white px-3.5 py-3">
           <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
-            PLAY BONUS
+            {t("deposit.side.bonus")}
           </p>
           <p className="mt-1 text-[1.1rem] font-bold leading-none text-[#2b1d08]">
             {bonusMmk} MMK
           </p>
           <p className="mt-1.5 text-[0.68rem] leading-snug text-[#9a8a68]">
-            Bet only · daily login &amp; quests · not withdrawable
+            {t("deposit.side.bonusHint")}
           </p>
         </div>
       </div>
@@ -71,7 +78,7 @@ export function WalletSidebar({
             return (
               <Link key={item.key} href={item.href} className={className}>
                 <SideIcon name={item.key} active={isActive} />
-                {item.label}
+                {t(item.labelKey)}
               </Link>
             );
           }
@@ -84,7 +91,7 @@ export function WalletSidebar({
               className={className}
             >
               <SideIcon name={item.key} active={isActive} />
-              {item.label}
+              {t(item.labelKey)}
             </button>
           );
         })}
@@ -93,7 +100,7 @@ export function WalletSidebar({
       <div className="mt-auto border-t border-[#f0e2bc] px-4 py-4">
         <p className="flex items-start gap-2 text-[0.72rem] leading-relaxed text-[#9a8a68]">
           <LockIcon />
-          Your funds are safe and secure with Shwe Dunn Casino.
+          {t("deposit.side.safe")}
         </p>
       </div>
     </aside>

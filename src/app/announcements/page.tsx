@@ -20,6 +20,7 @@ import {
   useMarkNotificationReadMutation,
   type PlayerNotification,
 } from "@/store/api/notificationsApi";
+import { useT } from "@/hooks/useT";
 
 export default function AnnouncementsPage() {
   return (
@@ -30,6 +31,7 @@ export default function AnnouncementsPage() {
 }
 
 function AnnouncementsView() {
+  const t = useT();
   const router = useRouter();
   const { data: me } = useMeQuery();
   const { data: rateData } = useGetRateQuery();
@@ -107,7 +109,7 @@ function AnnouncementsView() {
               className="h-16 w-16 object-contain"
             />
             <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
-              ANNOUNCEMENTS
+              {t("announce.title")}
             </h1>
             <span
               aria-hidden
@@ -118,16 +120,16 @@ function AnnouncementsView() {
           <div className="mb-4 flex items-center justify-between gap-3">
             <p className="text-[0.85rem] font-semibold text-[#6f6046]">
               {loading ? (
-                "Loading announcements…"
+                t("announce.loading")
               ) : unreadTotal > 0 ? (
                 <>
                   <span className="font-extrabold text-[#a67c1a]">
-                    {unreadTotal} new
+                    {t("announce.new", { count: unreadTotal })}
                   </span>{" "}
-                  · announcements &amp; notifications
+                  {t("announce.andNotifs")}
                 </>
               ) : (
-                "You are all caught up"
+                t("announce.caughtUp")
               )}
               {inboxFetching || notifFetching ? (
                 <span className="ml-2 text-[0.72rem] font-medium text-[#a67c1a]">
@@ -141,7 +143,7 @@ function AnnouncementsView() {
               disabled={unreadTotal === 0}
               className="shrink-0 rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-4 py-2 text-[0.72rem] font-extrabold tracking-[0.12em] text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
             >
-              READ ALL
+              {t("announce.readAll")}
             </button>
           </div>
 
@@ -154,6 +156,9 @@ function AnnouncementsView() {
           ) : announcements.length === 0 && notifications.length === 0 ? (
             <EmptyState
               error={inboxError || notifError}
+              failTitle={t("announce.loadFail")}
+              emptyTitle={t("announce.empty")}
+              retryLabel={t("common.retry")}
               onRetry={() => {
                 void refetchInbox();
                 void refetchNotifs();
@@ -161,9 +166,9 @@ function AnnouncementsView() {
             />
           ) : (
             <>
-              <SectionTitle>NOTIFICATIONS</SectionTitle>
+              <SectionTitle>{t("announce.title")}</SectionTitle>
               {notifications.length === 0 ? (
-                <EmptyText>No notifications yet.</EmptyText>
+                <EmptyText>{t("announce.empty")}</EmptyText>
               ) : (
                 <div className="flex flex-col gap-2.5">
                   {notifications.map((item) => (
@@ -231,9 +236,15 @@ function AnnouncementCardSkeleton() {
 /** Designed empty state when there is nothing in the inbox yet */
 function EmptyState({
   error,
+  failTitle,
+  emptyTitle,
+  retryLabel,
   onRetry,
 }: {
   error?: boolean;
+  failTitle: string;
+  emptyTitle: string;
+  retryLabel: string;
   onRetry: () => void;
 }) {
   return (
@@ -256,12 +267,10 @@ function EmptyState({
       </span>
 
       <p className="mt-5 font-[family-name:var(--font-cinzel)] text-[1.15rem] font-semibold tracking-[0.1em] text-[#2b1d08]">
-        {error ? "COULDN'T LOAD" : "NO ANNOUNCEMENTS YET"}
+        {error ? failTitle : emptyTitle}
       </p>
       <p className="mt-2 max-w-sm text-[0.85rem] leading-relaxed text-[#6f6046]">
-        {error
-          ? "We couldn't reach the server. Check your connection and try again."
-          : "You're all caught up. New announcements and payment updates from Shwe Dunn will appear here."}
+        {error ? failTitle : emptyTitle}
       </p>
 
       {error ? (
@@ -270,7 +279,7 @@ function EmptyState({
           onClick={onRetry}
           className="mt-6 rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-6 py-2.5 text-[0.78rem] font-extrabold tracking-[0.12em] text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)] transition hover:brightness-105"
         >
-          TRY AGAIN
+          {retryLabel}
         </button>
       ) : (
         <span

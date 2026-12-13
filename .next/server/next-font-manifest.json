@@ -1,5 +1,17 @@
 {
   "app": {
+    "[project]/src/app/announcements/page": [
+      "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
+      "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
+    ],
+    "[project]/src/app/big-wins/page": [
+      "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
+      "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
+    ],
+    "[project]/src/app/deposit/page": [
+      "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
+      "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
+    ],
     "[project]/src/app/games/page": [
       "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
       "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
@@ -17,6 +29,14 @@
       "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
     ],
     "[project]/src/app/profile/page": [
+      "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
+      "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
+    ],
+    "[project]/src/app/quests/page": [
+      "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
+      "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
+    ],
+    "[project]/src/app/wallet/page": [
       "static/media/cc014fcb166cf364-s.p.e32417d2.woff2",
       "static/media/a343f882a40d2cc9-s.p.07ce798a.woff2"
     ]

@@ -12,6 +12,7 @@ import {
   useGetQuestsQuery,
   type PlayerQuestItem,
 } from "@/store/api/questsApi";
+import { useT } from "@/hooks/useT";
 
 export default function QuestsPage() {
   return (
@@ -22,6 +23,7 @@ export default function QuestsPage() {
 }
 
 function QuestsView() {
+  const t = useT();
   const { data: me } = useMeQuery();
   const { data: rateData } = useGetRateQuery();
   const { data, isFetching, isLoading: questsLoading } = useGetQuestsQuery();
@@ -36,7 +38,7 @@ function QuestsView() {
     setFlash(null);
     try {
       const res = await claim(id).unwrap();
-      setFlash(`Claimed ${res.rewardMmk} MMK play bonus (bet only)`);
+      setFlash(t("quests.claimed", { amount: res.rewardMmk }));
     } catch (err) {
       const msg =
         err && typeof err === "object" && "data" in err
@@ -47,7 +49,7 @@ function QuestsView() {
           ? msg.join(", ")
           : typeof msg === "string"
             ? msg
-            : "Could not claim",
+            : t("quests.claimFail"),
       );
     }
   }
@@ -81,7 +83,7 @@ function QuestsView() {
             className="h-16 w-16 object-contain"
           />
           <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
-            QUESTS
+            {t("quests.title")}
           </h1>
           <span
             aria-hidden
@@ -108,7 +110,7 @@ function QuestsView() {
           </div>
         ) : (
           <p className="text-center text-sm text-[#9a8a68]">
-            No quests available right now.
+            {t("quests.empty")}
           </p>
         )}
 

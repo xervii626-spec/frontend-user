@@ -4,6 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { formatMmk } from "@/lib/money-format";
+import { LanguageSwitcher } from "@/components/locale/LanguageSwitcher";
+import { useT } from "@/hooks/useT";
+import type { MessageKey } from "@/i18n/messages";
 
 export type NavKey =
   | "games"
@@ -20,18 +23,48 @@ type LobbyHeaderProps = {
   mmkPerUsd?: string;
 };
 
-const NAV: { key: NavKey; label: string; short: string; href: string }[] = [
-  { key: "games", label: "Games", short: "Games", href: "/games" },
-  { key: "quests", label: "Quests", short: "Quests", href: "/quests" },
-  { key: "big-wins", label: "Big Wins", short: "Wins", href: "/big-wins" },
+const NAV: {
+  key: NavKey;
+  labelKey: MessageKey;
+  shortKey: MessageKey;
+  href: string;
+}[] = [
+  {
+    key: "games",
+    labelKey: "lobby.nav.games",
+    shortKey: "lobby.nav.gamesShort",
+    href: "/games",
+  },
+  {
+    key: "quests",
+    labelKey: "lobby.nav.quests",
+    shortKey: "lobby.nav.questsShort",
+    href: "/quests",
+  },
+  {
+    key: "big-wins",
+    labelKey: "lobby.nav.bigWins",
+    shortKey: "lobby.nav.bigWinsShort",
+    href: "/big-wins",
+  },
   {
     key: "announcements",
-    label: "Announce",
-    short: "News",
+    labelKey: "lobby.nav.announce",
+    shortKey: "lobby.nav.announceShort",
     href: "/announcements",
   },
-  { key: "wallet", label: "Wallet", short: "Wallet", href: "/wallet" },
-  { key: "deposit", label: "Deposit", short: "Deposit", href: "/deposit" },
+  {
+    key: "wallet",
+    labelKey: "lobby.nav.wallet",
+    shortKey: "lobby.nav.walletShort",
+    href: "/wallet",
+  },
+  {
+    key: "deposit",
+    labelKey: "lobby.nav.deposit",
+    shortKey: "lobby.nav.depositShort",
+    href: "/deposit",
+  },
 ];
 
 export function LobbyHeader({
@@ -39,25 +72,26 @@ export function LobbyHeader({
   balanceUsd = "0",
   mmkPerUsd = "4500",
 }: LobbyHeaderProps) {
+  const t = useT();
   const [hidden, setHidden] = useState(false);
   const mmk = formatMmk(balanceUsd, mmkPerUsd);
 
   return (
     <header className="w-full border-b border-[#e7cf8f] bg-white/90 shadow-[0_2px_18px_rgba(138,100,16,0.07)] backdrop-blur">
-      <div className="mx-auto flex h-[84px] w-full max-w-[1440px] items-center gap-2 px-3 sm:h-[96px] sm:gap-3 sm:px-4 lg:px-6">
+      <div className="mx-auto flex h-[84px] w-full max-w-[1440px] items-center gap-1.5 px-2 sm:h-[96px] sm:gap-2 sm:px-3 lg:gap-3 lg:px-5">
         <Link
           href="/games"
-          className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
+          className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5"
         >
           <Image
             src="/brand/sd-logo-gold.png"
             alt="Shwe Dunn"
             width={72}
             height={72}
-            className="h-[56px] w-[56px] object-contain sm:h-[68px] sm:w-[68px]"
+            className="h-[48px] w-[48px] object-contain sm:h-[60px] sm:w-[60px]"
             priority
           />
-          <p className="hidden font-[family-name:var(--font-cinzel)] text-[1.35rem] font-semibold tracking-[0.1em] text-[#2b1d08] xl:block xl:text-[1.7rem]">
+          <p className="hidden font-[family-name:var(--font-cinzel)] text-[1.2rem] font-semibold tracking-[0.1em] text-[#2b1d08] 2xl:block 2xl:text-[1.55rem]">
             SHWE DUNN
           </p>
         </Link>
@@ -66,35 +100,38 @@ export function LobbyHeader({
           aria-label="Main"
           className="hidden min-w-0 flex-1 items-center justify-center md:flex"
         >
-          <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-[#f0e2bc] bg-[#fffaf0]/80 p-1 lg:gap-1.5 lg:p-1.5">
+          <div className="flex max-w-full flex-nowrap items-center justify-center gap-0.5 overflow-x-auto rounded-full border border-[#f0e2bc] bg-[#fffaf0]/80 p-1 [scrollbar-width:none] lg:gap-1 lg:p-1.5 [&::-webkit-scrollbar]:hidden">
             {NAV.map((item) => {
               const isActive = item.key === active;
               return (
                 <Link
                   key={item.key}
                   href={item.href}
-                  className={`rounded-full px-2.5 py-1.5 font-[family-name:var(--font-cinzel)] text-[0.82rem] font-semibold tracking-[0.04em] transition lg:px-3.5 lg:py-2 lg:text-[0.95rem] xl:px-4 xl:text-[1.02rem] ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-[0.78rem] font-semibold leading-tight tracking-normal transition lg:px-2.5 lg:py-1.5 lg:text-[0.88rem] xl:px-3 xl:text-[0.92rem] ${
                     isActive
                       ? "bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08] shadow-[0_3px_12px_rgba(196,154,42,0.35)]"
                       : "text-[#6f6046] hover:bg-[#f7ead0] hover:text-[#8a6410]"
                   }`}
                 >
-                  <span className="lg:hidden">{item.short}</span>
-                  <span className="hidden lg:inline">{item.label}</span>
+                  <span className="xl:hidden">{t(item.shortKey)}</span>
+                  <span className="hidden xl:inline">{t(item.labelKey)}</span>
                 </Link>
               );
             })}
           </div>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1.5 rounded-full border border-[#b8922a]/40 bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-2.5 py-1.5 shadow-[0_4px_14px_rgba(196,154,42,0.28)] sm:gap-2 sm:px-3.5 sm:py-2">
-            <p className="text-[0.85rem] font-extrabold tabular-nums tracking-wide text-[#1a1205] sm:text-[0.95rem]">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <LanguageSwitcher tone="light" />
+          <div className="flex items-center gap-1 rounded-full border border-[#b8922a]/40 bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-2 py-1.5 shadow-[0_4px_14px_rgba(196,154,42,0.28)] sm:gap-1.5 sm:px-3 sm:py-2">
+            <p className="text-[0.78rem] font-extrabold tabular-nums tracking-wide text-[#1a1205] sm:text-[0.88rem]">
               {hidden ? "••••" : `${mmk} MMK`}
             </p>
             <button
               type="button"
-              aria-label={hidden ? "Show balance" : "Hide balance"}
+              aria-label={
+                hidden ? t("lobby.showBalance") : t("lobby.hideBalance")
+              }
               onClick={() => setHidden((v) => !v)}
               className="text-[#1a1205]/80 hover:text-[#1a1205]"
             >
@@ -105,14 +142,14 @@ export function LobbyHeader({
           <Link
             href="/profile"
             aria-current={active === "profile" ? "page" : undefined}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[0.72rem] font-semibold tracking-[0.06em] transition sm:px-3 sm:py-2 sm:text-[0.78rem] ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-1.5 text-[0.7rem] font-semibold tracking-normal transition sm:px-2.5 sm:py-2 sm:text-[0.75rem] ${
               active === "profile"
                 ? "border-[#c49a2a] bg-[#f7ead0] text-[#2b1d08]"
                 : "border-[#d9b64f] bg-white text-[#8a6410] hover:border-[#c49a2a] hover:bg-[#fdf3d7]"
             }`}
           >
             <ProfileIcon />
-            <span className="hidden sm:inline">Profile</span>
+            <span className="hidden lg:inline">{t("lobby.nav.profile")}</span>
           </Link>
         </div>
       </div>
@@ -133,7 +170,7 @@ export function LobbyHeader({
                   : "border border-[#f0e2bc] bg-white/70 text-[#6f6046]"
               }`}
             >
-              {item.short}
+              {t(item.shortKey)}
             </Link>
           );
         })}

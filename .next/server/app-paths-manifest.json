@@ -1,8 +1,13 @@
 {
+  "/announcements/page": "app/announcements/page.js",
+  "/big-wins/page": "app/big-wins/page.js",
+  "/deposit/page": "app/deposit/page.js",
   "/games/page": "app/games/page.js",
   "/icon.png/route": "app/icon.png/route.js",
   "/login/page": "app/login/page.js",
   "/page": "app/page.js",
   "/play/page": "app/play/page.js",
-  "/profile/page": "app/profile/page.js"
+  "/profile/page": "app/profile/page.js",
+  "/quests/page": "app/quests/page.js",
+  "/wallet/page": "app/wallet/page.js"
 }

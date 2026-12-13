@@ -1,12 +1,15 @@
 "use client";
 
+import { useT } from "@/hooks/useT";
+import type { MessageKey } from "@/i18n/messages";
+
 export type LobbyCategory = "slots" | "live" | "jackpot" | "popular";
 
-const CATEGORIES: { key: LobbyCategory; label: string }[] = [
-  { key: "slots", label: "Slots" },
-  { key: "live", label: "Live Casino" },
-  { key: "jackpot", label: "Jackpot" },
-  { key: "popular", label: "Popular" },
+const CATEGORIES: { key: LobbyCategory; labelKey: MessageKey }[] = [
+  { key: "slots", labelKey: "cat.slots" },
+  { key: "live", labelKey: "cat.live" },
+  { key: "jackpot", labelKey: "cat.jackpot" },
+  { key: "popular", labelKey: "cat.popular" },
 ];
 
 type Props = {
@@ -22,6 +25,8 @@ export function CategorySearchBar({
   onCategoryChange,
   onSearchChange,
 }: Props) {
+  const t = useT();
+
   return (
     <div className="flex w-full flex-col gap-3 rounded-2xl border border-[#e7cf8f] bg-white/95 p-2.5 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -38,7 +43,7 @@ export function CategorySearchBar({
                   : "text-[#7a6a45] hover:bg-[#f7ead0] hover:text-[#8a6410]"
               }`}
             >
-              {c.label}
+              {t(c.labelKey)}
             </button>
           );
         })}
@@ -51,7 +56,7 @@ export function CategorySearchBar({
         <input
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search games..."
+          placeholder={t("cat.search")}
           className="w-full rounded-full border border-[#e7cf8f] bg-white py-2.5 pl-11 pr-4 text-[0.92rem] text-[#2b1d08] shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
         />
       </div>
@@ -61,7 +66,15 @@ export function CategorySearchBar({
 
 function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden
+    >
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" />
     </svg>

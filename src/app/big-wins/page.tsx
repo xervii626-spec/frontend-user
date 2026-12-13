@@ -11,6 +11,7 @@ import {
   useGetMyBigWinsQuery,
   type PlayerBigWinItem,
 } from "@/store/api/bigWinsApi";
+import { useT } from "@/hooks/useT";
 
 export default function BigWinsPage() {
   return (
@@ -21,6 +22,7 @@ export default function BigWinsPage() {
 }
 
 function BigWinsView() {
+  const t = useT();
   const { data: me } = useMeQuery();
   const { data: rateData } = useGetRateQuery();
   const [page, setPage] = useState(1);
@@ -44,8 +46,8 @@ function BigWinsView() {
       if (typeof msg === "string") return msg;
       if (Array.isArray(msg)) return msg.join(", ");
     }
-    return "Could not load your big wins.";
-  }, [error, isError]);
+    return t("bigWins.loadFail");
+  }, [error, isError, t]);
 
   return (
     <div className="relative min-h-screen w-full text-[#2b1d08]">
@@ -69,12 +71,14 @@ function BigWinsView() {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.12em] text-[#8a6410] sm:text-[1.75rem]">
-                MY BIG WINS
+                {t("bigWins.title")}
               </h1>
               <p className="mt-1 text-sm text-[#6f6046]">
-                Your big-win history · date, game, amount
-                {typeof data?.total === "number" ? ` · ${data.total} total` : ""}
-                {isFetching ? " · refreshing…" : ""}
+                {t("bigWins.sub")}
+                {typeof data?.total === "number"
+                  ? ` ${t("bigWins.total", { total: data.total })}`
+                  : ""}
+                {isFetching ? ` ${t("bigWins.refreshing")}` : ""}
               </p>
             </div>
             <button
@@ -85,7 +89,7 @@ function BigWinsView() {
               }}
               className="rounded-full border border-[#d9b64f] bg-white px-4 py-2 text-[0.75rem] font-semibold tracking-[0.08em] text-[#8a6410] hover:bg-[#fdf3d7]"
             >
-              REFRESH
+              {t("bigWins.refresh")}
             </button>
           </div>
 
@@ -99,12 +103,12 @@ function BigWinsView() {
                 onClick={() => refetch()}
                 className="mt-3 rounded-full border border-[#d9b64f] px-4 py-1.5 text-xs font-semibold text-[#8a6410]"
               >
-                Retry
+                {t("bigWins.retry")}
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="rounded-2xl border border-[#e7cf8f] bg-white/80 px-4 py-10 text-center text-sm text-[#6f6046]">
-              No big wins yet. Keep playing!
+              {t("bigWins.empty")}
             </div>
           ) : (
             <div className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/90 shadow-[0_8px_28px_rgba(138,100,16,0.08)]">
@@ -112,11 +116,13 @@ function BigWinsView() {
                 <table className="min-w-[720px] w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#f0e2bc] bg-[#fff8e8] text-[0.72rem] font-semibold tracking-[0.1em] text-[#8a6410]">
-                      <th className="px-4 py-3">DATE / TIME</th>
-                      <th className="px-4 py-3">GAME</th>
-                      <th className="px-4 py-3">WIN MMK</th>
-                      <th className="px-4 py-3">WIN USD</th>
-                      <th className="px-4 py-3 text-center">DETAIL</th>
+                      <th className="px-4 py-3">{t("bigWins.col.date")}</th>
+                      <th className="px-4 py-3">{t("bigWins.col.game")}</th>
+                      <th className="px-4 py-3">{t("bigWins.col.winMmk")}</th>
+                      <th className="px-4 py-3">{t("bigWins.col.winUsd")}</th>
+                      <th className="px-4 py-3 text-center">
+                        {t("bigWins.col.detail")}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
