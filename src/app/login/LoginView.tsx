@@ -4,8 +4,11 @@ import { GuestOnly } from "@/components/auth/GuestOnly";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { LoginHero } from "@/components/auth/LoginHero";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { useT } from "@/hooks/useT";
 
 export function LoginView() {
+  const t = useT();
+
   return (
     <GuestOnly>
       <div className="relative min-h-screen overflow-hidden text-[#2b1d08]">
@@ -39,8 +42,7 @@ export function LoginView() {
                 <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#d4af37]/70 to-[#d4af37]/40" />
               </div>
               <p className="text-center text-[0.68rem] tracking-wide text-[#9a8a68]">
-                Play Responsibly. 18+ Only. | Shwe Dunn Online Casino is for
-                entertainment purposes only.
+                {t("login.footer")}
               </p>
             </div>
           </footer>

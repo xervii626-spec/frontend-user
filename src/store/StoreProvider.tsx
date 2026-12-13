@@ -4,11 +4,14 @@ import { useRef } from "react";
 import { Provider } from "react-redux";
 import { makeStore, AppStore } from "./store";
 import { hydrateAuth } from "./features/auth/authSlice";
+import { hydrateLocale } from "./features/locale/localeSlice";
 import { loadAuthSession } from "@/lib/auth-storage";
+import { loadStoredLocale } from "@/lib/locale";
 
 function createHydratedStore(): AppStore {
   const store = makeStore();
   if (typeof window !== "undefined") {
+    store.dispatch(hydrateLocale(loadStoredLocale()));
     const saved = loadAuthSession();
     store.dispatch(
       hydrateAuth(

@@ -9,9 +9,14 @@ import { setCredentials } from "@/store/features/auth/authSlice";
 import { saveAuthSession } from "@/lib/auth-storage";
 import { saveDailyLoginPrompt } from "@/lib/daily-login-prompt";
 import { SdLogo } from "@/components/brand/SdLogo";
+import { useT } from "@/hooks/useT";
+import type { MessageKey } from "@/i18n/messages";
 
-function parseApiError(err: unknown): string {
-  if (!err || typeof err !== "object") return "Login failed. Please try again.";
+function parseApiError(
+  err: unknown,
+  t: (key: MessageKey) => string,
+): string {
+  if (!err || typeof err !== "object") return t("login.err.generic");
   const e = err as {
     status?: number | string;
     data?: { message?: string | string[] };
@@ -20,13 +25,12 @@ function parseApiError(err: unknown): string {
   const msg = e.data?.message;
   if (Array.isArray(msg)) return msg.join(", ");
   if (typeof msg === "string") return msg;
-  if (e.status === "FETCH_ERROR") {
-    return "Cannot reach API. Is the backend running on port 5000?";
-  }
-  return "Invalid username or password";
+  if (e.status === "FETCH_ERROR") return t("login.err.unreachable");
+  return t("login.err.invalid");
 }
 
 export function LoginForm() {
+  const t = useT();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
@@ -71,7 +75,7 @@ export function LoginForm() {
       };
 
       if (!res.refreshToken) {
-        setError("Login response missing refresh token. Update the API.");
+        setError(t("login.err.noRefresh"));
         return;
       }
       dispatch(
@@ -92,7 +96,7 @@ export function LoginForm() {
 
       router.replace("/games");
     } catch (err) {
-      setError(parseApiError(err));
+      setError(parseApiError(err, t));
     }
   }
 
@@ -101,10 +105,10 @@ export function LoginForm() {
       <div className="mb-5 text-center">
         <SdLogo size={96} className="mx-auto mb-3 justify-center" />
         <h2 className="font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#2b1d08] md:text-[1.6rem]">
-          WELCOME BACK
+          {t("login.welcome")}
         </h2>
         <p className="mt-1.5 text-[0.85rem] text-[#6f6046]">
-          Sign in to continue your winning journey.
+          {t("login.welcomeSub")}
         </p>
       </div>
 
@@ -120,7 +124,7 @@ export function LoginForm() {
       <form className="space-y-3.5" onSubmit={onSubmit}>
         <label className="block">
           <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
-            USERNAME
+            {t("login.username")}
           </span>
           <div className="relative">
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a67c1a]">
@@ -132,7 +136,7 @@ export function LoginForm() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username"
+              placeholder={t("login.usernamePh")}
               disabled={isLoading}
               className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-3 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
             />
@@ -141,7 +145,7 @@ export function LoginForm() {
 
         <label className="block">
           <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
-            PASSWORD
+            {t("login.password")}
           </span>
           <div className="relative">
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a67c1a]">
@@ -153,13 +157,15 @@ export function LoginForm() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder={t("login.passwordPh")}
               disabled={isLoading}
               className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-10 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
             />
             <button
               type="button"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={
+                showPassword ? t("login.hidePassword") : t("login.showPassword")
+              }
               onClick={() => setShowPassword((v) => !v)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a67c1a]"
             >
@@ -176,10 +182,10 @@ export function LoginForm() {
               onChange={(e) => setRemember(e.target.checked)}
               className="size-3.5 rounded-sm accent-[#c49a2a]"
             />
-            Remember me
+            {t("login.remember")}
           </label>
           <span className="text-[0.75rem] text-[#9a8a68]">
-            Contact support to reset password
+            {t("login.resetHint")}
           </span>
         </div>
 
@@ -188,7 +194,7 @@ export function LoginForm() {
           disabled={!canSubmit}
           className="sd-gold-btn mt-0.5 flex w-full items-center justify-center gap-2 rounded-full py-3 text-[0.82rem] font-extrabold tracking-[0.18em] text-[#2b1d08] disabled:cursor-not-allowed disabled:opacity-55"
         >
-          {isLoading ? "SIGNING IN…" : "SIGN IN"}
+          {isLoading ? t("login.signingIn") : t("login.signIn")}
           {!isLoading ? (
             <span aria-hidden className="text-base font-bold">
               →
@@ -199,18 +205,18 @@ export function LoginForm() {
 
       {registerUrl ? (
         <p className="mt-5 text-center text-[0.85rem] text-[#6f6046]">
-          New to Shwe Dunn?{" "}
+          {t("login.newUser")}{" "}
           <button
             type="button"
             onClick={onRegisterClick}
             className="inline-flex min-h-11 items-center font-semibold text-[#a67c1a] underline-offset-2 hover:underline"
           >
-            Register via Telegram →
+            {t("login.registerTg")}
           </button>
         </p>
       ) : (
         <p className="mt-5 text-center text-[0.8rem] text-[#9a8a68]">
-          Ask your agent for a register link.
+          {t("login.askAgent")}
         </p>
       )}
     </div>

@@ -9,13 +9,14 @@ import { useMeQuery } from "@/store/api/authApi";
 import { usePlayerRealtime } from "@/hooks/usePlayerRealtime";
 import { BrandedChecking } from "@/components/ui/Skeleton";
 import { AnnouncementToast } from "@/components/lobby/AnnouncementToast";
+import { BigWinToast } from "@/components/lobby/BigWinToast";
 
 /** Protect player routes — token + background /me (blocked check) */
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { accessToken, hydrated, player } = useAppSelector((s) => s.auth);
-  usePlayerRealtime();
+  const { bigWinToast, dismissBigWin } = usePlayerRealtime();
 
   const { isError, isLoading, data, isUninitialized } = useMeQuery(undefined, {
     skip: !hydrated || !accessToken,
@@ -74,6 +75,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     <>
       {children}
       <AnnouncementToast />
+      <BigWinToast toast={bigWinToast} onDismiss={dismissBigWin} />
     </>
   );
 }

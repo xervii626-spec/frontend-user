@@ -1,12 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import authReducer from "./features/auth/authSlice";
+import localeReducer from "./features/locale/localeSlice";
 import { baseApi } from "./api/baseApi";
 
 export const makeStore = () => {
   const store = configureStore({
     reducer: {
       auth: authReducer,
+      locale: localeReducer,
       [baseApi.reducerPath]: baseApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LanguageSwitcher } from "@/components/locale/LanguageSwitcher";
 import { useLobbyLogout } from "@/hooks/useLobbyLogout";
 import { formatMmk } from "@/lib/money-format";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/store/api/authApi";
 import { useGetRateQuery } from "@/store/api/paymentsApi";
 import { useAppSelector } from "@/store/hooks";
+import { useT } from "@/hooks/useT";
 
 export default function ProfilePage() {
   return (
@@ -23,6 +25,7 @@ export default function ProfilePage() {
 }
 
 function ProfileView() {
+  const t = useT();
   const onLogout = useLobbyLogout();
   const stored = useAppSelector((s) => s.auth.player);
   const { data: me, isLoading } = useMeQuery();
@@ -58,15 +61,15 @@ function ProfileView() {
     setPwError(null);
     setPwSuccess(null);
     if (newPassword.length < 6) {
-      setPwError("Password must be at least 6 characters.");
+      setPwError(t("profile.pwMin"));
       return;
     }
     try {
       await changePassword({ newPassword }).unwrap();
       cancelEdit();
-      setPwSuccess("Password changed successfully.");
+      setPwSuccess(t("profile.pwOk"));
     } catch (err) {
-      setPwError(extractError(err));
+      setPwError(extractError(err, t("profile.pwFail")));
     }
   }
 
@@ -109,45 +112,48 @@ function ProfileView() {
 
           <div className="overflow-hidden rounded-[20px] border border-[#e7cf8f] bg-white/95 shadow-[0_14px_40px_rgba(138,100,16,0.16)]">
             <div className="flex items-center justify-between gap-3 border-b border-[#f0e2bc] px-5 py-3 sm:px-6">
-              <p className="text-sm font-bold text-[#2b1d08]">Account</p>
-              {!editingPassword ? (
-                <button
-                  type="button"
-                  onClick={startEdit}
-                  className="rounded-full border border-[#d9b64f] bg-white px-3.5 py-1 text-[0.75rem] font-bold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7]"
-                >
-                  Edit
-                </button>
-              ) : null}
+              <p className="text-sm font-bold text-[#2b1d08]">{t("profile.account")}</p>
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher tone="light" />
+                {!editingPassword ? (
+                  <button
+                    type="button"
+                    onClick={startEdit}
+                    className="rounded-full border border-[#d9b64f] bg-white px-3.5 py-1 text-[0.75rem] font-bold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7]"
+                  >
+                    {t("profile.edit")}
+                  </button>
+                ) : null}
+              </div>
             </div>
 
             <dl className="divide-y divide-[#f5ead2]">
               <Row
-                label="Username"
+                label={t("profile.username")}
                 value={player?.username ?? "—"}
                 loading={isLoading}
               />
               <Row
-                label="Balance"
+                label={t("profile.balance")}
                 value={`${formatMmk(real, mmkPerUsd)} MMK`}
                 loading={isLoading}
                 gold
               />
               <Row
-                label="Bonus"
+                label={t("profile.bonus")}
                 value={`${formatMmk(bonus, mmkPerUsd)} MMK`}
                 loading={isLoading}
                 gold
               />
               <Row
-                label="Total"
+                label={t("profile.total")}
                 value={`${formatMmk(total, mmkPerUsd)} MMK`}
                 loading={isLoading}
                 gold
               />
               <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
                 <dt className="shrink-0 text-sm font-semibold tracking-[0.04em] text-[#4a3f2a]">
-                  Password
+                  {t("profile.password")}
                 </dt>
                 <dd className="min-w-0 flex-1 text-right">
                   {editingPassword ? (
@@ -155,7 +161,7 @@ function ProfileView() {
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="New password"
+                      placeholder={t("profile.newPasswordPh")}
                       autoComplete="new-password"
                       disabled={savingPassword}
                       className="ml-auto block w-full max-w-[14rem] rounded-lg border border-[#e7cf8f] bg-white px-3 py-2 text-left text-sm text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a] disabled:opacity-60"
@@ -181,7 +187,7 @@ function ProfileView() {
                     disabled={savingPassword}
                     className="flex-1 rounded-xl border border-[#d9b64f] bg-white px-3 py-2.5 text-sm font-semibold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7] disabled:opacity-60"
                   >
-                    Cancel
+                    {t("profile.cancel")}
                   </button>
                   <button
                     type="button"
@@ -189,7 +195,7 @@ function ProfileView() {
                     disabled={savingPassword}
                     className="flex-[1.2] rounded-xl bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-3 py-2.5 text-sm font-extrabold text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)] transition hover:brightness-105 disabled:opacity-60 disabled:shadow-none"
                   >
-                    {savingPassword ? "Saving…" : "Save"}
+                    {savingPassword ? t("profile.saving") : t("profile.save")}
                   </button>
                 </div>
               </div>
@@ -207,14 +213,14 @@ function ProfileView() {
               href="/wallet"
               className="flex-1 rounded-xl border border-[#d9b64f] bg-white px-4 py-3.5 text-center text-sm font-bold tracking-[0.06em] text-[#2b1d08] shadow-[0_4px_14px_rgba(138,100,16,0.12)] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7] sm:text-base"
             >
-              Open Wallet
+              {t("profile.openWallet")}
             </Link>
             <button
               type="button"
               onClick={() => void onLogout()}
               className="flex-1 rounded-xl border border-[#e5a3a3] bg-[#fdf0ef] px-4 py-3.5 text-sm font-semibold tracking-[0.06em] text-[#b42318] transition hover:bg-[#fbe3e1] sm:text-base"
             >
-              Sign out
+              {t("profile.signOut")}
             </button>
           </div>
         </div>
@@ -251,7 +257,7 @@ function Row({
   );
 }
 
-function extractError(err: unknown): string {
+function extractError(err: unknown, fallback: string): string {
   if (err && typeof err === "object" && "data" in err) {
     const data = (err as { data?: { message?: unknown } }).data;
     if (Array.isArray(data?.message)) return data.message.join(", ");
@@ -259,5 +265,5 @@ function extractError(err: unknown): string {
       return data.message;
     }
   }
-  return "Could not update password.";
+  return fallback;
 }

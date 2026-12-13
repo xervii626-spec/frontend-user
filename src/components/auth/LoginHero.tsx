@@ -1,21 +1,47 @@
-const TRUST = [
-  { title: "100% SECURE", desc: "Your security is our priority", icon: "shield" },
-  { title: "FAST PAYOUTS", desc: "Quick & reliable withdrawals", icon: "trophy" },
-  { title: "TRUSTED & LICENSED", desc: "Fair play, every time", icon: "medal" },
-  { title: "24/7 SUPPORT", desc: "We're here to help", icon: "headset" },
-] as const;
+"use client";
+
+import { useT } from "@/hooks/useT";
+import type { MessageKey } from "@/i18n/messages";
+
+const TRUST: {
+  titleKey: MessageKey;
+  descKey: MessageKey;
+  icon: "shield" | "trophy" | "medal" | "headset";
+}[] = [
+  {
+    titleKey: "login.trust.secure",
+    descKey: "login.trust.secureDesc",
+    icon: "shield",
+  },
+  {
+    titleKey: "login.trust.payouts",
+    descKey: "login.trust.payoutsDesc",
+    icon: "trophy",
+  },
+  {
+    titleKey: "login.trust.licensed",
+    descKey: "login.trust.licensedDesc",
+    icon: "medal",
+  },
+  {
+    titleKey: "login.trust.support",
+    descKey: "login.trust.supportDesc",
+    icon: "headset",
+  },
+];
 
 export function LoginHero() {
+  const t = useT();
+
   return (
     <div className="sd-animate-in flex w-full max-w-[640px] flex-col items-start">
       <h1 className="font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#2b1d08] md:text-[3.35rem] lg:text-[3.6rem]">
         SHWE DUNN
       </h1>
       <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[0.95rem] font-medium tracking-[0.42em] text-[#a67c1a] md:text-[1.05rem]">
-        ONLINE CASINO
+        {t("login.brandSub")}
       </p>
 
-      {/* Separator between ONLINE CASINO and Play at Shwe Dunn */}
       <div className="my-5 flex w-full max-w-[420px] items-center gap-3 text-[#c49a2a]">
         <span className="h-px flex-1 bg-gradient-to-r from-[#d4af37]/15 via-[#d4af37]/90 to-[#d4af37]/55" />
         <span
@@ -26,36 +52,35 @@ export function LoginHero() {
       </div>
 
       <p className="font-[family-name:var(--font-cinzel)] text-[1.85rem] font-semibold leading-tight md:text-[2.25rem]">
-        <span className="text-[#2b1d08]">Play at </span>
+        <span className="text-[#2b1d08]">{t("login.playAt")} </span>
         <span className="bg-[linear-gradient(180deg,#d9a92c_0%,#b8860b_55%,#8a6410_100%)] bg-clip-text text-transparent">
           Shwe Dunn
         </span>
       </p>
 
       <p className="mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#6f6046]">
-        Trusted casino experience. Big wins.
+        {t("login.tagline")}
         <br className="hidden sm:block" />
-        Real rewards.
+        {t("login.tagline2")}
       </p>
 
-      {/* Trust row — tall icon + 2-line text beside */}
-      <div className="mt-10 flex w-full max-w-[760px] flex-wrap items-stretch gap-y-7 sm:flex-nowrap sm:gap-0">
+      <div className="mt-10 grid w-full max-w-[760px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
         {TRUST.map((item, i) => (
           <div
-            key={item.title}
-            className={`flex min-w-[46%] flex-1 items-center gap-3 sm:min-w-0 sm:gap-3.5 sm:px-3.5 ${
-              i > 0 ? "sm:border-l sm:border-[#d9b64f]/50" : "sm:pl-0"
+            key={item.titleKey}
+            className={`flex items-start gap-3 lg:px-2 ${
+              i > 0 ? "lg:border-l lg:border-[#d9b64f]/50" : ""
             }`}
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#a67c1a] sm:h-14 sm:w-14">
               <TrustIcon name={item.icon} />
             </div>
-            <div className="flex min-w-0 flex-col justify-center gap-1.5">
-              <p className="text-[0.78rem] font-bold leading-none tracking-[0.02em] text-[#2b1d08]">
-                {item.title}
+            <div className="min-w-0 flex-1 pt-0.5">
+              <p className="text-[0.78rem] font-bold leading-[1.55] tracking-[0.02em] text-[#2b1d08]">
+                {t(item.titleKey)}
               </p>
-              <p className="text-[0.72rem] leading-snug text-[#6f6046]">
-                {item.desc}
+              <p className="mt-1.5 text-[0.72rem] leading-[1.6] text-[#6f6046]">
+                {t(item.descKey)}
               </p>
             </div>
           </div>
