@@ -32,7 +32,7 @@ function statusMeta(
     return { text: success, className: "bg-[#1f9d55] text-white" };
   }
   if (s === "pending") {
-    return { text: pending, className: "bg-[#e9c766] text-[#2b1d08]" };
+    return { text: pending, className: "bg-[#e9c766] text-[#f5efe0]" };
   }
   if (s === "rejected" || s === "cancelled") {
     return {
@@ -40,7 +40,7 @@ function statusMeta(
       className: "bg-[#b42318] text-white",
     };
   }
-  return { text: status, className: "bg-[#e8e2d2] text-[#6f6046]" };
+  return { text: status, className: "bg-[#2a2418] text-[#9a8a68]" };
 }
 
 function typeMeta(type: string, deposit: string, withdraw: string): string {
@@ -81,7 +81,7 @@ export function WalletOverview({
   return (
     <div className="w-full">
       <div className="flex flex-col items-center text-center">
-        <h1 className="font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
+        <h1 className="font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#e8c547]">
           {t("wallet.title")}
         </h1>
         <span
@@ -97,21 +97,21 @@ export function WalletOverview({
           </p>
         </SummaryCard>
         <SummaryCard title={t("wallet.pendingDep")}>
-          <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
+          <p className="text-[1.55rem] font-bold leading-tight text-[#f5efe0] sm:text-[1.75rem]">
             {pendingDeposits}
           </p>
         </SummaryCard>
         <SummaryCard title={t("wallet.pendingWd")}>
-          <p className="text-[1.55rem] font-bold leading-tight text-[#2b1d08] sm:text-[1.75rem]">
+          <p className="text-[1.55rem] font-bold leading-tight text-[#f5efe0] sm:text-[1.75rem]">
             {pendingWithdrawals}
           </p>
         </SummaryCard>
       </div>
 
       <div className="mt-5">
-        <section className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0e2bc] px-4 py-3">
-            <h2 className="text-[1.05rem] font-semibold text-[#2b1d08]">
+        <section className="overflow-hidden rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/20 px-4 py-3">
+            <h2 className="text-[1.05rem] font-semibold text-[#f5efe0]">
               {t("wallet.recent")}
               {refreshing ? (
                 <span className="ml-2 text-[0.72rem] font-medium text-[#a67c1a]">
@@ -147,11 +147,11 @@ export function WalletOverview({
                 return (
                   <div
                     key={row.id}
-                    className="rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 shadow-[0_2px_8px_rgba(138,100,16,0.06)]"
+                    className="rounded-xl border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[0.85rem] font-bold text-[#2b1d08]">
+                        <p className="text-[0.85rem] font-bold text-[#f5efe0]">
                           {typeMeta(
                             row.type,
                             t("wallet.deposit"),
@@ -222,7 +222,7 @@ export function WalletOverview({
                     return (
                       <tr
                         key={row.id}
-                        className="border-t border-[#f5ead2] text-[#2b1d08] transition hover:bg-[#fffaf0]"
+                        className="border-t border-[#d4af37]/15 text-[#f5efe0] transition hover:bg-[#1a160c]"
                       >
                         <td className="whitespace-nowrap px-3 py-3">
                           {formatDate(row.createdAt)}
@@ -259,7 +259,7 @@ export function WalletOverview({
 
           <div
             ref={sentinelRef}
-            className="border-t border-[#f0e2bc] px-4 py-3 text-center text-[0.75rem] text-[#9a8a68]"
+            className="border-t border-[#d4af37]/20 px-4 py-3 text-center text-[0.75rem] text-[#9a8a68]"
           >
             {loadingMore ? "Loading more…" : hasMore ? "Scroll for more" : null}
           </div>
@@ -277,7 +277,7 @@ function SummaryCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+    <div className="rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
       <p className="text-[0.78rem] font-bold tracking-[0.08em] text-[#a67c1a]">
         {title}
       </p>

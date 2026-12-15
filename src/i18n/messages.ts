@@ -103,11 +103,14 @@ const en = {
   "quests.claimed": "Claimed {amount} MMK play bonus (bet only)",
 
   "announce.title": "ANNOUNCEMENTS",
+  "announce.notifsTitle": "NOTIFICATIONS",
+  "announce.listTitle": "ANNOUNCEMENTS",
   "announce.loading": "Loading announcements…",
   "announce.caughtUp": "You are all caught up",
   "announce.new": "{count} new",
   "announce.andNotifs": "· announcements & notifications",
   "announce.empty": "NO ANNOUNCEMENTS YET",
+  "announce.emptyNotifs": "NO NOTIFICATIONS YET",
   "announce.loadFail": "COULDN'T LOAD",
   "announce.readAll": "Mark all read",
 
@@ -328,11 +331,14 @@ const mm: Record<MessageKey, string> = {
   "quests.claimed": "{amount} ကျပ် ကစားဘောနပ်စ် ရယူပြီး",
 
   "announce.title": "အသိပေးချက်များ",
+  "announce.notifsTitle": "အသိပေးချက်များ",
+  "announce.listTitle": "ကြေညာချက်များ",
   "announce.loading": "ကြေညာချက်များ တင်နေသည်…",
   "announce.caughtUp": "အားလုံး ဖတ်ပြီးပါပြီ",
   "announce.new": "အသစ် {count} ခု",
   "announce.andNotifs": "· ကြေညာချက်နှင့် အသိပေးချက်များ",
   "announce.empty": "ကြေညာချက် မရှိသေးပါ",
+  "announce.emptyNotifs": "အသိပေးချက် မရှိသေးပါ",
   "announce.loadFail": "တင်၍မရပါ",
   "announce.readAll": "အားလုံး ဖတ်ပြီးဟု မှတ်မည်",
 

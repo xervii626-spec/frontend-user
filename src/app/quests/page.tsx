@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import { QuestCardSkeleton } from "@/components/ui/Skeleton";
 import { useMeQuery } from "@/store/api/authApi";
 import { useGetRateQuery } from "@/store/api/paymentsApi";
@@ -55,21 +56,12 @@ function QuestsView() {
   }
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as home) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
       <LobbyHeader
+        tone="dark"
         active="quests"
         balanceUsd={me?.balance?.realBalance ?? "0"}
+        bonusUsd={me?.balance?.bonusMoney ?? "0"}
         mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
       />
 
@@ -82,7 +74,7 @@ function QuestsView() {
             height={64}
             className="h-16 w-16 object-contain"
           />
-          <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
+          <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#e8c547]">
             {t("quests.title")}
           </h1>
           <span
@@ -121,8 +113,7 @@ function QuestsView() {
           <p className="mt-3 text-center text-sm font-semibold text-[#1f9d55]">{flash}</p>
         ) : null}
       </main>
-      </div>
-    </div>
+    </LobbyShell>
   );
 }
 
@@ -151,9 +142,9 @@ function QuestRow({
       : 0;
 
   return (
-    <div className="w-full rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5">
-      <p className="text-[1.05rem] font-extrabold text-[#2b1d08]">{item.title}</p>
-      <p className="mt-1 text-[0.82rem] text-[#6f6046]">
+    <div className="w-full rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:px-5">
+      <p className="text-[1.05rem] font-extrabold text-[#f5efe0]">{item.title}</p>
+      <p className="mt-1 text-[0.82rem] text-[#9a8a68]">
         {item.description || item.goalLabel}
         {item.status === "claimed" ? " · done today" : ""}
       </p>
@@ -163,7 +154,7 @@ function QuestRow({
           <p className="text-[0.65rem] font-bold tracking-[0.16em] text-[#a67c1a]">
             TARGET
           </p>
-          <p className="mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#2b1d08]">
+          <p className="mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#f5efe0]">
             {progress}
           </p>
         </div>
@@ -171,14 +162,14 @@ function QuestRow({
           <p className="text-[0.65rem] font-bold tracking-[0.16em] text-[#a67c1a]">
             REWARD
           </p>
-          <p className="mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#2b1d08]">
+          <p className="mt-0.5 text-[0.9rem] font-bold tabular-nums text-[#f5efe0]">
             {reward} MMK
           </p>
         </div>
 
         <div className="min-w-[160px] flex-1">
           <div className="flex items-center gap-2">
-            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#f2e6c8]">
+            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#2a2418]">
               <div
                 className="h-full rounded-full bg-[linear-gradient(90deg,#c49a2a_0%,#f0d78c_100%)] shadow-[0_1px_4px_rgba(196,154,42,0.5)] transition-[width] duration-500"
                 style={{ width: `${pct}%` }}

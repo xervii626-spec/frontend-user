@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
-import { RowsSkeleton, SkeletonBar } from "@/components/ui/Skeleton";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
+import { SkeletonBar } from "@/components/ui/Skeleton";
 import { formatPaymentDateTime } from "@/lib/payment-format";
 import { useMeQuery } from "@/store/api/authApi";
 import { useGetRateQuery } from "@/store/api/paymentsApi";
@@ -81,21 +82,12 @@ function AnnouncementsView() {
   }
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as home) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
         <LobbyHeader
+          tone="dark"
           active="announcements"
           balanceUsd={me?.balance?.realBalance ?? "0"}
+          bonusUsd={me?.balance?.bonusMoney ?? "0"}
           mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
         />
 
@@ -108,7 +100,7 @@ function AnnouncementsView() {
               height={64}
               className="h-16 w-16 object-contain"
             />
-            <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
+            <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.7rem] font-semibold tracking-[0.14em] text-[#e8c547]">
               {t("announce.title")}
             </h1>
             <span
@@ -118,7 +110,7 @@ function AnnouncementsView() {
           </div>
 
           <div className="mb-4 flex items-center justify-between gap-3">
-            <p className="text-[0.85rem] font-semibold text-[#6f6046]">
+            <p className="text-[0.85rem] font-semibold text-[#9a8a68]">
               {loading ? (
                 t("announce.loading")
               ) : unreadTotal > 0 ? (
@@ -166,24 +158,24 @@ function AnnouncementsView() {
             />
           ) : (
             <>
-              <SectionTitle>{t("announce.title")}</SectionTitle>
-              {notifications.length === 0 ? (
-                <EmptyText>{t("announce.empty")}</EmptyText>
-              ) : (
-                <div className="flex flex-col gap-2.5">
-                  {notifications.map((item) => (
-                    <NotificationCard
-                      key={item.id}
-                      item={item}
-                      onPress={() => onNotificationPress(item)}
-                    />
-                  ))}
-                </div>
-              )}
+              {notifications.length > 0 ? (
+                <>
+                  <SectionTitle>{t("announce.notifsTitle")}</SectionTitle>
+                  <div className="flex flex-col gap-2.5">
+                    {notifications.map((item) => (
+                      <NotificationCard
+                        key={item.id}
+                        item={item}
+                        onPress={() => onNotificationPress(item)}
+                      />
+                    ))}
+                  </div>
+                </>
+              ) : null}
 
-              <SectionTitle>ANNOUNCEMENTS</SectionTitle>
+              <SectionTitle>{t("announce.listTitle")}</SectionTitle>
               {announcements.length === 0 ? (
-                <EmptyText>No announcements yet.</EmptyText>
+                <EmptyText>{t("announce.empty")}</EmptyText>
               ) : (
                 <div className="flex flex-col gap-2.5">
                   {announcements.map((item) => (
@@ -198,8 +190,7 @@ function AnnouncementsView() {
             </>
           )}
         </main>
-      </div>
-    </div>
+    </LobbyShell>
   );
 }
 
@@ -213,7 +204,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 function EmptyText({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#e7cf8f] bg-white/70 px-4 py-6 text-center text-sm text-[#9a8a68]">
+    <div className="rounded-2xl border border-dashed border-[#d4af37]/28 bg-[#1a1a1a]/70 px-4 py-6 text-center text-sm text-[#9a8a68]">
       {children}
     </div>
   );
@@ -222,7 +213,7 @@ function EmptyText({ children }: { children: React.ReactNode }) {
 /** Announcement-card shaped loading placeholder */
 function AnnouncementCardSkeleton() {
   return (
-    <div className="flex gap-3 rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-3.5 shadow-[0_8px_26px_rgba(138,100,16,0.08)]">
+    <div className="flex gap-3 rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-3.5 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
       <SkeletonBar className="h-10 w-10 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1 space-y-2 pt-0.5">
         <SkeletonBar className="h-4 w-2/5" />
@@ -248,8 +239,8 @@ function EmptyState({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-[22px] border border-[#e7cf8f] bg-white/95 px-6 py-12 text-center shadow-[0_14px_40px_rgba(138,100,16,0.14)]">
-      <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border-2 border-[#d9b64f] bg-[#fffaf0] shadow-[0_8px_22px_rgba(196,154,42,0.25)]">
+    <div className="flex flex-col items-center rounded-[22px] border border-[#d4af37]/28 bg-[#141414]/95 px-6 py-12 text-center shadow-[0_14px_40px_rgba(0,0,0,0.45)]">
+      <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border-2 border-[#d4af37]/45 bg-[#1a160c] shadow-[0_8px_22px_rgba(196,154,42,0.25)]">
         <svg
           width="34"
           height="34"
@@ -266,10 +257,10 @@ function EmptyState({
         </svg>
       </span>
 
-      <p className="mt-5 font-[family-name:var(--font-cinzel)] text-[1.15rem] font-semibold tracking-[0.1em] text-[#2b1d08]">
+      <p className="mt-5 font-[family-name:var(--font-cinzel)] text-[1.15rem] font-semibold tracking-[0.1em] text-[#f5efe0]">
         {error ? failTitle : emptyTitle}
       </p>
-      <p className="mt-2 max-w-sm text-[0.85rem] leading-relaxed text-[#6f6046]">
+      <p className="mt-2 max-w-sm text-[0.85rem] leading-relaxed text-[#9a8a68]">
         {error ? failTitle : emptyTitle}
       </p>
 
@@ -312,22 +303,22 @@ function NotificationCard({
     <button
       type="button"
       onClick={onPress}
-      className={`flex w-full gap-3 rounded-2xl border px-4 py-3.5 text-left shadow-[0_8px_26px_rgba(138,100,16,0.08)] transition hover:border-[#c49a2a] ${
+      className={`flex w-full gap-3 rounded-2xl border px-4 py-3.5 text-left shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:border-[#c49a2a] ${
         unread
-          ? "border-[#d9b64f] bg-[#fffaf0]"
-          : "border-[#e7cf8f] bg-white/95"
+          ? "border-[#d4af37]/45 bg-[#1a160c]"
+          : "border-[#d4af37]/28 bg-[#141414]/95"
       }`}
     >
       {unread ? <UnreadDot /> : <span className="w-2.5 shrink-0" aria-hidden />}
       <span className="min-w-0 flex-1">
         <span
-          className={`block truncate text-[0.95rem] text-[#2b1d08] ${
+          className={`block truncate text-[0.95rem] text-[#f5efe0] ${
             unread ? "font-extrabold" : "font-semibold"
           }`}
         >
           {item.title}
         </span>
-        <span className="mt-0.5 block text-[0.85rem] leading-relaxed text-[#6f6046]">
+        <span className="mt-0.5 block text-[0.85rem] leading-relaxed text-[#9a8a68]">
           {item.body}
         </span>
         <span className="mt-1.5 block text-[0.72rem] text-[#9a8a68]">
@@ -351,23 +342,23 @@ function AnnouncementCard({
     <button
       type="button"
       onClick={onPress}
-      className={`flex w-full gap-3 rounded-2xl border px-4 py-3.5 text-left shadow-[0_8px_26px_rgba(138,100,16,0.08)] transition hover:border-[#c49a2a] ${
+      className={`flex w-full gap-3 rounded-2xl border px-4 py-3.5 text-left shadow-[0_8px_26px_rgba(0,0,0,0.35)] transition hover:border-[#c49a2a] ${
         unread
-          ? "border-[#d9b64f] bg-[#fffaf0]"
-          : "border-[#e7cf8f] bg-white/95"
+          ? "border-[#d4af37]/45 bg-[#1a160c]"
+          : "border-[#d4af37]/28 bg-[#141414]/95"
       }`}
     >
       {unread ? <UnreadDot /> : <span className="w-2.5 shrink-0" aria-hidden />}
       <span className="min-w-0 flex-1">
         <span
-          className={`block text-[0.95rem] text-[#2b1d08] ${
+          className={`block text-[0.95rem] text-[#f5efe0] ${
             unread ? "font-extrabold" : "font-semibold"
           }`}
         >
           {item.name}
         </span>
         {item.description ? (
-          <span className="mt-0.5 block whitespace-pre-wrap text-[0.85rem] leading-relaxed text-[#6f6046]">
+          <span className="mt-0.5 block whitespace-pre-wrap text-[0.85rem] leading-relaxed text-[#9a8a68]">
             {item.description}
           </span>
         ) : null}

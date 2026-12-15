@@ -57,13 +57,13 @@ body {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(196, 154, 42, 0.35),
-      0 18px 50px rgba(138, 100, 16, 0.18);
+      0 0 0 1px rgba(212, 175, 55, 0.22),
+      0 18px 50px rgba(0, 0, 0, 0.45);
   }
   50% {
     box-shadow:
-      0 0 0 1px rgba(217, 182, 79, 0.55),
-      0 22px 60px rgba(138, 100, 16, 0.24),
+      0 0 0 1px rgba(232, 197, 71, 0.4),
+      0 22px 60px rgba(0, 0, 0, 0.5),
       0 0 40px rgba(212, 175, 55, 0.12);
   }
 }
@@ -87,6 +87,9 @@ body {
 
 .sd-login-card {
   animation: sd-soft-glow 5s ease-in-out infinite;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.18),
+    0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
 .sd-gold-btn {
@@ -131,6 +134,30 @@ body {
 }
 
 .sd-nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--sd-gold), transparent);
+}
+
+.sd-nav-link-dark {
+  position: relative;
+  letter-spacing: 0.1em;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(245, 239, 224, 0.72);
+  transition: color 0.2s ease;
+}
+
+.sd-nav-link-dark:hover,
+.sd-nav-link-dark[data-active="true"] {
+  color: #e8c547;
+}
+
+.sd-nav-link-dark[data-active="true"]::after {
   content: "";
   position: absolute;
   left: 0;

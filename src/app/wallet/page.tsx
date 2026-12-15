@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import { WalletOverview } from "@/components/wallet/WalletOverview";
 import { useAccumulatedPages } from "@/hooks/useAccumulatedPages";
 import { useMeQuery } from "@/store/api/authApi";
@@ -49,21 +50,12 @@ function WalletView() {
   }, [pendingProbe?.items]);
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as home) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
       <LobbyHeader
+        tone="dark"
         active="wallet"
         balanceUsd={me?.balance?.realBalance ?? "0"}
+        bonusUsd={me?.balance?.bonusMoney ?? "0"}
         mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
       />
 
@@ -82,7 +74,6 @@ function WalletView() {
           pendingWithdrawals={pendingCounts.withdrawals}
         />
       </main>
-      </div>
-    </div>
+    </LobbyShell>
   );
 }

@@ -26,7 +26,7 @@ export function GameCard({ game, index, onPlay }: Props) {
     <button
       type="button"
       onClick={() => onPlay?.(game)}
-      className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white text-left shadow-[0_8px_22px_rgba(138,100,16,0.12)] transition hover:border-[#c49a2a] hover:shadow-[0_14px_34px_rgba(138,100,16,0.24)]"
+      className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#d4af37]/28 bg-[#141414] text-left shadow-[0_8px_22px_rgba(0,0,0,0.4)] transition hover:border-[#d4af37]/70 hover:shadow-[0_14px_34px_rgba(212,175,55,0.18)]"
     >
       {game.imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element

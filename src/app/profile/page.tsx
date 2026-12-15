@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import { LanguageSwitcher } from "@/components/locale/LanguageSwitcher";
 import { useLobbyLogout } from "@/hooks/useLobbyLogout";
 import { formatMmk } from "@/lib/money-format";
@@ -74,21 +75,12 @@ function ProfileView() {
   }
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as home) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10 flex flex-1 flex-col">
+    <LobbyShell>
       <LobbyHeader
+        tone="dark"
         active="profile"
         balanceUsd={real}
+        bonusUsd={bonus}
         mmkPerUsd={mmkPerUsd}
       />
 
@@ -102,7 +94,7 @@ function ProfileView() {
               height={84}
               className="h-[84px] w-[84px] object-contain"
             />
-            <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.45rem] font-semibold tracking-[0.16em] text-[#2b1d08]">
+            <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[1.45rem] font-semibold tracking-[0.16em] text-[#e8c547]">
               SHWE DUNN
             </p>
             <p className="mt-1 truncate text-[0.95rem] font-semibold text-[#a67c1a]">
@@ -110,16 +102,16 @@ function ProfileView() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[20px] border border-[#e7cf8f] bg-white/95 shadow-[0_14px_40px_rgba(138,100,16,0.16)]">
-            <div className="flex items-center justify-between gap-3 border-b border-[#f0e2bc] px-5 py-3 sm:px-6">
-              <p className="text-sm font-bold text-[#2b1d08]">{t("profile.account")}</p>
+          <div className="overflow-hidden rounded-[20px] border border-[#d4af37]/28 bg-[#141414]/95 shadow-[0_14px_40px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[#d4af37]/20 px-5 py-3 sm:px-6">
+              <p className="text-sm font-bold text-[#f5efe0]">{t("profile.account")}</p>
               <div className="flex items-center gap-2">
-                <LanguageSwitcher tone="light" />
+                <LanguageSwitcher tone="dark" />
                 {!editingPassword ? (
                   <button
                     type="button"
                     onClick={startEdit}
-                    className="rounded-full border border-[#d9b64f] bg-white px-3.5 py-1 text-[0.75rem] font-bold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7]"
+                    className="rounded-full border border-[#d4af37]/45 bg-[#141414] px-3.5 py-1 text-[0.75rem] font-bold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#d4af37]/15"
                   >
                     {t("profile.edit")}
                   </button>
@@ -127,7 +119,7 @@ function ProfileView() {
               </div>
             </div>
 
-            <dl className="divide-y divide-[#f5ead2]">
+            <dl className="divide-y divide-[#d4af37]/15">
               <Row
                 label={t("profile.username")}
                 value={player?.username ?? "—"}
@@ -152,7 +144,7 @@ function ProfileView() {
                 gold
               />
               <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
-                <dt className="shrink-0 text-sm font-semibold tracking-[0.04em] text-[#4a3f2a]">
+                <dt className="shrink-0 text-sm font-semibold tracking-[0.04em] text-[#c4b48a]">
                   {t("profile.password")}
                 </dt>
                 <dd className="min-w-0 flex-1 text-right">
@@ -164,10 +156,10 @@ function ProfileView() {
                       placeholder={t("profile.newPasswordPh")}
                       autoComplete="new-password"
                       disabled={savingPassword}
-                      className="ml-auto block w-full max-w-[14rem] rounded-lg border border-[#e7cf8f] bg-white px-3 py-2 text-left text-sm text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a] disabled:opacity-60"
+                      className="ml-auto block w-full max-w-[14rem] rounded-lg border border-[#d4af37]/28 bg-[#141414] px-3 py-2 text-left text-sm text-[#f5efe0] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a] disabled:opacity-60"
                     />
                   ) : (
-                    <span className="text-sm font-semibold tracking-[0.2em] text-[#2b1d08] sm:text-base">
+                    <span className="text-sm font-semibold tracking-[0.2em] text-[#f5efe0] sm:text-base">
                       ••••••••
                     </span>
                   )}
@@ -176,7 +168,7 @@ function ProfileView() {
             </dl>
 
             {editingPassword ? (
-              <div className="border-t border-[#f0e2bc] px-5 py-4 sm:px-6">
+              <div className="border-t border-[#d4af37]/20 px-5 py-4 sm:px-6">
                 {pwError ? (
                   <p className="mb-3 text-sm text-[#b42318]">{pwError}</p>
                 ) : null}
@@ -185,7 +177,7 @@ function ProfileView() {
                     type="button"
                     onClick={cancelEdit}
                     disabled={savingPassword}
-                    className="flex-1 rounded-xl border border-[#d9b64f] bg-white px-3 py-2.5 text-sm font-semibold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7] disabled:opacity-60"
+                    className="flex-1 rounded-xl border border-[#d4af37]/45 bg-[#141414] px-3 py-2.5 text-sm font-semibold text-[#8a6410] transition hover:border-[#c49a2a] hover:bg-[#d4af37]/15 disabled:opacity-60"
                   >
                     {t("profile.cancel")}
                   </button>
@@ -202,7 +194,7 @@ function ProfileView() {
             ) : null}
 
             {pwSuccess ? (
-              <p className="border-t border-[#f0e2bc] px-5 py-3 text-sm font-semibold text-[#1f9d55] sm:px-6">
+              <p className="border-t border-[#d4af37]/20 px-5 py-3 text-sm font-semibold text-[#1f9d55] sm:px-6">
                 {pwSuccess}
               </p>
             ) : null}
@@ -211,7 +203,7 @@ function ProfileView() {
           <div className="mt-5 flex gap-3">
             <Link
               href="/wallet"
-              className="flex-1 rounded-xl border border-[#d9b64f] bg-white px-4 py-3.5 text-center text-sm font-bold tracking-[0.06em] text-[#2b1d08] shadow-[0_4px_14px_rgba(138,100,16,0.12)] transition hover:border-[#c49a2a] hover:bg-[#fdf3d7] sm:text-base"
+              className="flex-1 rounded-xl border border-[#d4af37]/45 bg-[#141414] px-4 py-3.5 text-center text-sm font-bold tracking-[0.06em] text-[#f5efe0] shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition hover:border-[#c49a2a] hover:bg-[#d4af37]/15 sm:text-base"
             >
               {t("profile.openWallet")}
             </Link>
@@ -225,8 +217,7 @@ function ProfileView() {
           </div>
         </div>
       </main>
-      </div>
-    </div>
+    </LobbyShell>
   );
 }
 
@@ -243,12 +234,12 @@ function Row({
 }) {
   return (
     <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
-      <dt className="shrink-0 text-sm font-semibold tracking-[0.04em] text-[#4a3f2a]">{label}</dt>
+      <dt className="shrink-0 text-sm font-semibold tracking-[0.04em] text-[#c4b48a]">{label}</dt>
       <dd
         className={`truncate text-right text-sm tabular-nums sm:text-base ${
           gold
             ? "font-bold text-[#a67c1a]"
-            : "font-semibold text-[#2b1d08]"
+            : "font-semibold text-[#f5efe0]"
         }`}
       >
         {loading ? "…" : value}

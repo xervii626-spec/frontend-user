@@ -40,7 +40,7 @@ function SkeletonBar(param) {
     let { className = "" } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         "aria-hidden": true,
-        className: "animate-pulse rounded-md bg-[#f2e6c8] ".concat(className)
+        className: "animate-pulse rounded-md bg-[#2a2418] ".concat(className)
     }, void 0, false, {
         fileName: "[project]/src/components/ui/Skeleton.tsx",
         lineNumber: 6,
@@ -51,16 +51,24 @@ _c = SkeletonBar;
 function BrandedChecking(param) {
     let { message } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "relative flex min-h-screen items-center justify-center overflow-hidden bg-[#fdf8ec]",
+        className: "relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a]",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                 src: "/brand/login-bg-white-gold.jpg",
                 alt: "",
                 "aria-hidden": true,
-                className: "absolute inset-0 h-full w-full object-cover"
+                className: "absolute inset-0 h-full w-full object-cover opacity-[0.14] brightness-[0.55] contrast-125 saturate-75"
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
                 lineNumber: 18,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": true,
+                className: "absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_55%),linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.90)_100%)]"
+            }, void 0, false, {
+                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                lineNumber: 24,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -71,34 +79,34 @@ function BrandedChecking(param) {
                         alt: "Shwe Dunn",
                         width: 92,
                         height: 92,
-                        className: "h-[92px] w-[92px] animate-pulse object-contain drop-shadow-[0_6px_18px_rgba(138,100,16,0.30)]",
+                        className: "h-[92px] w-[92px] animate-pulse object-contain drop-shadow-[0_6px_18px_rgba(196,154,42,0.40)]",
                         priority: true
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 25,
+                        lineNumber: 29,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "mt-3 font-[family-name:var(--font-cinzel)] text-[1.05rem] font-semibold tracking-[0.22em] text-[#2b1d08]",
+                        className: "mt-3 font-[family-name:var(--font-cinzel)] text-[1.05rem] font-semibold tracking-[0.22em] text-[#e8c547]",
                         children: "SHWE DUNN"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 33,
+                        lineNumber: 37,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "mt-5 h-8 w-8 animate-spin rounded-full border-[3px] border-[#e7cf8f] border-t-[#c49a2a]"
+                        className: "mt-5 h-8 w-8 animate-spin rounded-full border-[3px] border-[#d4af37]/35 border-t-[#e8c547]"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 36,
+                        lineNumber: 40,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "mt-4 text-[0.85rem] font-medium tracking-wide text-[#6f6046]",
+                        className: "mt-4 text-[0.85rem] font-medium tracking-wide text-[#9a8a68]",
                         children: message
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 37,
+                        lineNumber: 41,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -108,33 +116,33 @@ function BrandedChecking(param) {
                                 className: "h-3 w-full"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 41,
+                                lineNumber: 45,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                                 className: "mx-auto h-3 w-3/4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 42,
+                                lineNumber: 46,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                                 className: "mx-auto h-3 w-1/2"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 43,
+                                lineNumber: 47,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 40,
+                        lineNumber: 44,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                lineNumber: 24,
+                lineNumber: 28,
                 columnNumber: 7
             }, this)
         ]
@@ -147,47 +155,25 @@ function BrandedChecking(param) {
 _c1 = BrandedChecking;
 function QuestCardSkeleton() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "w-full rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5",
+        className: "w-full rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:px-5",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                 className: "h-5 w-2/5"
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                lineNumber: 54,
+                lineNumber: 58,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                 className: "mt-2 h-3.5 w-3/5"
             }, void 0, false, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                lineNumber: 55,
+                lineNumber: 59,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mt-4 flex flex-wrap items-end gap-x-8 gap-y-4",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
-                                className: "h-2.5 w-12"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 58,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
-                                className: "mt-1.5 h-4 w-20"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 59,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 57,
-                        columnNumber: 9
-                    }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
@@ -211,36 +197,58 @@ function QuestCardSkeleton() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "h-2.5 w-12"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 66,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
+                                className: "mt-1.5 h-4 w-20"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ui/Skeleton.tsx",
+                                lineNumber: 67,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ui/Skeleton.tsx",
+                        lineNumber: 65,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "min-w-[160px] flex-1",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                             className: "h-2.5 w-full rounded-full"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ui/Skeleton.tsx",
-                            lineNumber: 66,
+                            lineNumber: 70,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 65,
+                        lineNumber: 69,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                         className: "h-10 w-28 rounded-full"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 68,
+                        lineNumber: 72,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                lineNumber: 56,
+                lineNumber: 60,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ui/Skeleton.tsx",
-        lineNumber: 53,
+        lineNumber: 57,
         columnNumber: 5
     }, this);
 }
@@ -262,45 +270,45 @@ function RowsSkeleton(param) {
                                 className: "h-3.5 w-2/5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 84,
+                                lineNumber: 88,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                                 className: "h-3 w-3/5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                                lineNumber: 85,
+                                lineNumber: 89,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 83,
+                        lineNumber: 87,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                         className: "h-4 w-24 shrink-0"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 87,
+                        lineNumber: 91,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SkeletonBar, {
                         className: "h-6 w-16 shrink-0 rounded-full"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ui/Skeleton.tsx",
-                        lineNumber: 88,
+                        lineNumber: 92,
                         columnNumber: 11
                     }, this)
                 ]
             }, i, true, {
                 fileName: "[project]/src/components/ui/Skeleton.tsx",
-                lineNumber: 79,
+                lineNumber: 83,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/src/components/ui/Skeleton.tsx",
-        lineNumber: 77,
+        lineNumber: 81,
         columnNumber: 5
     }, this);
 }
@@ -399,7 +407,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$imag
 ;
 ;
 function SdLogo(param) {
-    let { size = 44, className = "", showWordmark = false, wordmarkSize = "sm" } = param;
+    let { size = 44, className = "", showWordmark = false, wordmarkSize = "sm", tone = "light" } = param;
     const titleClass = wordmarkSize === "lg" ? "text-xl tracking-[0.14em] md:text-2xl" : wordmarkSize === "md" ? "text-[0.95rem] tracking-[0.14em] md:text-[1.05rem]" : "text-[0.78rem] tracking-[0.16em] md:text-[0.85rem]";
     const subClass = wordmarkSize === "lg" ? "text-[0.62rem] tracking-[0.3em]" : wordmarkSize === "md" ? "text-[0.58rem] tracking-[0.28em]" : "text-[0.55rem] tracking-[0.28em]";
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -414,18 +422,18 @@ function SdLogo(param) {
                 priority: true
             }, void 0, false, {
                 fileName: "[project]/src/components/brand/SdLogo.tsx",
-                lineNumber: 32,
+                lineNumber: 34,
                 columnNumber: 7
             }, this),
             showWordmark ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "leading-[1.15]",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "font-[family-name:var(--font-cinzel)] font-semibold text-[#2b1d08] ".concat(titleClass),
+                        className: "font-[family-name:var(--font-cinzel)] font-semibold ".concat(tone === "dark" ? "text-[#e8c547]" : "text-[#2b1d08]", " ").concat(titleClass),
                         children: "SHWE DUNN"
                     }, void 0, false, {
                         fileName: "[project]/src/components/brand/SdLogo.tsx",
-                        lineNumber: 42,
+                        lineNumber: 44,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -433,19 +441,19 @@ function SdLogo(param) {
                         children: "ONLINE CASINO"
                     }, void 0, false, {
                         fileName: "[project]/src/components/brand/SdLogo.tsx",
-                        lineNumber: 47,
+                        lineNumber: 51,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/brand/SdLogo.tsx",
-                lineNumber: 41,
+                lineNumber: 43,
                 columnNumber: 9
             }, this) : null
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/brand/SdLogo.tsx",
-        lineNumber: 31,
+        lineNumber: 33,
         columnNumber: 5
     }, this);
 }
@@ -559,11 +567,14 @@ const en = {
     "quests.claimFail": "Could not claim",
     "quests.claimed": "Claimed {amount} MMK play bonus (bet only)",
     "announce.title": "ANNOUNCEMENTS",
+    "announce.notifsTitle": "NOTIFICATIONS",
+    "announce.listTitle": "ANNOUNCEMENTS",
     "announce.loading": "Loading announcements…",
     "announce.caughtUp": "You are all caught up",
     "announce.new": "{count} new",
     "announce.andNotifs": "· announcements & notifications",
     "announce.empty": "NO ANNOUNCEMENTS YET",
+    "announce.emptyNotifs": "NO NOTIFICATIONS YET",
     "announce.loadFail": "COULDN'T LOAD",
     "announce.readAll": "Mark all read",
     "wallet.title": "WALLET",
@@ -762,11 +773,14 @@ const mm = {
     "quests.claimFail": "ရယူ၍မရပါ",
     "quests.claimed": "{amount} ကျပ် ကစားဘောနပ်စ် ရယူပြီး",
     "announce.title": "အသိပေးချက်များ",
+    "announce.notifsTitle": "အသိပေးချက်များ",
+    "announce.listTitle": "ကြေညာချက်များ",
     "announce.loading": "ကြေညာချက်များ တင်နေသည်…",
     "announce.caughtUp": "အားလုံး ဖတ်ပြီးပါပြီ",
     "announce.new": "အသစ် {count} ခု",
     "announce.andNotifs": "· ကြေညာချက်နှင့် အသိပေးချက်များ",
     "announce.empty": "ကြေညာချက် မရှိသေးပါ",
+    "announce.emptyNotifs": "အသိပေးချက် မရှိသေးပါ",
     "announce.loadFail": "တင်၍မရပါ",
     "announce.readAll": "အားလုံး ဖတ်ပြီးဟု မှတ်မည်",
     "wallet.title": "မှတ်တမ်း",
@@ -1165,11 +1179,13 @@ const NAV = [
         href: "#"
     }
 ];
-function SiteHeader() {
+function SiteHeader(param) {
+    let { tone = "dark" } = param;
     _s();
     const t = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useT"])();
+    const dark = tone === "dark";
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: "relative z-20 bg-gradient-to-b from-white/70 to-transparent",
+        className: "relative z-20 ".concat(dark ? "bg-gradient-to-b from-black/55 to-transparent" : "bg-gradient-to-b from-white/70 to-transparent"),
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto flex h-[92px] max-w-[1440px] items-center justify-between gap-8 px-6 md:px-12",
             children: [
@@ -1179,15 +1195,16 @@ function SiteHeader() {
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$brand$2f$SdLogo$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SdLogo"], {
                         size: 72,
                         showWordmark: true,
-                        wordmarkSize: "lg"
+                        wordmarkSize: "lg",
+                        tone: dark ? "dark" : "light"
                     }, void 0, false, {
                         fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                        lineNumber: 26,
+                        lineNumber: 37,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                    lineNumber: 25,
+                    lineNumber: 36,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1198,40 +1215,40 @@ function SiteHeader() {
                             children: NAV.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: item.href,
                                     "data-active": item.active ? "true" : "false",
-                                    className: "sd-nav-link",
+                                    className: dark ? "sd-nav-link-dark" : "sd-nav-link",
                                     children: t(item.key)
                                 }, item.key, false, {
                                     fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                                    lineNumber: 32,
+                                    lineNumber: 48,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                            lineNumber: 30,
+                            lineNumber: 46,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$locale$2f$LanguageSwitcher$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["LanguageSwitcher"], {
-                            tone: "light"
+                            tone: dark ? "dark" : "light"
                         }, void 0, false, {
                             fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                            lineNumber: 42,
+                            lineNumber: 58,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/layout/SiteHeader.tsx",
-                    lineNumber: 29,
+                    lineNumber: 45,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/layout/SiteHeader.tsx",
-            lineNumber: 24,
+            lineNumber: 35,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/layout/SiteHeader.tsx",
-        lineNumber: 23,
+        lineNumber: 28,
         columnNumber: 5
     }, this);
 }
@@ -1289,7 +1306,7 @@ function LoginHero() {
         className: "sd-animate-in flex w-full max-w-[640px] flex-col items-start",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                className: "font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#2b1d08] md:text-[3.35rem] lg:text-[3.6rem]",
+                className: "font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#e8c547] md:text-[3.35rem] lg:text-[3.6rem]",
                 children: "SHWE DUNN"
             }, void 0, false, {
                 fileName: "[project]/src/components/auth/LoginHero.tsx",
@@ -1339,7 +1356,7 @@ function LoginHero() {
                 className: "font-[family-name:var(--font-cinzel)] text-[1.85rem] font-semibold leading-tight md:text-[2.25rem]",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        className: "text-[#2b1d08]",
+                        className: "text-[#f5efe0]",
                         children: [
                             t("login.playAt"),
                             " "
@@ -1350,7 +1367,7 @@ function LoginHero() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        className: "bg-[linear-gradient(180deg,#d9a92c_0%,#b8860b_55%,#8a6410_100%)] bg-clip-text text-transparent",
+                        className: "bg-[linear-gradient(180deg,#f6e19a_0%,#d4af37_55%,#a67c1a_100%)] bg-clip-text text-transparent",
                         children: "Shwe Dunn"
                     }, void 0, false, {
                         fileName: "[project]/src/components/auth/LoginHero.tsx",
@@ -1364,7 +1381,7 @@ function LoginHero() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#6f6046]",
+                className: "mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#9a8a68]",
                 children: [
                     t("login.tagline"),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {
@@ -1384,10 +1401,10 @@ function LoginHero() {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mt-10 grid w-full max-w-[760px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3",
                 children: TRUST.map((item, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex items-start gap-3 lg:px-2 ".concat(i > 0 ? "lg:border-l lg:border-[#d9b64f]/50" : ""),
+                        className: "flex items-start gap-3 lg:px-2 ".concat(i > 0 ? "lg:border-l lg:border-[#d4af37]/35" : ""),
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex h-12 w-12 shrink-0 items-center justify-center text-[#a67c1a] sm:h-14 sm:w-14",
+                                className: "flex h-12 w-12 shrink-0 items-center justify-center text-[#e8c547] sm:h-14 sm:w-14",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TrustIcon, {
                                     name: item.icon
                                 }, void 0, false, {
@@ -1404,7 +1421,7 @@ function LoginHero() {
                                 className: "min-w-0 flex-1 pt-0.5",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[0.78rem] font-bold leading-[1.55] tracking-[0.02em] text-[#2b1d08]",
+                                        className: "text-[0.78rem] font-bold leading-[1.55] tracking-[0.02em] text-[#f5efe0]",
                                         children: t(item.titleKey)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/auth/LoginHero.tsx",
@@ -1412,7 +1429,7 @@ function LoginHero() {
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "mt-1.5 text-[0.72rem] leading-[1.6] text-[#6f6046]",
+                                        className: "mt-1.5 text-[0.72rem] leading-[1.6] text-[#9a8a68]",
                                         children: t(item.descKey)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/auth/LoginHero.tsx",
@@ -1857,13 +1874,14 @@ function LoginForm() {
         }
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[20px] border border-[#e7cf8f] bg-white/90 px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7",
+        className: "sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[20px] border border-[#d4af37]/35 bg-[#141414]/95 px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mb-5 text-center",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$brand$2f$SdLogo$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SdLogo"], {
                         size: 96,
+                        tone: "dark",
                         className: "mx-auto mb-3 justify-center"
                     }, void 0, false, {
                         fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1871,7 +1889,7 @@ function LoginForm() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                        className: "font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#2b1d08] md:text-[1.6rem]",
+                        className: "font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#e8c547] md:text-[1.6rem]",
                         children: t("login.welcome")
                     }, void 0, false, {
                         fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1879,7 +1897,7 @@ function LoginForm() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "mt-1.5 text-[0.85rem] text-[#6f6046]",
+                        className: "mt-1.5 text-[0.85rem] text-[#9a8a68]",
                         children: t("login.welcomeSub")
                     }, void 0, false, {
                         fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1894,7 +1912,7 @@ function LoginForm() {
             }, this),
             error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 role: "alert",
-                className: "mb-4 rounded-xl border border-[#e5a3a3] bg-[#fdf0ef] px-3 py-2.5 text-center text-sm text-[#b42318]",
+                className: "mb-4 rounded-xl border border-[#e57373]/40 bg-[#2a1212] px-3 py-2.5 text-center text-sm text-[#ff8f8f]",
                 children: error
             }, void 0, false, {
                 fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1909,7 +1927,7 @@ function LoginForm() {
                         className: "block",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]",
+                                className: "mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#e8c547]",
                                 children: t("login.username")
                             }, void 0, false, {
                                 fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1939,7 +1957,7 @@ function LoginForm() {
                                         onChange: (e)=>setUsername(e.target.value),
                                         placeholder: t("login.usernamePh"),
                                         disabled: isLoading,
-                                        className: "sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-3 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
+                                        className: "sd-input w-full rounded-xl border border-[#d4af37]/35 bg-[#0f0f0f] py-[0.7rem] pl-10 pr-3 text-sm text-[#f5efe0] placeholder:text-[#6a5f48] disabled:opacity-60"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/auth/LoginForm.tsx",
                                         lineNumber: 133,
@@ -1961,7 +1979,7 @@ function LoginForm() {
                         className: "block",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]",
+                                className: "mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#e8c547]",
                                 children: t("login.password")
                             }, void 0, false, {
                                 fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -1991,7 +2009,7 @@ function LoginForm() {
                                         onChange: (e)=>setPassword(e.target.value),
                                         placeholder: t("login.passwordPh"),
                                         disabled: isLoading,
-                                        className: "sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-10 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
+                                        className: "sd-input w-full rounded-xl border border-[#d4af37]/35 bg-[#0f0f0f] py-[0.7rem] pl-10 pr-10 text-sm text-[#f5efe0] placeholder:text-[#6a5f48] disabled:opacity-60"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/auth/LoginForm.tsx",
                                         lineNumber: 154,
@@ -2030,7 +2048,7 @@ function LoginForm() {
                         className: "flex items-center justify-between gap-3 pt-0.5 text-[0.8rem]",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                className: "inline-flex cursor-pointer items-center gap-2 text-[#6f6046]",
+                                className: "inline-flex cursor-pointer items-center gap-2 text-[#9a8a68]",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                         type: "checkbox",
@@ -2050,7 +2068,7 @@ function LoginForm() {
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-[0.75rem] text-[#9a8a68]",
+                                className: "text-[0.75rem] text-[#8a8070]",
                                 children: t("login.resetHint")
                             }, void 0, false, {
                                 fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -2091,14 +2109,14 @@ function LoginForm() {
                 columnNumber: 7
             }, this),
             registerUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "mt-5 text-center text-[0.85rem] text-[#6f6046]",
+                className: "mt-5 text-center text-[0.85rem] text-[#9a8a68]",
                 children: [
                     t("login.newUser"),
                     " ",
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         type: "button",
                         onClick: onRegisterClick,
-                        className: "inline-flex min-h-11 items-center font-semibold text-[#a67c1a] underline-offset-2 hover:underline",
+                        className: "inline-flex min-h-11 items-center font-semibold text-[#e8c547] underline-offset-2 hover:underline",
                         children: t("login.registerTg")
                     }, void 0, false, {
                         fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -2111,7 +2129,7 @@ function LoginForm() {
                 lineNumber: 207,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "mt-5 text-center text-[0.8rem] text-[#9a8a68]",
+                className: "mt-5 text-center text-[0.8rem] text-[#8a8070]",
                 children: t("login.askAgent")
             }, void 0, false, {
                 fileName: "[project]/src/components/auth/LoginForm.tsx",
@@ -2306,31 +2324,40 @@ function LoginView() {
     const t = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$hooks$2f$useT$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useT"])();
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$auth$2f$GuestOnly$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GuestOnly"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "relative min-h-screen overflow-hidden text-[#2b1d08]",
+            className: "relative min-h-screen overflow-hidden text-[#f5efe0]",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "absolute inset-0 bg-cover bg-[center_40%] bg-no-repeat",
-                    style: {
-                        backgroundImage: "url('/brand/login-bg-white-gold.jpg')"
-                    },
-                    "aria-hidden": true
-                }, void 0, false, {
+                    "aria-hidden": true,
+                    className: "absolute inset-0 bg-[#0a0a0a]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                            src: "/brand/login-bg-white-gold.jpg",
+                            alt: "",
+                            className: "h-full w-full object-cover opacity-[0.18] brightness-[0.55] contrast-125 saturate-75"
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/login/LoginView.tsx",
+                            lineNumber: 17,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "absolute inset-0 bg-[radial-gradient(ellipse_at_78%_40%,rgba(212,175,55,0.16),transparent_50%),linear-gradient(180deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.88)_55%,rgba(0,0,0,0.94)_100%)]"
+                        }, void 0, false, {
+                            fileName: "[project]/src/app/login/LoginView.tsx",
+                            lineNumber: 22,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/src/app/login/LoginView.tsx",
                     lineNumber: 15,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "absolute inset-0 bg-[radial-gradient(ellipse_at_78%_45%,rgba(212,175,55,0.14),transparent_50%)]",
-                    "aria-hidden": true
-                }, void 0, false, {
-                    fileName: "[project]/src/app/login/LoginView.tsx",
-                    lineNumber: 20,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "relative z-10 flex min-h-screen flex-col",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$layout$2f$SiteHeader$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SiteHeader"], {}, void 0, false, {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$layout$2f$SiteHeader$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SiteHeader"], {
+                            tone: "dark"
+                        }, void 0, false, {
                             fileName: "[project]/src/app/login/LoginView.tsx",
                             lineNumber: 26,
                             columnNumber: 11

@@ -232,10 +232,10 @@ export function DepositWorkspace({
       />
 
       <div className="min-w-0 flex-1 space-y-4">
-        <div className="rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-5 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5 sm:py-6">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#f0e2bc] pb-4">
+        <div className="rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-5 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:px-5 sm:py-6">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d4af37]/20 pb-4">
             <div>
-              <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.14em] text-[#2b1d08]">
+              <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.14em] text-[#e8c547]">
                 {tab === "withdraw"
                   ? t("deposit.withdrawTitle")
                   : tab === "history"
@@ -251,7 +251,7 @@ export function DepositWorkspace({
               </p>
             </div>
 
-            <div className="flex items-center gap-1 rounded-full border border-[#e7cf8f] bg-[#fdf8ec] p-1">
+            <div className="flex items-center gap-1 rounded-full border border-[#d4af37]/28 bg-[#0c0c0c] p-1">
               {(
                 [
                   { key: "deposit", label: t("deposit.tab") },
@@ -282,16 +282,16 @@ export function DepositWorkspace({
                   <span className="mb-1.5 block text-[0.78rem] font-bold tracking-[0.1em] text-[#a67c1a]">
                     {t("deposit.amount")}
                   </span>
-                  <div className="flex items-center overflow-hidden rounded-xl border border-[#e7cf8f] bg-white shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] focus-within:border-[#c49a2a]">
+                  <div className="flex items-center overflow-hidden rounded-xl border border-[#d4af37]/28 bg-[#141414] shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] focus-within:border-[#c49a2a]">
                     <input
                       value={amount}
                       onChange={(e) =>
                         setAmount(e.target.value.replace(/[^\d]/g, ""))
                       }
                       inputMode="numeric"
-                      className="w-full bg-transparent px-3.5 py-3 text-[1.05rem] font-semibold text-[#2b1d08] outline-none"
+                      className="w-full bg-transparent px-3.5 py-3 text-[1.05rem] font-semibold text-[#f5efe0] outline-none"
                     />
-                    <span className="border-l border-[#f0e2bc] px-3.5 py-3 text-[0.85rem] font-bold text-[#a67c1a]">
+                    <span className="border-l border-[#d4af37]/20 px-3.5 py-3 text-[0.85rem] font-bold text-[#a67c1a]">
                       MMK
                     </span>
                   </div>
@@ -318,7 +318,7 @@ export function DepositWorkspace({
                     type="button"
                     onClick={() => setMethodOpen((v) => !v)}
                     disabled={methodsLoading || methods.length === 0}
-                    className="flex w-full items-center justify-between rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-left shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] disabled:opacity-60"
+                    className="flex w-full items-center justify-between rounded-xl border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3 text-left shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] disabled:opacity-60"
                   >
                     <span className="flex items-center gap-2.5">
                       <MethodLogo
@@ -326,7 +326,7 @@ export function DepositWorkspace({
                         name={selectedMethod?.name}
                         size={40}
                       />
-                      <span className="text-[0.95rem] font-medium text-[#2b1d08]">
+                      <span className="text-[0.95rem] font-medium text-[#f5efe0]">
                         {methodsLoading
                           ? t("deposit.loadingMethods")
                           : selectedMethod?.name ?? t("deposit.noMethods")}
@@ -335,7 +335,7 @@ export function DepositWorkspace({
                     <ChevronIcon open={methodOpen} />
                   </button>
                   {methodOpen && methods.length > 0 ? (
-                    <ul className="absolute z-10 mt-1.5 w-full overflow-hidden rounded-xl border border-[#e7cf8f] bg-white shadow-[0_14px_34px_rgba(138,100,16,0.22)]">
+                    <ul className="absolute z-10 mt-1.5 w-full overflow-hidden rounded-xl border border-[#d4af37]/28 bg-[#141414] shadow-[0_14px_34px_rgba(138,100,16,0.22)]">
                       {methods.map((m) => (
                         <li key={m.id}>
                           <button
@@ -344,14 +344,14 @@ export function DepositWorkspace({
                               setMethodId(m.id);
                               setMethodOpen(false);
                             }}
-                            className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[0.92rem] text-[#2b1d08] hover:bg-[#fdf3d7]"
+                            className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[0.92rem] text-[#f5efe0] hover:bg-[#d4af37]/15"
                           >
                             <MethodLogo logoUrl={m.logoUrl} name={m.name} size={40} />
                             <span>
                               {m.name}
                               {/* Withdraw methods show name + logo only */}
                               {tab === "deposit" && m.phone ? (
-                                <span className="mt-0.5 block text-[0.72rem] tabular-nums text-[#6f6046]">
+                                <span className="mt-0.5 block text-[0.72rem] tabular-nums text-[#9a8a68]">
                                   {m.phone}
                                 </span>
                               ) : null}
@@ -369,11 +369,11 @@ export function DepositWorkspace({
                 </div>
 
                 {tab === "deposit" && selectedMethod?.phone ? (
-                  <div className="rounded-xl border border-[#e7cf8f] bg-[#fffaf0] px-3.5 py-3">
+                  <div className="rounded-xl border border-[#d4af37]/28 bg-[#1a160c] px-3.5 py-3">
                     <p className="text-[0.72rem] font-bold tracking-[0.12em] text-[#a67c1a]">
                       {t("deposit.phone")}
                     </p>
-                    <p className="mt-1 text-[1.05rem] font-semibold tabular-nums text-[#2b1d08]">
+                    <p className="mt-1 text-[1.05rem] font-semibold tabular-nums text-[#f5efe0]">
                       {selectedMethod.phone}
                     </p>
                     {selectedMethod.accountName ? (
@@ -382,7 +382,7 @@ export function DepositWorkspace({
                       </p>
                     ) : null}
                     {selectedMethod.accountName ? (
-                      <p className="mt-1 text-[0.92rem] text-[#6f6046]">
+                      <p className="mt-1 text-[0.92rem] text-[#9a8a68]">
                         {selectedMethod.accountName}
                       </p>
                     ) : null}
@@ -399,7 +399,7 @@ export function DepositWorkspace({
                         value={accountName}
                         onChange={(e) => setAccountName(e.target.value)}
                         placeholder={t("deposit.accountNamePh")}
-                        className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
+                        className="w-full rounded-xl border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3 text-[0.95rem] text-[#f5efe0] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                         disabled={submitting}
                       />
                     </label>
@@ -414,7 +414,7 @@ export function DepositWorkspace({
                         }
                         inputMode="tel"
                         placeholder="09xxxxxxxxx"
-                        className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
+                        className="w-full rounded-xl border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3 text-[0.95rem] text-[#f5efe0] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                         disabled={submitting}
                       />
                     </label>
@@ -428,7 +428,7 @@ export function DepositWorkspace({
                       value={transactionNo}
                       onChange={(e) => setTransactionNo(e.target.value)}
                       placeholder={t("deposit.txnNoPh")}
-                      className="w-full rounded-xl border border-[#e7cf8f] bg-white px-3.5 py-3 text-[0.95rem] text-[#2b1d08] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
+                      className="w-full rounded-xl border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3 text-[0.95rem] text-[#f5efe0] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
                       disabled={submitting}
                     />
                   </label>
@@ -492,7 +492,7 @@ export function DepositWorkspace({
           />
         ) : null}
 
-        <footer className="flex flex-col gap-2 border-t border-[#f0e2bc] pt-4 text-[0.72rem] text-[#9a8a68] sm:flex-row sm:items-center sm:justify-between">
+        <footer className="flex flex-col gap-2 border-t border-[#d4af37]/20 pt-4 text-[0.72rem] text-[#9a8a68] sm:flex-row sm:items-center sm:justify-between">
           <p>{t("deposit.footer.copy")}</p>
           <p className="inline-flex items-center gap-2">
             {t("deposit.footer.legal")}
@@ -511,7 +511,7 @@ function DepositInfoCard({
 }) {
   const t = useT();
   return (
-    <aside className="h-fit rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+    <aside className="h-fit rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
       <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#8a6410]">
         {t("deposit.infoTitle")}
       </h2>
@@ -546,7 +546,7 @@ function WithdrawInfoCard({
 }) {
   const t = useT();
   return (
-    <aside className="h-fit rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
+    <aside className="h-fit rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
       <h2 className="text-[0.82rem] font-bold tracking-[0.14em] text-[#8a6410]">
         {t("deposit.withdrawInfoTitle")}
       </h2>
@@ -591,10 +591,10 @@ function PendingRequestsTable({
 }) {
   const t = useT();
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e7cf8f] px-4 py-3.5">
+    <section className="overflow-hidden rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/28 px-4 py-3.5">
         <div className="flex items-center gap-2">
-          <h2 className="text-[0.95rem] font-bold tracking-[0.08em] text-[#2b1d08]">
+          <h2 className="text-[0.95rem] font-bold tracking-[0.08em] text-[#f5efe0]">
             {title}
           </h2>
           <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-1.5 py-0.5 text-[0.7rem] font-bold text-[#2b1d08]">
@@ -624,17 +624,17 @@ function PendingRequestsTable({
           rows.map((row) => (
             <div
               key={row.id}
-              className="rounded-lg border border-[#e7cf8f] bg-white px-3.5 py-3"
+              className="rounded-lg border border-[#d4af37]/28 bg-[#141414] px-3.5 py-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[0.78rem] text-[#9a8a68]">
                     {formatPaymentDateTime(row.createdAt)}
                   </p>
-                  <p className="mt-1 truncate text-[0.9rem] text-[#2b1d08]">
+                  <p className="mt-1 truncate text-[0.9rem] text-[#f5efe0]">
                     {row.method ?? "—"}
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-[0.75rem] text-[#6f6046]">
+                  <p className="mt-0.5 truncate font-mono text-[0.75rem] text-[#9a8a68]">
                     {row.reference ?? "—"}
                   </p>
                 </div>
@@ -668,7 +668,7 @@ function PendingRequestsTable({
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] text-left text-[0.88rem]">
           <thead>
-            <tr className="border-b border-[#f0e2bc] text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
+            <tr className="border-b border-[#d4af37]/20 text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
               <th className="px-4 py-3 font-semibold">{t("deposit.col.txn")}</th>
               <th className="px-4 py-3 font-semibold">{t("deposit.col.date")}</th>
               <th className="px-4 py-3 font-semibold">{t("deposit.col.method")}</th>
@@ -694,12 +694,12 @@ function PendingRequestsTable({
               rows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-t border-[#f5ead2] text-[#2b1d08]"
+                  className="border-t border-[#d4af37]/15 text-[#f5efe0]"
                 >
-                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#6f6046]">
+                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#9a8a68]">
                     {row.reference ?? "—"}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-[#4a3f2a]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-[#c4b48a]">
                     {formatPaymentDateTime(row.createdAt)}
                   </td>
                   <td className="px-4 py-3.5">{row.method ?? "—"}</td>
@@ -757,8 +757,8 @@ function PaymentsHistoryTable({
   );
 
   return (
-    <div className="mt-5 overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)]">
-      <div className="border-b border-[#f0e2bc] px-4 py-3">
+    <div className="mt-5 overflow-hidden rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 shadow-[0_8px_26px_rgba(0,0,0,0.35)]">
+      <div className="border-b border-[#d4af37]/20 px-4 py-3">
         <p className="text-[0.8rem] text-[#9a8a68]">
           {t("deposit.showing", { shown: items.length, total })}
           {hasMore ? t("deposit.scrollMore") : ""}
@@ -778,11 +778,11 @@ function PaymentsHistoryTable({
           items.map((row) => (
             <div
               key={row.id}
-              className="rounded-lg border border-[#e7cf8f] bg-white/95 px-3.5 py-3"
+              className="rounded-lg border border-[#d4af37]/28 bg-[#141414]/95 px-3.5 py-3"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[0.75rem] text-[#6f6046]">
+                  <p className="text-[0.75rem] text-[#9a8a68]">
                     {row.type === "withdraw"
                       ? t("deposit.type.cashout")
                       : t("deposit.type.deposit")}
@@ -815,7 +815,7 @@ function PaymentsHistoryTable({
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[760px] text-left text-[0.88rem]">
           <thead>
-            <tr className="border-b border-[#f0e2bc] text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
+            <tr className="border-b border-[#d4af37]/20 text-[0.68rem] tracking-[0.12em] text-[#9a8a68]">
               <th className="px-4 py-3 font-semibold">{t("deposit.col.date")}</th>
               <th className="px-4 py-3 font-semibold">{t("deposit.col.type")}</th>
               <th className="px-4 py-3 font-semibold">{t("deposit.col.method")}</th>
@@ -842,9 +842,9 @@ function PaymentsHistoryTable({
               items.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-t border-[#f5ead2] text-[#2b1d08]"
+                  className="border-t border-[#d4af37]/15 text-[#f5efe0]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3.5 text-[#4a3f2a]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-[#c4b48a]">
                     {formatPaymentDateTime(row.createdAt)}
                   </td>
                   <td className="px-4 py-3.5">
@@ -853,10 +853,10 @@ function PaymentsHistoryTable({
                       : t("deposit.type.deposit")}
                   </td>
                   <td className="px-4 py-3.5">{row.method ?? "—"}</td>
-                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#6f6046]">
+                  <td className="px-4 py-3.5 font-mono text-[0.82rem] text-[#9a8a68]">
                     {row.reference ?? "—"}
                   </td>
-                  <td className="px-4 py-3.5 text-[0.82rem] text-[#6f6046]">
+                  <td className="px-4 py-3.5 text-[0.82rem] text-[#9a8a68]">
                     {row.type === "withdraw" ? (row.playerNote ?? "—") : "—"}
                   </td>
                   <td
@@ -937,7 +937,7 @@ function InfoRow({
 }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#e7cf8f] bg-[#fffaf0] text-[#a67c1a]">
+      <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#d4af37]/28 bg-[#1a160c] text-[#a67c1a]">
         {icon === "clock" ? <ClockIcon /> : null}
         {icon === "bank" ? <BankIcon /> : null}
         {icon === "wallet" ? <WalletGlyph /> : null}
@@ -946,7 +946,7 @@ function InfoRow({
         <p className="text-[0.72rem] font-semibold tracking-wide text-[#9a8a68]">
           {label}
         </p>
-        <p className="mt-0.5 text-[0.9rem] font-semibold text-[#2b1d08]">{value}</p>
+        <p className="mt-0.5 text-[0.9rem] font-semibold text-[#f5efe0]">{value}</p>
       </div>
     </li>
   );

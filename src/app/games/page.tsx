@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import {
   CategorySearchBar,
   type LobbyCategory,
@@ -77,7 +78,6 @@ function LobbyPage() {
 
   function onPlay(game: LobbyGame) {
     if (gamesData?.fromFallback) return;
-    // Real-money play only — fun/demo mode removed.
     const mode = "real";
     const params = new URLSearchParams({
       gameId: game.id,
@@ -88,21 +88,12 @@ function LobbyPage() {
   }
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as mobile) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
       <LobbyHeader
         active="games"
+        tone="dark"
         balanceUsd={me?.balance?.realBalance ?? "0"}
+        bonusUsd={me?.balance?.bonusMoney ?? "0"}
         mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
       />
 
@@ -117,7 +108,7 @@ function LobbyPage() {
         />
 
         {gamesData?.fromFallback ? (
-          <div className="mt-4 rounded-lg border border-[#d9b64f] bg-white/85 px-4 py-3 text-[0.85rem] text-[#8a6410] shadow-sm">
+          <div className="mt-4 rounded-lg border border-[#d4af37]/40 bg-[#1a160c]/90 px-4 py-3 text-[0.85rem] text-[#e8c547] shadow-sm">
             Provider CMS returned 0 games for this partner. Showing preview
             lobby cards until games are enabled. Play launch is disabled.
           </div>
@@ -134,7 +125,7 @@ function LobbyPage() {
 
         <div
           ref={sentinelRef}
-          className="py-4 text-center text-[0.75rem] text-[#9a8a68]"
+          className="py-4 text-center text-[0.75rem] text-[#7a6f58]"
         >
           {isFetching && offset > 0
             ? "Loading more games…"
@@ -145,9 +136,8 @@ function LobbyPage() {
                 : null}
         </div>
       </main>
-      </div>
       <FaqChatWidget />
       <DailyLoginClaimModal />
-    </div>
+    </LobbyShell>
   );
 }

@@ -39,12 +39,12 @@ export function WalletSidebar({
   const bonusMmk = formatMmk(bonusUsd, mmkPerUsd);
 
   return (
-    <aside className="flex w-full flex-col rounded-2xl border border-[#e7cf8f] bg-white/95 shadow-[0_8px_26px_rgba(138,100,16,0.10)] lg:w-[260px] lg:shrink-0">
-      <div className="border-b border-[#f0e2bc] px-4 py-4">
+    <aside className="flex w-full flex-col rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 shadow-[0_8px_26px_rgba(0,0,0,0.35)] lg:w-[260px] lg:shrink-0">
+      <div className="border-b border-[#d4af37]/20 px-4 py-4">
         <p className="text-[0.7rem] font-bold tracking-[0.16em] text-[#a67c1a]">
           {t("deposit.side.userWallet")}
         </p>
-        <div className="mt-3 rounded-xl border border-[#e7cf8f] bg-[#fffaf0] px-3.5 py-3.5">
+        <div className="mt-3 rounded-xl border border-[#d4af37]/28 bg-[#1a160c] px-3.5 py-3.5">
           <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
             {t("deposit.side.cash")}
           </p>
@@ -52,11 +52,11 @@ export function WalletSidebar({
             {mmk} MMK
           </p>
         </div>
-        <div className="mt-2 rounded-xl border border-[#f0e2bc] bg-white px-3.5 py-3">
+        <div className="mt-2 rounded-xl border border-[#d4af37]/20 bg-[#141414] px-3.5 py-3">
           <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#9a8a68]">
             {t("deposit.side.bonus")}
           </p>
-          <p className="mt-1 text-[1.1rem] font-bold leading-none text-[#2b1d08]">
+          <p className="mt-1 text-[1.1rem] font-bold leading-none text-[#f5efe0]">
             {bonusMmk} MMK
           </p>
           <p className="mt-1.5 text-[0.68rem] leading-snug text-[#9a8a68]">
@@ -70,8 +70,8 @@ export function WalletSidebar({
           const isActive = item.key === active;
           const className = `inline-flex items-center gap-3 rounded-xl border px-3.5 py-3 text-[0.95rem] font-semibold transition ${
             isActive
-              ? "border-[#c49a2a] bg-[#f7ead0] text-[#2b1d08] shadow-[0_3px_10px_rgba(196,154,42,0.20)]"
-              : "border-transparent text-[#4a3f2a] hover:border-[#e7cf8f] hover:bg-[#fffaf0] hover:text-[#8a6410]"
+              ? "border-[#c49a2a] bg-[#d4af37]/15 text-[#e8c547] shadow-[0_3px_10px_rgba(196,154,42,0.20)]"
+              : "border-transparent text-[#c4b48a] hover:border-[#d4af37]/28 hover:bg-[#1a160c] hover:text-[#e8c547]"
           }`;
 
           if (item.href) {
@@ -97,7 +97,7 @@ export function WalletSidebar({
         })}
       </nav>
 
-      <div className="mt-auto border-t border-[#f0e2bc] px-4 py-4">
+      <div className="mt-auto border-t border-[#d4af37]/20 px-4 py-4">
         <p className="flex items-start gap-2 text-[0.72rem] leading-relaxed text-[#9a8a68]">
           <LockIcon />
           {t("deposit.side.safe")}

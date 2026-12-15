@@ -11,19 +11,19 @@ export function LoginView() {
 
   return (
     <GuestOnly>
-      <div className="relative min-h-screen overflow-hidden text-[#2b1d08]">
-        <div
-          className="absolute inset-0 bg-cover bg-[center_40%] bg-no-repeat"
-          style={{ backgroundImage: "url('/brand/login-bg-white-gold.jpg')" }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_45%,rgba(212,175,55,0.14),transparent_50%)]"
-          aria-hidden
-        />
+      <div className="relative min-h-screen overflow-hidden text-[#f5efe0]">
+        <div aria-hidden className="absolute inset-0 bg-[#0a0a0a]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/login-bg-white-gold.jpg"
+            alt=""
+            className="h-full w-full object-cover opacity-[0.18] brightness-[0.55] contrast-125 saturate-75"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_40%,rgba(212,175,55,0.16),transparent_50%),linear-gradient(180deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.88)_55%,rgba(0,0,0,0.94)_100%)]" />
+        </div>
 
         <div className="relative z-10 flex min-h-screen flex-col">
-          <SiteHeader />
+          <SiteHeader tone="dark" />
 
           <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center gap-12 px-6 py-8 md:px-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14 lg:py-4">
             <LoginHero />

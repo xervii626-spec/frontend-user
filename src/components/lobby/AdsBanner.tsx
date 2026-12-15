@@ -55,8 +55,10 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
   if (isLoading) {
     return (
       <section className="mb-3 sm:mb-4">
-        <div className="flex min-h-[200px] items-center justify-center rounded-2xl border border-[#e7cf8f] bg-white/85 shadow-[0_10px_34px_rgba(138,100,16,0.12)] sm:min-h-[280px] lg:min-h-[360px]">
-          <p className="animate-pulse text-sm tracking-[0.14em] text-[#9a8a68]">Loading ads…</p>
+        <div className="flex min-h-[200px] items-center justify-center rounded-2xl border border-[#d4af37]/28 bg-[#141414]/90 shadow-[0_10px_34px_rgba(0,0,0,0.4)] sm:min-h-[280px] lg:min-h-[360px]">
+          <p className="animate-pulse text-sm tracking-[0.14em] text-[#9a8a68]">
+            Loading ads…
+          </p>
         </div>
       </section>
     );
@@ -73,7 +75,7 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
       aria-label="Promotions"
     >
       <div
-        className="group relative overflow-hidden rounded-2xl border border-[#e7cf8f] bg-[#fdf8ec] shadow-[0_10px_34px_rgba(138,100,16,0.13)]"
+        className="group relative overflow-hidden rounded-2xl border border-[#d4af37]/30 bg-[#141414] shadow-[0_10px_34px_rgba(0,0,0,0.45)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onTouchStart={onTouchStart}
@@ -100,7 +102,7 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
               type="button"
               aria-label="Previous ad"
               onClick={goPrev}
-              className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d9b64f] bg-white/85 text-[#8a6410] opacity-0 shadow-lg transition-all duration-500 ease-out hover:border-[#c49a2a] hover:bg-white group-hover:opacity-100 sm:left-3 sm:h-10 sm:w-10"
+              className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-[#e8c547] opacity-0 shadow-lg transition-all duration-500 ease-out hover:border-[#d4af37] hover:bg-black/85 group-hover:opacity-100 sm:left-3 sm:h-10 sm:w-10"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -119,7 +121,7 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
               type="button"
               aria-label="Next ad"
               onClick={goNext}
-              className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d9b64f] bg-white/85 text-[#8a6410] opacity-0 shadow-lg transition-all duration-500 ease-out hover:border-[#c49a2a] hover:bg-white group-hover:opacity-100 sm:right-3 sm:h-10 sm:w-10"
+              className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d4af37]/50 bg-black/70 text-[#e8c547] opacity-0 shadow-lg transition-all duration-500 ease-out hover:border-[#d4af37] hover:bg-black/85 group-hover:opacity-100 sm:right-3 sm:h-10 sm:w-10"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -149,8 +151,8 @@ export function AdsBanner({ intervalMs = 5500 }: Props) {
               onClick={() => setIndex(i)}
               className={`h-2 rounded-full transition-all duration-500 ${
                 i === index
-                  ? "w-6 bg-[#c49a2a]"
-                  : "w-2 bg-[#e7cf8f] hover:bg-[#d9b64f]"
+                  ? "w-6 bg-[#d4af37]"
+                  : "w-2 bg-[#d4af37]/35 hover:bg-[#d4af37]/70"
               }`}
             />
           ))}

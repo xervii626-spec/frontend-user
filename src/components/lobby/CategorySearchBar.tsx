@@ -28,7 +28,7 @@ export function CategorySearchBar({
   const t = useT();
 
   return (
-    <div className="flex w-full flex-col gap-3 rounded-2xl border border-[#e7cf8f] bg-white/95 p-2.5 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="flex w-full flex-col gap-3 rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 p-2.5 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         {CATEGORIES.map((c) => {
           const active = c.key === category;
@@ -40,7 +40,7 @@ export function CategorySearchBar({
               className={`rounded-full px-4 py-2 text-[0.95rem] font-bold tracking-[0.02em] transition sm:text-[1rem] ${
                 active
                   ? "bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)]"
-                  : "text-[#7a6a45] hover:bg-[#f7ead0] hover:text-[#8a6410]"
+                  : "text-[#c4b48a] hover:bg-[#d4af37]/12 hover:text-[#e8c547]"
               }`}
             >
               {t(c.labelKey)}
@@ -50,14 +50,14 @@ export function CategorySearchBar({
       </div>
 
       <div className="relative w-full sm:max-w-sm lg:max-w-md">
-        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#c49a2a]">
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d4af37]">
           <SearchIcon />
         </span>
         <input
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={t("cat.search")}
-          className="w-full rounded-full border border-[#e7cf8f] bg-white py-2.5 pl-11 pr-4 text-[0.92rem] text-[#2b1d08] shadow-[inset_0_1px_4px_rgba(138,100,16,0.08)] outline-none placeholder:text-[#b3a582] focus:border-[#c49a2a]"
+          className="w-full rounded-full border border-[#d4af37]/30 bg-[#0c0c0c] py-2.5 pl-11 pr-4 text-[0.92rem] text-[#f5efe0] shadow-[inset_0_1px_4px_rgba(0,0,0,0.45)] outline-none placeholder:text-[#7a6f58] focus:border-[#d4af37]/70"
         />
       </div>
     </div>

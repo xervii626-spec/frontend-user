@@ -42,10 +42,10 @@ export function DailyLoginClaimBox() {
   })} MMK`;
 
   return (
-    <div className="mb-4 overflow-hidden rounded-xl border border-[#d4af37]/45 bg-[linear-gradient(135deg,rgba(20,40,28,0.95)_0%,rgba(8,16,12,0.98)_100%)] px-4 py-3.5 sm:px-5">
+    <div className="mb-4 overflow-hidden rounded-xl border border-[#d4af37]/35 bg-[#141414]/95 px-4 py-3.5 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:px-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-[#d4af37]">
+          <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-[#e8c547]">
             DAILY LOGIN BONUS
           </p>
           <p className="mt-1 text-sm text-[#f5efe0]">
@@ -56,12 +56,10 @@ export function DailyLoginClaimBox() {
                 play-only bonus
               </>
             ) : (
-              <>
-                Claimed today · comes back tomorrow ({data.timezone})
-              </>
+              <>Claimed today · comes back tomorrow ({data.timezone})</>
             )}
           </p>
-          <p className="mt-0.5 text-[0.72rem] text-[#8a8070]">
+          <p className="mt-0.5 text-[0.72rem] text-[#9a8a68]">
             Bet only — cannot withdraw
             {isFetching ? " · refreshing…" : ""}
           </p>
@@ -71,7 +69,7 @@ export function DailyLoginClaimBox() {
           type="button"
           disabled={!data.canClaim || isLoading}
           onClick={onClaim}
-          className="shrink-0 rounded-md bg-[linear-gradient(180deg,#e0c56a_0%,#d4af37_55%,#b8922a_100%)] px-5 py-2.5 text-sm font-extrabold tracking-[0.12em] text-[#1a1205] disabled:cursor-not-allowed disabled:opacity-45"
+          className="shrink-0 rounded-full bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] px-5 py-2.5 text-sm font-extrabold tracking-[0.12em] text-[#2b1d08] shadow-[0_4px_14px_rgba(196,154,42,0.35)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
         >
           {isLoading ? "…" : data.canClaim ? "CLAIM" : "CLAIMED"}
         </button>

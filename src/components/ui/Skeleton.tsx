@@ -1,25 +1,29 @@
 import Image from "next/image";
 
-/** Soft champagne shimmer block (white+gold theme) */
+/** Dark-gold shimmer block (lobby theme) */
 export function SkeletonBar({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`animate-pulse rounded-md bg-[#f2e6c8] ${className}`}
+      className={`animate-pulse rounded-md bg-[#2a2418] ${className}`}
     />
   );
 }
 
-/** Full-screen branded checking / loading screen (pearl + gold) */
+/** Full-screen branded checking / loading screen (dark + gold) */
 export function BrandedChecking({ message }: { message: string }) {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#fdf8ec]">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/login-bg-white-gold.jpg"
         alt=""
         aria-hidden
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover opacity-[0.14] brightness-[0.55] contrast-125 saturate-75"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_55%),linear-gradient(180deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.90)_100%)]"
       />
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
         <Image
@@ -27,14 +31,14 @@ export function BrandedChecking({ message }: { message: string }) {
           alt="Shwe Dunn"
           width={92}
           height={92}
-          className="h-[92px] w-[92px] animate-pulse object-contain drop-shadow-[0_6px_18px_rgba(138,100,16,0.30)]"
+          className="h-[92px] w-[92px] animate-pulse object-contain drop-shadow-[0_6px_18px_rgba(196,154,42,0.40)]"
           priority
         />
-        <p className="mt-3 font-[family-name:var(--font-cinzel)] text-[1.05rem] font-semibold tracking-[0.22em] text-[#2b1d08]">
+        <p className="mt-3 font-[family-name:var(--font-cinzel)] text-[1.05rem] font-semibold tracking-[0.22em] text-[#e8c547]">
           SHWE DUNN
         </p>
-        <div className="mt-5 h-8 w-8 animate-spin rounded-full border-[3px] border-[#e7cf8f] border-t-[#c49a2a]" />
-        <p className="mt-4 text-[0.85rem] font-medium tracking-wide text-[#6f6046]">
+        <div className="mt-5 h-8 w-8 animate-spin rounded-full border-[3px] border-[#d4af37]/35 border-t-[#e8c547]" />
+        <p className="mt-4 text-[0.85rem] font-medium tracking-wide text-[#9a8a68]">
           {message}
         </p>
         <div className="mt-6 w-52 space-y-2.5">
@@ -50,7 +54,7 @@ export function BrandedChecking({ message }: { message: string }) {
 /** Quest-row shaped skeleton (matches Quests page cards) */
 export function QuestCardSkeleton() {
   return (
-    <div className="w-full rounded-2xl border border-[#e7cf8f] bg-white/95 px-4 py-4 shadow-[0_8px_26px_rgba(138,100,16,0.10)] sm:px-5">
+    <div className="w-full rounded-2xl border border-[#d4af37]/28 bg-[#141414]/95 px-4 py-4 shadow-[0_8px_26px_rgba(0,0,0,0.35)] sm:px-5">
       <SkeletonBar className="h-5 w-2/5" />
       <SkeletonBar className="mt-2 h-3.5 w-3/5" />
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-4">

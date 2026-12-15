@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import {
   DepositWorkspace,
   type DepositMainTab,
@@ -32,21 +33,12 @@ function DepositView() {
     tabParam === "withdraw" || tabParam === "history" ? tabParam : "deposit";
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      {/* Pearl silk + gold background (same as home) */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
       <LobbyHeader
+        tone="dark"
         active="deposit"
         balanceUsd={me?.balance?.realBalance ?? "0"}
+        bonusUsd={me?.balance?.bonusMoney ?? "0"}
         mmkPerUsd={rateData?.mmkPerUsd ?? "4500"}
       />
 
@@ -58,8 +50,7 @@ function DepositView() {
           initialTab={initialTab}
         />
       </main>
-      </div>
-    </div>
+    </LobbyShell>
   );
 }
 

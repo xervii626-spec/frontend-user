@@ -35,7 +35,7 @@ export function LoginHero() {
 
   return (
     <div className="sd-animate-in flex w-full max-w-[640px] flex-col items-start">
-      <h1 className="font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#2b1d08] md:text-[3.35rem] lg:text-[3.6rem]">
+      <h1 className="font-[family-name:var(--font-cinzel)] text-[2.6rem] font-semibold leading-none tracking-[0.12em] text-[#e8c547] md:text-[3.35rem] lg:text-[3.6rem]">
         SHWE DUNN
       </h1>
       <p className="mt-2 font-[family-name:var(--font-cinzel)] text-[0.95rem] font-medium tracking-[0.42em] text-[#a67c1a] md:text-[1.05rem]">
@@ -52,13 +52,13 @@ export function LoginHero() {
       </div>
 
       <p className="font-[family-name:var(--font-cinzel)] text-[1.85rem] font-semibold leading-tight md:text-[2.25rem]">
-        <span className="text-[#2b1d08]">{t("login.playAt")} </span>
-        <span className="bg-[linear-gradient(180deg,#d9a92c_0%,#b8860b_55%,#8a6410_100%)] bg-clip-text text-transparent">
+        <span className="text-[#f5efe0]">{t("login.playAt")} </span>
+        <span className="bg-[linear-gradient(180deg,#f6e19a_0%,#d4af37_55%,#a67c1a_100%)] bg-clip-text text-transparent">
           Shwe Dunn
         </span>
       </p>
 
-      <p className="mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#6f6046]">
+      <p className="mt-3 max-w-lg text-[1.02rem] leading-relaxed text-[#9a8a68]">
         {t("login.tagline")}
         <br className="hidden sm:block" />
         {t("login.tagline2")}
@@ -69,17 +69,17 @@ export function LoginHero() {
           <div
             key={item.titleKey}
             className={`flex items-start gap-3 lg:px-2 ${
-              i > 0 ? "lg:border-l lg:border-[#d9b64f]/50" : ""
+              i > 0 ? "lg:border-l lg:border-[#d4af37]/35" : ""
             }`}
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#a67c1a] sm:h-14 sm:w-14">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#e8c547] sm:h-14 sm:w-14">
               <TrustIcon name={item.icon} />
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
-              <p className="text-[0.78rem] font-bold leading-[1.55] tracking-[0.02em] text-[#2b1d08]">
+              <p className="text-[0.78rem] font-bold leading-[1.55] tracking-[0.02em] text-[#f5efe0]">
                 {t(item.titleKey)}
               </p>
-              <p className="mt-1.5 text-[0.72rem] leading-[1.6] text-[#6f6046]">
+              <p className="mt-1.5 text-[0.72rem] leading-[1.6] text-[#9a8a68]">
                 {t(item.descKey)}
               </p>
             </div>

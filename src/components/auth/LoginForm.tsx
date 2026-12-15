@@ -101,13 +101,13 @@ export function LoginForm() {
   }
 
   return (
-    <div className="sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[20px] border border-[#e7cf8f] bg-white/90 px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7">
+    <div className="sd-login-card sd-animate-in-delay relative w-full max-w-[460px] rounded-[20px] border border-[#d4af37]/35 bg-[#141414]/95 px-6 py-6 backdrop-blur-[10px] md:px-7 md:py-7">
       <div className="mb-5 text-center">
-        <SdLogo size={96} className="mx-auto mb-3 justify-center" />
-        <h2 className="font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#2b1d08] md:text-[1.6rem]">
+        <SdLogo size={96} tone="dark" className="mx-auto mb-3 justify-center" />
+        <h2 className="font-[family-name:var(--font-cinzel)] text-[1.5rem] font-semibold tracking-[0.16em] text-[#e8c547] md:text-[1.6rem]">
           {t("login.welcome")}
         </h2>
-        <p className="mt-1.5 text-[0.85rem] text-[#6f6046]">
+        <p className="mt-1.5 text-[0.85rem] text-[#9a8a68]">
           {t("login.welcomeSub")}
         </p>
       </div>
@@ -115,7 +115,7 @@ export function LoginForm() {
       {error ? (
         <div
           role="alert"
-          className="mb-4 rounded-xl border border-[#e5a3a3] bg-[#fdf0ef] px-3 py-2.5 text-center text-sm text-[#b42318]"
+          className="mb-4 rounded-xl border border-[#e57373]/40 bg-[#2a1212] px-3 py-2.5 text-center text-sm text-[#ff8f8f]"
         >
           {error}
         </div>
@@ -123,7 +123,7 @@ export function LoginForm() {
 
       <form className="space-y-3.5" onSubmit={onSubmit}>
         <label className="block">
-          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
+          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#e8c547]">
             {t("login.username")}
           </span>
           <div className="relative">
@@ -138,13 +138,13 @@ export function LoginForm() {
               onChange={(e) => setUsername(e.target.value)}
               placeholder={t("login.usernamePh")}
               disabled={isLoading}
-              className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-3 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
+              className="sd-input w-full rounded-xl border border-[#d4af37]/35 bg-[#0f0f0f] py-[0.7rem] pl-10 pr-3 text-sm text-[#f5efe0] placeholder:text-[#6a5f48] disabled:opacity-60"
             />
           </div>
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#a67c1a]">
+          <span className="mb-1.5 block text-[0.65rem] font-semibold tracking-[0.18em] text-[#e8c547]">
             {t("login.password")}
           </span>
           <div className="relative">
@@ -159,7 +159,7 @@ export function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t("login.passwordPh")}
               disabled={isLoading}
-              className="sd-input w-full rounded-xl border border-[#e7cf8f] bg-white py-[0.7rem] pl-10 pr-10 text-sm text-[#2b1d08] placeholder:text-[#b3a582] disabled:opacity-60"
+              className="sd-input w-full rounded-xl border border-[#d4af37]/35 bg-[#0f0f0f] py-[0.7rem] pl-10 pr-10 text-sm text-[#f5efe0] placeholder:text-[#6a5f48] disabled:opacity-60"
             />
             <button
               type="button"
@@ -175,7 +175,7 @@ export function LoginForm() {
         </label>
 
         <div className="flex items-center justify-between gap-3 pt-0.5 text-[0.8rem]">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-[#6f6046]">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-[#9a8a68]">
             <input
               type="checkbox"
               checked={remember}
@@ -184,7 +184,7 @@ export function LoginForm() {
             />
             {t("login.remember")}
           </label>
-          <span className="text-[0.75rem] text-[#9a8a68]">
+          <span className="text-[0.75rem] text-[#8a8070]">
             {t("login.resetHint")}
           </span>
         </div>
@@ -204,18 +204,18 @@ export function LoginForm() {
       </form>
 
       {registerUrl ? (
-        <p className="mt-5 text-center text-[0.85rem] text-[#6f6046]">
+        <p className="mt-5 text-center text-[0.85rem] text-[#9a8a68]">
           {t("login.newUser")}{" "}
           <button
             type="button"
             onClick={onRegisterClick}
-            className="inline-flex min-h-11 items-center font-semibold text-[#a67c1a] underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center font-semibold text-[#e8c547] underline-offset-2 hover:underline"
           >
             {t("login.registerTg")}
           </button>
         </p>
       ) : (
-        <p className="mt-5 text-center text-[0.8rem] text-[#9a8a68]">
+        <p className="mt-5 text-center text-[0.8rem] text-[#8a8070]">
           {t("login.askAgent")}
         </p>
       )}

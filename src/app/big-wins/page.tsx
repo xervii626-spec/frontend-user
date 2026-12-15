@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { LobbyHeader } from "@/components/lobby/LobbyHeader";
+import { LobbyShell } from "@/components/lobby/LobbyShell";
 import { RowsSkeleton } from "@/components/ui/Skeleton";
 import { formatPaymentDateTime } from "@/lib/payment-format";
 import { useMeQuery } from "@/store/api/authApi";
@@ -37,6 +38,7 @@ function BigWinsView() {
   const totalPages = Math.max(1, Math.ceil(total / limit));
 
   const balanceUsd = me?.balance?.realBalance ?? "0";
+  const bonusUsd = me?.balance?.bonusMoney ?? "0";
   const mmkPerUsd = rateData?.mmkPerUsd ?? "4500";
 
   const errMsg = useMemo(() => {
@@ -50,47 +52,27 @@ function BigWinsView() {
   }, [error, isError, t]);
 
   return (
-    <div className="relative min-h-screen w-full text-[#2b1d08]">
-      <div aria-hidden className="fixed inset-0 z-0 bg-[#fdf8ec]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/login-bg-white-gold.jpg"
-          alt=""
-          className="h-full w-full object-cover opacity-90"
-        />
-      </div>
-
-      <div className="relative z-10">
+    <LobbyShell>
         <LobbyHeader
+          tone="dark"
           active="big-wins"
           balanceUsd={balanceUsd}
+          bonusUsd={bonusUsd}
           mmkPerUsd={mmkPerUsd}
         />
 
         <main className="mx-auto w-full max-w-[960px] px-4 py-6 sm:px-6">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.12em] text-[#8a6410] sm:text-[1.75rem]">
-                {t("bigWins.title")}
-              </h1>
-              <p className="mt-1 text-sm text-[#6f6046]">
-                {t("bigWins.sub")}
-                {typeof data?.total === "number"
-                  ? ` ${t("bigWins.total", { total: data.total })}`
-                  : ""}
-                {isFetching ? ` ${t("bigWins.refreshing")}` : ""}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setPage(1);
-                void refetch();
-              }}
-              className="rounded-full border border-[#d9b64f] bg-white px-4 py-2 text-[0.75rem] font-semibold tracking-[0.08em] text-[#8a6410] hover:bg-[#fdf3d7]"
-            >
-              {t("bigWins.refresh")}
-            </button>
+          <div className="mb-5">
+            <h1 className="font-[family-name:var(--font-cinzel)] text-[1.55rem] font-semibold tracking-[0.12em] text-[#e8c547] sm:text-[1.75rem]">
+              {t("bigWins.title")}
+            </h1>
+            <p className="mt-1 text-sm text-[#9a8a68]">
+              {t("bigWins.sub")}
+              {typeof data?.total === "number"
+                ? ` ${t("bigWins.total", { total: data.total })}`
+                : ""}
+              {isFetching ? ` ${t("bigWins.refreshing")}` : ""}
+            </p>
           </div>
 
           {isLoading && items.length === 0 ? (
@@ -101,21 +83,21 @@ function BigWinsView() {
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-3 rounded-full border border-[#d9b64f] px-4 py-1.5 text-xs font-semibold text-[#8a6410]"
+                className="mt-3 rounded-full border border-[#d4af37]/45 px-4 py-1.5 text-xs font-semibold text-[#8a6410]"
               >
                 {t("bigWins.retry")}
               </button>
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-2xl border border-[#e7cf8f] bg-white/80 px-4 py-10 text-center text-sm text-[#6f6046]">
+            <div className="rounded-2xl border border-[#d4af37]/28 bg-[#141414]/80 px-4 py-10 text-center text-sm text-[#9a8a68]">
               {t("bigWins.empty")}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#e7cf8f] bg-white/90 shadow-[0_8px_28px_rgba(138,100,16,0.08)]">
+            <div className="overflow-hidden rounded-2xl border border-[#d4af37]/28 bg-[#141414]/90 shadow-[0_8px_28px_rgba(0,0,0,0.35)]">
               <div className="overflow-x-auto">
                 <table className="min-w-[720px] w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#f0e2bc] bg-[#fff8e8] text-[0.72rem] font-semibold tracking-[0.1em] text-[#8a6410]">
+                    <tr className="border-b border-[#d4af37]/20 bg-[#1a160c] text-[0.72rem] font-semibold tracking-[0.1em] text-[#8a6410]">
                       <th className="px-4 py-3">{t("bigWins.col.date")}</th>
                       <th className="px-4 py-3">{t("bigWins.col.game")}</th>
                       <th className="px-4 py-3">{t("bigWins.col.winMmk")}</th>
@@ -129,12 +111,12 @@ function BigWinsView() {
                     {items.map((row) => (
                       <tr
                         key={row.id}
-                        className="border-b border-[#f5ebd0] last:border-0"
+                        className="border-b border-[#d4af37]/15 last:border-0"
                       >
-                        <td className="px-4 py-3 text-sm tabular-nums text-[#6f6046]">
+                        <td className="px-4 py-3 text-sm tabular-nums text-[#9a8a68]">
                           {formatPaymentDateTime(row.createdAt)}
                         </td>
-                        <td className="px-4 py-3 text-sm text-[#2b1d08]">
+                        <td className="px-4 py-3 text-sm text-[#f5efe0]">
                           {row.gameName ||
                             row.gameLabel ||
                             (row.gameId != null
@@ -144,14 +126,14 @@ function BigWinsView() {
                         <td className="px-4 py-3 text-sm font-semibold tabular-nums text-[#8a6410]">
                           {fmt(row.amountMmk, 0)}
                         </td>
-                        <td className="px-4 py-3 text-sm tabular-nums text-[#6f6046]">
+                        <td className="px-4 py-3 text-sm tabular-nums text-[#9a8a68]">
                           {fmt(row.amountUsd, 4)}
                         </td>
                         <td className="px-4 py-3 text-center">
                           <button
                             type="button"
                             onClick={() => setDetail(row)}
-                            className="rounded-full border border-[#d9b64f] px-3 py-1 text-[0.72rem] font-bold text-[#8a6410] hover:bg-[#fdf3d7]"
+                            className="rounded-full border border-[#d4af37]/45 px-3 py-1 text-[0.72rem] font-bold text-[#8a6410] hover:bg-[#d4af37]/15"
                           >
                             View
                           </button>
@@ -163,12 +145,12 @@ function BigWinsView() {
               </div>
 
               {totalPages > 1 ? (
-                <div className="flex items-center justify-between gap-3 border-t border-[#f0e2bc] px-4 py-3">
+                <div className="flex items-center justify-between gap-3 border-t border-[#d4af37]/20 px-4 py-3">
                   <button
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="rounded-full border border-[#e7cf8f] px-3 py-1.5 text-xs font-semibold text-[#6f6046] disabled:opacity-40"
+                    className="rounded-full border border-[#d4af37]/28 px-3 py-1.5 text-xs font-semibold text-[#9a8a68] disabled:opacity-40"
                   >
                     Prev
                   </button>
@@ -179,7 +161,7 @@ function BigWinsView() {
                     type="button"
                     disabled={page >= totalPages}
                     onClick={() => setPage((p) => p + 1)}
-                    className="rounded-full border border-[#e7cf8f] px-3 py-1.5 text-xs font-semibold text-[#6f6046] disabled:opacity-40"
+                    className="rounded-full border border-[#d4af37]/28 px-3 py-1.5 text-xs font-semibold text-[#9a8a68] disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -188,7 +170,6 @@ function BigWinsView() {
             </div>
           )}
         </main>
-      </div>
 
       {detail ? (
         <PlayerBigWinDetailModal
@@ -196,7 +177,7 @@ function BigWinsView() {
           onClose={() => setDetail(null)}
         />
       ) : null}
-    </div>
+    </LobbyShell>
   );
 }
 
@@ -212,14 +193,14 @@ function PlayerBigWinDetailModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-md rounded-2xl border border-[#e7cf8f] bg-[#fffdf6] p-5 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-[#d4af37]/28 bg-[#141414] p-5 shadow-xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-[family-name:var(--font-cinzel)] text-lg tracking-[0.1em] text-[#8a6410]">
               BIG WIN DETAIL
             </h2>
-            <p className="mt-1 text-sm text-[#6f6046]">
+            <p className="mt-1 text-sm text-[#9a8a68]">
               #{win.id} · {formatPaymentDateTime(win.createdAt)}
             </p>
           </div>
@@ -233,7 +214,7 @@ function PlayerBigWinDetailModal({
           </button>
         </div>
 
-        <div className="mt-4 space-y-2.5 rounded-xl border border-[#f0e2bc] bg-white px-3.5 py-3 text-sm">
+        <div className="mt-4 space-y-2.5 rounded-xl border border-[#d4af37]/20 bg-[#141414] px-3.5 py-3 text-sm">
           <DetailRow
             label="Date / time"
             value={formatPaymentDateTime(win.createdAt)}
@@ -266,7 +247,7 @@ function PlayerBigWinDetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="mt-4 w-full rounded-full border border-[#d9b64f] bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] py-2.5 text-sm font-extrabold tracking-[0.08em] text-[#2b1d08]"
+          className="mt-4 w-full rounded-full border border-[#d4af37]/45 bg-[linear-gradient(180deg,#f6e19a_0%,#dfbc55_55%,#c49a2a_100%)] py-2.5 text-sm font-extrabold tracking-[0.08em] text-[#2b1d08]"
         >
           Close
         </button>
@@ -289,7 +270,7 @@ function DetailRow({
       <span className="text-[#8a8070]">{label}</span>
       <span
         className={`text-right tabular-nums ${
-          gold ? "font-semibold text-[#8a6410]" : "text-[#2b1d08]"
+          gold ? "font-semibold text-[#8a6410]" : "text-[#f5efe0]"
         }`}
       >
         {value}

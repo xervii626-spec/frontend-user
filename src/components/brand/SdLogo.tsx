@@ -5,6 +5,7 @@ type SdLogoProps = {
   className?: string;
   showWordmark?: boolean;
   wordmarkSize?: "sm" | "md" | "lg";
+  tone?: "light" | "dark";
 };
 
 export function SdLogo({
@@ -12,6 +13,7 @@ export function SdLogo({
   className = "",
   showWordmark = false,
   wordmarkSize = "sm",
+  tone = "light",
 }: SdLogoProps) {
   const titleClass =
     wordmarkSize === "lg"
@@ -40,7 +42,9 @@ export function SdLogo({
       {showWordmark ? (
         <div className="leading-[1.15]">
           <p
-            className={`font-[family-name:var(--font-cinzel)] font-semibold text-[#2b1d08] ${titleClass}`}
+            className={`font-[family-name:var(--font-cinzel)] font-semibold ${
+              tone === "dark" ? "text-[#e8c547]" : "text-[#2b1d08]"
+            } ${titleClass}`}
           >
             SHWE DUNN
           </p>
